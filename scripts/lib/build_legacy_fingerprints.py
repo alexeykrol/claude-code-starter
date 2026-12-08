@@ -68,6 +68,7 @@ def main():
     # checkpoints are pinned, not guessed by searching an arbitrary checkout.
     refs["v5.0-source"] = "df301e0b4f965b6b3b41f3c3aa14df0e911f1d54"
     refs["v5.0-hook-merge-fix"] = "6efa54cf0f59709d22c334f86a545ee22dfc010e"
+    refs["v6.4.0-candidate"] = "f320973b4b64eb452a59a8ddee6e15a78edb6b1f"
     assets = defaultdict(lambda: defaultdict(set))
     sections = defaultdict(lambda: defaultdict(set))
     hook_actions = defaultdict(lambda: defaultdict(set))
@@ -98,10 +99,12 @@ def main():
                     permissions[json_digest(defaults)].add(provenance)
                 for event, groups in settings.get("hooks", {}).items():
                     for wrapper in groups:
-                        if set(wrapper) != {"matcher", "hooks"} or len(wrapper["hooks"]) != 1:
+                        if not set(wrapper) <= {"matcher", "hooks"} or len(wrapper.get("hooks", [])) != 1:
                             continue
                         action = wrapper["hooks"][0]
-                        if action.get("command", "").startswith("bash .claude/hooks/"):
+                        command = action.get("command", "")
+                        if command.startswith("bash .claude/hooks/") or command == (
+                                'bash "${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/post-compact.sh"'):
                             hook_actions[event][json_digest(wrapper)].add(provenance)
 
     def compact(nested):

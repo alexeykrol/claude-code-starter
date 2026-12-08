@@ -174,4 +174,9 @@ for script in \
     fi
 done
 
+if ! grep -Fxq "VERSION = \"$VERSION\"" "$REPO_DIR/scripts/lib/project_transaction.py"; then
+    echo "validate-release: transaction engine version differs from launcher"
+    exit 1
+fi
+
 echo "validate-release: release inputs look consistent for v$VERSION"

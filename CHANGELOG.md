@@ -2,6 +2,12 @@
 
 All notable changes to `Claude Code Starter` are documented here.
 
+## [6.4.1]
+
+- Existing projects declare the profile, repository access, canonical documents and selected files before migration. The choice is saved for repeat runs.
+- Project session commands follow the configured document paths. An omitted role stays omitted. Known legacy hooks and commands are updated or archived only when explicitly selected.
+- Fresh installs keep profile detection and the standard starter layout. Guarded rollback remains compatible with existing v6.4.0 journals.
+
 ## [6.4.0]
 
 - A compact project entry and a bounded `/start` load the state needed for the task.

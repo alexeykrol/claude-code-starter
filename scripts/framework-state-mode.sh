@@ -19,13 +19,19 @@ MANIFEST="$PROJECT_DIR/manifest.md"
 get_repo_access() {
     if [ -f "$MANIFEST" ]; then
         local value
-        value=$(awk -F= '/^repo_access=/{print $2; exit}' "$MANIFEST" 2>/dev/null || true)
-        if [ -n "${value:-}" ]; then
-            printf '%s\n' "$value"
-            return 0
-        fi
+        value=$(awk '
+            /^repo_access=/ {
+                value = substr($0, length("repo_access=") + 1)
+                gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
+                count++
+            }
+            END { if (count == 1) print value }
+        ' "$MANIFEST" 2>/dev/null || true)
+        case "$value" in
+            private-solo|private-shared|public) printf '%s\n' "$value"; return 0 ;;
+        esac
     fi
-    printf 'private-solo\n'
+    printf 'unknown\n'
 }
 
 is_shared_mode() {
@@ -48,10 +54,10 @@ list_tracked_framework_paths() {
 }
 
 should_commit_framework_state() {
-    if is_shared_mode; then
-        printf 'false\n'
-    else
+    if [ "$(get_repo_access)" = "private-solo" ]; then
         printf 'true\n'
+    else
+        printf 'false\n'
     fi
 }
 
@@ -60,17 +66,20 @@ check_safe_mode() {
         return 0
     fi
 
-    if ! is_shared_mode; then
-        return 0
-    fi
+    local mode
+    mode=$(get_repo_access)
+    case "$mode" in
+        private-solo) return 0 ;;
+        unknown) echo "framework-state: repo_access is missing or invalid"; return 2 ;;
+    esac
 
     local tracked
     tracked="$(list_tracked_framework_paths)"
     if [ -n "$tracked" ]; then
         echo "framework-state: BLOCKER"
-        echo "repo_access=$(get_repo_access), but framework files are still tracked:"
+        echo "repo_access=$mode, but framework files are still tracked:"
         echo "$tracked"
-        echo "Run: scripts/switch-repo-access.sh $(get_repo_access)"
+        echo "Run: scripts/switch-repo-access.sh $mode"
         return 2
     fi
 

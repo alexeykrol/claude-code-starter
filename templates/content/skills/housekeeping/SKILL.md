@@ -35,7 +35,10 @@ disable-model-invocation: true
 - Важные утверждения имеют provenance
 - Deficits не потеряны
 
-### 5. SNAPSHOT
+### 5. Состояние проекта
+
+Определи путь роли `snapshot` по `CLAUDE.md` и `.claude/project-init.json`. Если путь указан, сверь следующее.
+
 - current phase
 - current unit
 - progress table

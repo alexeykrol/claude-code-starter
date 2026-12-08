@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Exercise the packaged migration against disposable projections of the local corpus.
+"""Exercise the pinned 6.4.0 migration against disposable projections.
+
+This historical harness expects the 6.4.0 launcher and payload. It does not
+declare adoption policies for existing projects and is not a 6.4.1 release
+check. Use the synthetic transaction and content-install tests for 6.4.1.
 
     python3 tests/test-fleet-migration.py \
         --corpus-root ~/Code --launcher /tmp/release/init-project.sh \
