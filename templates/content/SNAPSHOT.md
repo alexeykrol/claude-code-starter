@@ -1,45 +1,13 @@
 # Project Snapshot — {{PROJECT_NAME}}
 
-**Last Updated:** {{DATE}}
+**Последнее обновление** — {{DATE}}
 
-## Current State
+## Текущее состояние
 
-**Phase:** intake / research / outline / writing / enrichment / review / export / maintenance
-**Current Unit:** [chapter/lesson/document/path]
-**Overall Status:** ...
+Установлен каркас Claude Code Starter. Готовность материалов, источников и кода проекта ещё не оценена при установке.
 
-## Progress
+## Следующий шаг
 
-| Unit | Status | Owner | Last Updated | Notes |
-|------|--------|-------|--------------|-------|
-| ... | draft/review/approved/published | ... | YYYY-MM-DD | ... |
+Уточнить в `CLAUDE.md` аудиторию, точку входа и источники. Проверить состояние ближайшего материала или связанного с ним кода.
 
-## Current Decisions
-
-- ...
-
-## Source Hierarchy Notes
-
-- Primary source: ...
-- Canon/style: ...
-- Known conflicts: ...
-
-## Open Deficits
-
-| ID | Deficit | Severity | Needed For | Next Step |
-|----|---------|----------|------------|-----------|
-| D1 | ... | critical/major/minor | ... | ... |
-
-## Pending Review
-
-- ...
-
-## Next Actions
-
-1. ...
-2. ...
-3. ...
-
-## Recent Changes
-
-- ...
+<!-- Обновляй рабочую точку по проверенным фактам, когда меняются результат, блокер или следующий шаг. -->

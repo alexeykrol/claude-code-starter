@@ -19,8 +19,8 @@ if [ -z "$VERSION" ]; then
     VERSION="$(sed -n 's/^VERSION="${FRAMEWORK_VERSION:-\(.*\)}"/\1/p' "$REPO_DIR/init-project.sh" | head -1)"
 fi
 
-if [ -z "$VERSION" ]; then
-    echo "build-release: could not resolve version from init-project.sh"
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "build-release: expected a numeric release version"
     exit 1
 fi
 
@@ -39,19 +39,25 @@ copy_required() {
 }
 
 copy_required "$REPO_DIR/init-project.sh" "$OUT_DIR/init-project.sh"
+copy_required "$REPO_DIR/init-project.sh" "$STAGE_DIR/init-project.sh"
 copy_required "$REPO_DIR/CLAUDE.md" "$STAGE_DIR/CLAUDE.md"
 copy_required "$REPO_DIR/manifest.md" "$STAGE_DIR/manifest.md"
 copy_required "$REPO_DIR/.gitignore" "$STAGE_DIR/.gitignore"
 copy_required "$REPO_DIR/README.md" "$STAGE_DIR/README.md"
 copy_required "$REPO_DIR/CHANGELOG.md" "$STAGE_DIR/CHANGELOG.md"
-copy_required "$REPO_DIR/.claude/SNAPSHOT.md" "$STAGE_DIR/.claude/SNAPSHOT.md"
 copy_required "$REPO_DIR/.claude/settings.json" "$STAGE_DIR/.claude/settings.json"
+
+for document in ARCHITECTURE INVARIANTS; do
+    copy_required "$REPO_DIR/.claude/$document.md" "$STAGE_DIR/.claude/$document.md"
+done
 
 for dir in rules skills agents hooks; do
     cp -R "$REPO_DIR/.claude/$dir" "$STAGE_DIR/.claude/"
 done
+copy_required "$REPO_DIR/.claude/dialogs/README.md" "$STAGE_DIR/.claude/dialogs/README.md"
+copy_required "$REPO_DIR/.claude/dialogs/.gitkeep" "$STAGE_DIR/.claude/dialogs/.gitkeep"
 
-for script in init-project.sh migrate.sh switch-repo-access.sh framework-state-mode.sh install-global.sh; do
+for script in init-project.sh migrate.sh switch-repo-access.sh framework-state-mode.sh install-global.sh save-dialogs.sh; do
     copy_required "$REPO_DIR/scripts/$script" "$STAGE_DIR/scripts/$script"
 done
 
@@ -82,7 +88,7 @@ $NOTES_FILE
 EOF
 fi
 
-chmod +x "$OUT_DIR/init-project.sh" "$STAGE_DIR/scripts/"*.sh "$STAGE_DIR/.claude/hooks/"*.sh
+chmod +x "$OUT_DIR/init-project.sh" "$STAGE_DIR/init-project.sh" "$STAGE_DIR/scripts/"*.sh "$STAGE_DIR/.claude/hooks/"*.sh
 # scripts/lib/install_common.sh is sourced (no chmod needed) and merge_claude_md.py
 # is invoked via `python3` (no chmod needed). Skip them in the chmod sweep.
 

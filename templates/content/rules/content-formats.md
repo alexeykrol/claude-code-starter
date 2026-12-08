@@ -1,3 +1,20 @@
+---
+paths:
+  - "**/chapters/**"
+  - "**/modules/**"
+  - "**/lessons/**"
+  - "**/articles/**"
+  - "**/courses/**"
+  - "**/transcripts/**"
+  - "**/Section-*/**"
+  - "**/docs/**"
+  - "**/templates/**"
+  - "**/meta.yaml"
+  - "**/INDEX.md"
+  - "**/*-index.md"
+  - "**/*-registry.md"
+---
+
 # Rule: Content Formats
 
 ## Purpose

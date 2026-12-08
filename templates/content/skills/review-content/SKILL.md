@@ -1,7 +1,7 @@
 ---
 name: review-content
 description: "Проверка готовности контента: sources, структура, стиль, формат, ссылки."
-allowed-tools: Read Write Edit Glob Grep Bash
+allowed-tools: Read Write Edit Glob Grep
 disable-model-invocation: false
 ---
 
@@ -20,6 +20,8 @@ disable-model-invocation: false
 - expected output format
 
 ## Process
+
+Сверь проектные требования к качеству. Базовый список доступен в `.claude/rules/content-quality.md`, если правило установлено.
 
 ### Brief Compliance (7 checks)
 1. Контент отвечает исходной задаче

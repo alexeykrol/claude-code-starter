@@ -1,7 +1,7 @@
 ---
 name: testing
 description: "Запуск тестов проекта: unit, integration. Определение типа проекта и выбор стратегии."
-allowed-tools: Read Glob Grep Bash
+allowed-tools: Read Glob Grep
 disable-model-invocation: true
 ---
 

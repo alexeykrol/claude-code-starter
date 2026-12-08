@@ -1,17 +1,11 @@
 # Claude Code Starter v6
 
-## Состояние локального источника
-
-Этот каталог, хотя он находится в «Архиве», указан в локальном `~/.claude/framework-source-path` как источник установленного фреймворка. Версия в журнале релизов — v6.3.0 (`88d1c64`). Локальный код содержит более позднее исправление определения типа проекта и шаблонов состояния (`f3302a9`). Наличие этого коммита в опубликованном пакете здесь не проверялось. [Журнал версий](CHANGELOG.md) · [Исправляемый установочный слой](scripts/lib/install_common.sh)
-
-Корневой `CLAUDE.md`, шаблоны и `.claude/settings.json` являются частью сборки. В корневых настройках всё ещё описаны хуки старого цикла, включая отметки перед сжатием контекста. Для разбора исходника достаточно открыть раздел README и конкретный шаблон или скрипт. Изменения комплекта установки следует проверять как изменения фреймворка с учётом того, какие файлы получает проект. [Сборщик](scripts/build-release.sh) · [Шаблон инструкций](CLAUDE.md) · [Исторический хук](.claude/hooks/pre-compact.sh)
-
-[![Version](https://img.shields.io/badge/version-v6.3.0-2563eb)](https://github.com/alexeykrol/claude-code-starter)
+[![Version](https://img.shields.io/badge/version-v6.4.0-2563eb)](https://github.com/alexeykrol/claude-code-starter)
 [![Status](https://img.shields.io/badge/status-active-16a34a)](https://github.com/alexeykrol/claude-code-starter)
 [![Installer](https://img.shields.io/badge/installer-single--file-f59e0b)](https://github.com/alexeykrol/claude-code-starter/blob/main/init-project.sh)
 [![Shell](https://img.shields.io/badge/shell-bash-111827?logo=gnubash)](https://www.gnu.org/software/bash/)
 [![Git](https://img.shields.io/badge/git-required-f05032?logo=git&logoColor=white)](https://git-scm.com/)
-[![Python](https://img.shields.io/badge/python3-recommended-3776ab?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python3-required-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-rules%2Bskills%2Bagents%2Bhooks-d97706)](https://www.anthropic.com/claude-code)
 
 `Claude Code Starter` — это готовая управляющая среда для проектов, в которых основной рабочий агент — Claude Code.
@@ -21,10 +15,12 @@
 - модульные `rules`, `skills`, `agents`, `hooks`;
 - **двух-осевую проектную память** — контракты (`ARCHITECTURE.md`, `INVARIANTS.md`, `methodology/`) и state (`SNAPSHOT.md`, `BACKLOG.md`, `dialogs/`);
 - **methodology layer** с лестницей зрелости (draft → pattern → mature → crystallized) для пайплайнов с автоматическими LLM-вызовами;
-- **dialog preservation** — JSONL текущей сессии сохраняется в `.claude/dialogs/` до того, как Claude Code сделает retention cleanup;
+- **dialog preservation** — `/save-dialog` сохраняет JSONL выбранной сессии в локальном архиве;
 - **оркестраторскую модель работы** — владелец остаётся продуктом над производством, агент сам поднимает и координирует воркеров;
 - единый installer для нового, существующего и legacy-проекта;
 - явный контроль над тем, что framework state делает с git-историей.
+
+**Новое в v6.4.0:** короткий старт с чтением проектных материалов по необходимости, завершение работы в пределах текущей задачи, безопасный проектный цикл сжатия контекста и предварительный план миграции. Известные копии старых инструкций можно перевести в архив, пользовательские настройки сохраняются. [Примечания к версии](release-notes/v6.4.0.md)
 
 **Новое в v6.3.0:** фреймворк переходит на **оркестраторскую модель**. Владелец — продукт/методолог **над** производством: даёт цель, границы полномочий, ревьюит результат и решает на стоп-точках. Агент — **оркестратор и главный девелопер**: сам режет работу на потоки, сам поднимает воркеров (субагенты / изолированные worktree / детерминированные workflows), интегрирует, независимо верифицирует и коммитит — не дёргая владельца на подтверждение каждого шага. Handoff эволюционирует из ручного «моста», который владелец переносил между сессиями, во внутренний **charter**, который оркестратор выдаёт воркерам; непрерывность контекста между сессиями держит **ограниченная двух-осевая память + тонкий указатель**, а не разрастающийся мегафайл. Модель поставляется как переносимый свод правил `orchestration-model.md` (принципы O1–O12), правила `autonomy`/`delegation` эволюционированы под неё, скилл `/handoff` теперь входит в поставку. См. [release-notes/v6.3.0.md](release-notes/v6.3.0.md).
 
@@ -122,9 +118,18 @@ manifest.md
 - `psql`
 - `supabase`
 
-`python3` нужен не для bootstrap, а для безопасного merge `settings.json` в migration flow.
+Python 3.8 или новее нужен для установки, миграции и отката.
 
 ## Установка
+
+### Первый учебный проект
+
+1. Создай пустую папку и положи в неё `init-project.sh` из релиза.
+2. Выполни `bash init-project.sh --mode init --type code --name "My First Project"`. Чтобы сразу вести историю проекта, отдельно выполни `git init`.
+3. Открой эту папку в Claude Code. Запусти `/start` и попроси агента добавить в README назначение учебного проекта и одну первую задачу.
+4. Вызови `/finish`. Открой `.claude/SNAPSHOT.md`, посмотри состояние и следующий шаг. Сравни рабочий diff с задачей.
+
+Снимок отвечает за проверенное состояние проекта, бэклог — за планы, архитектура и инварианты — за устройство и ограничения. Для этого упражнения достаточно локальных файлов.
 
 ### Вариант 1. Один файл
 
@@ -156,7 +161,14 @@ chmod +x init-project.sh
 - `transcripts` — `Section-*/`, `*-Lecture-*`;
 - `mixed` — несколько сразу.
 
-Если установка затрагивает существующий `CLAUDE.md`, он мержится **аддитивно** через `scripts/lib/merge_claude_md.py` — кастомные секции пользователя сохраняются, фреймворк добавляет только недостающее. При жёстком конфликте установка останавливается и в `.claude/CLAUDE.md.merge-proposal.md` пишется конкретное предложение разрешения.
+Для проекта с историей сначала посмотри план миграции из его корня:
+
+```bash
+bash /absolute/path/to/claude-code-starter/init-project.sh --mode migrate --dry-run
+bash /absolute/path/to/claude-code-starter/init-project.sh --mode migrate
+```
+
+План показывает новые и обновляемые файлы, перенос прежних инструкций, изменения регистраций хуков и конфликты. При конфликте выводится путь и причина остановки. Пользовательские настройки и состояние Git сохраняются. Если у существующего проекта ещё нет `manifest.md`, новый манифест использует `private-shared`, чтобы оставить рабочую память локальной до выбора владельца. Применённую миграцию можно откатить через `--rollback`.
 
 ### Вариант 2. Из локального checkout
 
@@ -191,11 +203,10 @@ Skill `/setup-project` сам найдёт checkout, определит тип �
 ./init-project.sh --name "My Project"
 ./init-project.sh --type content --content-type book
 ./init-project.sh --mode init
+./init-project.sh --mode migrate --dry-run
 ./init-project.sh --mode migrate
 ./init-project.sh --template /path/to/local/framework
 ./init-project.sh --rollback
-./init-project.sh --apply-proposal
-./init-project.sh --force
 ```
 
 Поддерживаются:
@@ -203,11 +214,11 @@ Skill `/setup-project` сам найдёт checkout, определит тип �
 - `--type code|content|hybrid|auto` — override автодетекта типа проекта;
 - `--content-type book|course|knowledge-base|documents|transcripts|mixed` — override автодетекта типа контента;
 - `--mode init` — принудительный bootstrap;
-- `--mode migrate` — принудительная migration/integration;
+- `--mode migrate` — обновление существующего проекта;
+- `--dry-run` — план действий без записи проектных файлов;
 - `--template` — использовать локальный checkout framework вместо download;
-- `--rollback` — восстановить файлы из последнего `.claude/backup-*/` snapshot;
-- `--apply-proposal` — применить предложение из `.claude/CLAUDE.md.merge-proposal.md`;
-- `--force` — перезаписать существующие файлы (для разработчиков фреймворка).
+- `--rollback` — вернуть изменения последней транзакции установки или миграции;
+- Для конфликта в существующем файле сначала проверь его актуальную версию, затем повтори обычную миграцию.
 
 ## Что Делать После Установки
 
@@ -256,8 +267,8 @@ scripts/switch-repo-access.sh private-shared --commit
 Документация:
 - [CHANGELOG.md](CHANGELOG.md) — история версий и изменений
 - [RELEASING.md](RELEASING.md) — как собирать и публиковать релиз
-- [release-notes/v6.3.0.md](release-notes/v6.3.0.md) — notes для текущего release
-- [release-notes/GITHUB_RELEASE_v6.3.0.md](release-notes/GITHUB_RELEASE_v6.3.0.md) — готовый body для GitHub Release
+- [release-notes/v6.4.0.md](release-notes/v6.4.0.md) — notes для текущего release
+- [release-notes/GITHUB_RELEASE_v6.4.0.md](release-notes/GITHUB_RELEASE_v6.4.0.md) — готовый body для GitHub Release
 
 Архив:
 - [archive/V4_ARCHIVE_NOTE.md](archive/V4_ARCHIVE_NOTE.md) — что именно сохранено от `v4`
@@ -266,17 +277,16 @@ scripts/switch-repo-access.sh private-shared --commit
 ## Ограничения
 
 1. `switch-repo-access.sh` не переписывает git history.
-2. `migrate.sh` зависит от `python3`, если нужен безопасный merge `.claude/settings.json`.
-3. Standalone installer лучше всего работает через GitHub Release assets.
-4. Hooks здесь — это guardrails, а не абсолютный enforcement layer.
+2. Standalone installer использует пакет соответствующего GitHub Release. Для офлайн-установки укажи распакованный пакет через `--template`.
+3. Стандартный `PostCompact` выводит указатель на `SNAPSHOT.md`. Для восстановления контекста в сессии вызови `/start`.
 
 ## Быстрые Ссылки
 
 - Установить framework: [init-project.sh](init-project.sh)
 - Прочитать историю версий: [CHANGELOG.md](CHANGELOG.md)
 - Собрать release: [RELEASING.md](RELEASING.md)
-- Посмотреть notes текущего релиза: [release-notes/v6.3.0.md](release-notes/v6.3.0.md)
-- Взять текст GitHub Release: [release-notes/GITHUB_RELEASE_v6.3.0.md](release-notes/GITHUB_RELEASE_v6.3.0.md)
+- Посмотреть notes текущего релиза: [release-notes/v6.4.0.md](release-notes/v6.4.0.md)
+- Взять текст GitHub Release: [release-notes/GITHUB_RELEASE_v6.4.0.md](release-notes/GITHUB_RELEASE_v6.4.0.md)
 
 ## Эволюция версий
 
@@ -299,5 +309,7 @@ scripts/switch-repo-access.sh private-shared --commit
 | Глобальный слой | нет | опциональный `~/.claude/` через `install-global.sh` | + глобальный `methodology/`, `/save-dialog` skill | то же | + `orchestration-model.md`, `/handoff` skill |
 | Drift guards | нет | нет | нет | `validate-release.sh` проверяет README badge + release-notes link + script headers, запрещает `ONBOARDING.md` | то же |
 | Шаблоны контента | нет | `chapter.md`, `lesson.md`, `transcript.md`, `article.md`, `document.md` | то же | то же | то же |
+
+`v6.4.0` сохраняет модель v6.3 и обновляет проектные команды сессии, состав хуков, план миграции и откат.
 
 Подробности по эволюции версий смотри в [CHANGELOG.md](CHANGELOG.md).

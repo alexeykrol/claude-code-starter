@@ -25,7 +25,7 @@ disable-model-invocation: false
 2. Прочитай только нужные sources
 3. Если input rich: сохрани голос, порядок мысли, обязательные формулировки
 4. Если input sparse: опирайся на research outputs
-5. Напиши content unit по локальному формату
+5. Напиши материал по локальному формату. Используй `.claude/rules/content-formats.md` как справочник, если правило установлено
 6. Объясни термины на уровне аудитории
 7. Добавь transitions, summary, cross-links
 8. Запиши unresolved deficits

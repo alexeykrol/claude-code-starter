@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Claude Code Starter — Global Installer
-# Version: 6.3.0
+# Version: 6.4.0
 #
 # Устанавливает framework в глобальный ~/.claude/, чтобы он был доступен
 # во всех проектах без отдельного init.
@@ -27,7 +27,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 FRAMEWORK_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-GLOBAL_DIR="$HOME/.claude"
+GLOBAL_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)
 BACKUP_DIR="$GLOBAL_DIR/.backup-$TIMESTAMP"
 MERGER="$SCRIPT_DIR/lib/merge_claude_md.py"
@@ -128,8 +128,8 @@ if [ ! -d "$FRAMEWORK_DIR/templates/global" ]; then
     exit 1
 fi
 
-# Ensure ~/.claude/ exists
-mkdir -p "$GLOBAL_DIR"
+# Ensure the config directory exists for an actual install.
+run mkdir -p "$GLOBAL_DIR"
 
 # === Backup ===
 log_info "Creating backup: $BACKUP_DIR"
@@ -346,7 +346,9 @@ fi
 
 # === Record framework source path ===
 log_info "Recording framework source path..."
-run sh -c "echo '$FRAMEWORK_DIR' > '$GLOBAL_DIR/framework-source-path'"
+if [ "$DRY_RUN" = "0" ]; then
+    printf '%s\n' "$FRAMEWORK_DIR" > "$GLOBAL_DIR/framework-source-path"
+fi
 log_success "Source path: $FRAMEWORK_DIR"
 
 # === Summary ===

@@ -1,3 +1,15 @@
+---
+paths:
+  - "**/chapters/**"
+  - "**/modules/**"
+  - "**/lessons/**"
+  - "**/articles/**"
+  - "**/courses/**"
+  - "**/transcripts/**"
+  - "**/Section-*/**"
+  - "**/docs/**"
+---
+
 # Rule: Content Quality
 
 ## Purpose

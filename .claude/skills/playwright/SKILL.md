@@ -10,7 +10,7 @@ paths:
   - "app/**/*"
   - "tests/e2e/**/*"
   - "e2e/**/*"
-allowed-tools: Read Edit Write Glob Grep Bash
+allowed-tools: Read Edit Write Glob Grep
 disable-model-invocation: true
 ---
 
@@ -63,7 +63,7 @@ test('описание сценария', async ({ page }) => {
 - После изменений UI-компонентов
 - После изменений роутинга
 - После изменений форм и интерактивных элементов
-- Перед production deploy (обязательно)
+- Для проверок пользовательских сценариев перед согласованным production deploy
 
 ## Анализ падений
 

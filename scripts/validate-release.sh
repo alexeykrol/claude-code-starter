@@ -30,8 +30,12 @@ required_files=(
     "$REPO_DIR/.claude/settings.json"
     "$REPO_DIR/.claude/rules/dialog-preservation.md"
     "$REPO_DIR/.claude/skills/save-dialog/SKILL.md"
+    "$REPO_DIR/.claude/dialogs/.gitkeep"
     "$REPO_DIR/scripts/init-project.sh"
     "$REPO_DIR/scripts/migrate.sh"
+    "$REPO_DIR/scripts/lib/legacy-fingerprints.json"
+    "$REPO_DIR/scripts/lib/project_plan.py"
+    "$REPO_DIR/scripts/lib/project_transaction.py"
     "$REPO_DIR/scripts/switch-repo-access.sh"
     "$REPO_DIR/scripts/framework-state-mode.sh"
     "$REPO_DIR/scripts/build-release.sh"
@@ -51,13 +55,44 @@ for path in "${required_files[@]}"; do
     fi
 done
 
-bash -n \
+for script in \
     "$REPO_DIR/init-project.sh" \
     "$REPO_DIR/scripts/init-project.sh" \
     "$REPO_DIR/scripts/migrate.sh" \
     "$REPO_DIR/scripts/switch-repo-access.sh" \
     "$REPO_DIR/scripts/framework-state-mode.sh" \
-    "$REPO_DIR/scripts/build-release.sh"
+    "$REPO_DIR/scripts/build-release.sh" \
+    "$REPO_DIR/scripts/save-dialogs.sh" \
+    "$REPO_DIR/.claude/hooks/post-compact.sh"; do
+    bash -n "$script"
+done
+
+python3 - "$REPO_DIR" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+settings = json.loads((root / ".claude/settings.json").read_text())
+hooks = settings.get("hooks", {})
+if set(hooks) != {"PostCompact"}:
+    raise SystemExit("validate-release: project defaults must register only PostCompact")
+commands = [
+    item.get("command")
+    for group in hooks["PostCompact"]
+    for item in group.get("hooks", [])
+]
+if len(commands) != 1 or "post-compact.sh" not in commands[0]:
+    raise SystemExit("validate-release: the default recovery command has changed")
+if not (root / ".claude/hooks/post-compact.sh").is_file():
+    raise SystemExit("validate-release: default recovery command is missing")
+
+permissions = settings.get("permissions", {})
+if {"Bash", "Bash(*)"}.intersection(permissions.get("allow", [])):
+    raise SystemExit("validate-release: general Bash grants are forbidden in the project template")
+if permissions.get("defaultMode") == "bypassPermissions":
+    raise SystemExit("validate-release: the default template bypasses permissions")
+PYTHON
 
 if ! grep -q "## \\[$VERSION\\]" "$REPO_DIR/CHANGELOG.md"; then
     echo "validate-release: CHANGELOG.md does not contain an entry for version $VERSION"

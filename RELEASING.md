@@ -45,7 +45,7 @@ scripts/build-release.sh
 Or explicitly:
 
 ```bash
-scripts/build-release.sh 6.3.0
+scripts/build-release.sh 6.4.0
 ```
 
 Output:
@@ -57,6 +57,26 @@ dist-release/<version>/
   checksums.txt
   RELEASE_NOTES.md
 ```
+
+## Test the candidate
+
+Run the fixture suites from the source checkout before building:
+
+```bash
+python3 -m unittest discover -s tests
+bash tests/test-content-install.sh
+```
+
+Use the extracted `framework.tar.gz` as the installer template for clean-room and rollout fixtures. To test the packaged payload, point the same transaction suite at its extracted directory:
+
+```bash
+STARTER_TEST_PACKAGE=/path/to/claude-code-starter python3 -m unittest discover -s tests -p test_migration_transactions.py
+python3 tests/test-fleet-migration.py --corpus-root /path/to/local/corpus \
+  --launcher /path/to/release/init-project.sh --payload /path/to/claude-code-starter \
+  --report /path/to/private/fleet-report.json
+```
+
+The fleet harness targets standalone Git projects under `Архив` and `Доноры`. It constructs disposable projections and verifies planning, applying, rerunning and rollback. See its help for a single target run. Keep reports local to the workspace. They identify both reproducible defects and conflicts that require an explicit project decision. The public release is published from separate, approved release work.
 
 ## Publish Checklist
 
@@ -72,7 +92,7 @@ dist-release/<version>/
 5. Review `dist-release/<version>/RELEASE_NOTES.md`.
 6. Create tag `v<version>` if it does not already exist.
 7. Create GitHub Release from `v<version>`.
-8. Use the latest versioned body — for example [release-notes/GITHUB_RELEASE_v6.3.0.md](release-notes/GITHUB_RELEASE_v6.3.0.md) — as the release body template, and adjust the version if needed.
+8. Use the latest versioned body — for example [release-notes/GITHUB_RELEASE_v6.4.0.md](release-notes/GITHUB_RELEASE_v6.4.0.md) — as the release body template, and adjust the version if needed.
 9. Upload:
    - `dist-release/<version>/init-project.sh`
    - `dist-release/<version>/framework.tar.gz`
