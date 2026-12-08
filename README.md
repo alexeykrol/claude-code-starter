@@ -1,5 +1,11 @@
 # Claude Code Starter v6
 
+## Состояние локального источника
+
+Этот каталог, хотя он находится в «Архиве», указан в локальном `~/.claude/framework-source-path` как источник установленного фреймворка. Версия в журнале релизов — v6.3.0 (`88d1c64`). Локальный код содержит более позднее исправление определения типа проекта и шаблонов состояния (`f3302a9`). Наличие этого коммита в опубликованном пакете здесь не проверялось. [Журнал версий](CHANGELOG.md) · [Исправляемый установочный слой](scripts/lib/install_common.sh)
+
+Корневой `CLAUDE.md`, шаблоны и `.claude/settings.json` являются частью сборки. В корневых настройках всё ещё описаны хуки старого цикла, включая отметки перед сжатием контекста. Для разбора исходника достаточно открыть раздел README и конкретный шаблон или скрипт. Изменения комплекта установки следует проверять как изменения фреймворка с учётом того, какие файлы получает проект. [Сборщик](scripts/build-release.sh) · [Шаблон инструкций](CLAUDE.md) · [Исторический хук](.claude/hooks/pre-compact.sh)
+
 [![Version](https://img.shields.io/badge/version-v6.3.0-2563eb)](https://github.com/alexeykrol/claude-code-starter)
 [![Status](https://img.shields.io/badge/status-active-16a34a)](https://github.com/alexeykrol/claude-code-starter)
 [![Installer](https://img.shields.io/badge/installer-single--file-f59e0b)](https://github.com/alexeykrol/claude-code-starter/blob/main/init-project.sh)
