@@ -1,7 +1,7 @@
 ---
 name: housekeeping
 description: "Обслуживание content-проекта: индексы, metadata, snapshot, links, sources."
-allowed-tools: Read Edit Write Glob Grep Bash
+allowed-tools: Read Glob Grep
 disable-model-invocation: true
 ---
 
@@ -50,7 +50,7 @@ disable-model-invocation: true
 - Source hierarchy не изменилась?
 - Audience и content_type не устарели?
 
-Если обнаружен drift — обновить `CLAUDE.md` автоматически.
+Покажи подтверждённое расхождение и его источник. Если задача включает актуализацию, поправь относящийся к ней раздел, сохраняя пользовательские и действующие ограничения.
 
 ### 7. Commit Hygiene
 - No secrets
@@ -66,7 +66,7 @@ disable-model-invocation: true
 
 ## When To Run
 
-- перед push
+- для проверки готовности к согласованному push
 - перед handoff
 - после массового перемещения файлов
 - после генерации нового bundle

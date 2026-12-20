@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Claude Code Starter — Installer
-# Version: 6.3.0 (orchestrator model: owner above production, agent runs workers)
+# Version: 6.4.0
 #
 # Public entrypoint for every installation scenario:
 # - new project bootstrap (code, content, or hybrid)
@@ -21,23 +21,22 @@
 #   bash init-project.sh --mode init                         # Force bootstrap mode
 #   bash init-project.sh --mode migrate                      # Force migration mode
 #   bash init-project.sh --template /path/to/local/framework
-#   bash init-project.sh --rollback                          # Restore latest backup
-#   bash init-project.sh --apply-proposal                    # Apply CLAUDE.md merge proposal
-#   bash init-project.sh --force                             # Overwrite existing files
+#   bash init-project.sh --dry-run                           # Preview all project changes
+#   bash init-project.sh --rollback                          # Reverse latest v6.4 transaction
 #
 
 set -euo pipefail
 
-VERSION="${FRAMEWORK_VERSION:-6.3.0}"
+VERSION="${FRAMEWORK_VERSION:-6.4.0}"
 REPO="${FRAMEWORK_REPO:-alexeykrol/claude-code-starter}"
 ARCHIVE_URL="${FRAMEWORK_ARCHIVE_URL:-https://github.com/${REPO}/releases/download/v${VERSION}/framework.tar.gz}"
-FALLBACK_URL="${FRAMEWORK_FALLBACK_URL:-https://codeload.github.com/${REPO}/tar.gz/refs/heads/main}"
+FALLBACK_URL="${FRAMEWORK_FALLBACK_URL:-https://codeload.github.com/${REPO}/tar.gz/refs/tags/v${VERSION}}"
 GIT_URL="${FRAMEWORK_GIT_URL:-https://github.com/${REPO}.git}"
 
-PROJECT_DIR="$(pwd)"
+PROJECT_DIR="$(pwd -P)"
 SCRIPT_PATH="${BASH_SOURCE[0]}"
-SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
-TEMP_DIR="$(mktemp -d "/tmp/claude-code-starter-XXXXXX")"
+SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd -P)"
+TEMP_DIR=""
 
 PROJECT_NAME=""
 FORCE_MODE=""
@@ -45,7 +44,7 @@ TEMPLATE_PATH=""
 PROJECT_TYPE=""
 CONTENT_TYPE=""
 SPECIAL_MODE=""
-FORCE_FLAG=""
+DRY_RUN=""
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -82,14 +81,21 @@ Options:
   --mode init               Force bootstrap mode
   --mode migrate            Force additive migration mode
   --template /path          Use a local framework checkout instead of downloading
-  --rollback                Restore from the latest .claude/backup-*/ snapshot
-  --apply-proposal          Apply .claude/CLAUDE.md.merge-proposal.md
-  --force                   Overwrite existing files (developer use)
+  --dry-run                 Print the same project plan without writing any files
+  --rollback                Reverse the latest v6.4 transaction (also supports --dry-run)
   --help                    Show this help
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --name|--mode|--template|--type|--content-type)
+            if [ "$#" -lt 2 ] || [[ "$2" = --* ]]; then
+                log_error "Missing value for $1" >&2
+                exit 1
+            fi
+            ;;
+    esac
     case "$1" in
         --name)
             PROJECT_NAME="${2:-}"
@@ -116,11 +122,15 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --apply-proposal)
-            SPECIAL_MODE="apply-proposal"
-            shift
+            log_error "--apply-proposal is not supported in v6.4; edit local conflicts manually, then rerun --dry-run." >&2
+            exit 1
             ;;
         --force)
-            FORCE_FLAG="--force"
+            log_error "--force is not supported in v6.4; review and resolve local edits manually." >&2
+            exit 1
+            ;;
+        --dry-run)
+            DRY_RUN="--dry-run"
             shift
             ;;
         --help|-h)
@@ -149,17 +159,23 @@ download_file() {
     fi
 }
 
+has_local_payload_layout() {
+    [ -f "$SCRIPT_DIR/scripts/lib/project_transaction.py" ] || { \
+        [ -f "$SCRIPT_DIR/scripts/init-project.sh" ] && [ -f "$SCRIPT_DIR/scripts/migrate.sh" ] && \
+            [ -d "$SCRIPT_DIR/.claude/rules" ]; }
+}
+
 resolve_source_dir() {
     local source_dir=""
     local archive_path=""
 
     if [ -n "$TEMPLATE_PATH" ]; then
         if [ ! -d "$TEMPLATE_PATH" ]; then
-            log_error "Template path not found: $TEMPLATE_PATH"
+            log_error "Template path not found: $TEMPLATE_PATH" >&2
             exit 1
         fi
-        source_dir="$TEMPLATE_PATH"
-    elif [ -f "$SCRIPT_DIR/scripts/init-project.sh" ] && [ -f "$SCRIPT_DIR/scripts/migrate.sh" ] && [ -d "$SCRIPT_DIR/.claude/rules" ]; then
+        source_dir="$(cd "$TEMPLATE_PATH" && pwd -P)"
+    elif has_local_payload_layout; then
         source_dir="$SCRIPT_DIR"
     else
         archive_path="$TEMP_DIR/framework.tar.gz"
@@ -168,26 +184,28 @@ resolve_source_dir() {
         if download_file "$ARCHIVE_URL" "$archive_path"; then
             log_success "Downloaded release payload" >&2
             tar -xzf "$archive_path" -C "$TEMP_DIR"
-            source_dir="$(find "$TEMP_DIR" -mindepth 1 -maxdepth 2 -type d -exec test -f '{}/scripts/init-project.sh' ';' -print | head -1)"
-        elif git clone --depth 1 "$GIT_URL" "$TEMP_DIR/payload" >/dev/null 2>&1; then
+            source_dir="$(find "$TEMP_DIR" -mindepth 1 -maxdepth 2 -type d -exec test -f '{}/scripts/init-project.sh' ';' -print -quit)"
+        elif git clone --depth 1 --branch "v${VERSION}" "$GIT_URL" "$TEMP_DIR/payload" >/dev/null 2>&1 && \
+            tag_commit="$(git -C "$TEMP_DIR/payload" rev-parse --verify "refs/tags/v${VERSION}^{commit}" 2>/dev/null)" && \
+            [ "$(git -C "$TEMP_DIR/payload" rev-parse --verify HEAD)" = "$tag_commit" ]; then
             log_success "Cloned framework payload via git" >&2
             source_dir="$TEMP_DIR/payload"
         else
-            log_warning "Release payload unavailable. Falling back to repository snapshot." >&2
+            log_warning "Release payload unavailable. Trying the v${VERSION} tag archive." >&2
             download_file "$FALLBACK_URL" "$archive_path"
             tar -xzf "$archive_path" -C "$TEMP_DIR"
-            source_dir="$(find "$TEMP_DIR" -mindepth 1 -maxdepth 2 -type d -exec test -f '{}/scripts/init-project.sh' ';' -print | head -1)"
+            source_dir="$(find "$TEMP_DIR" -mindepth 1 -maxdepth 2 -type d -exec test -f '{}/scripts/init-project.sh' ';' -print -quit)"
         fi
     fi
 
-    if [ -z "$source_dir" ] || [ ! -f "$source_dir/scripts/init-project.sh" ] || [ ! -f "$source_dir/scripts/migrate.sh" ]; then
-        log_error "Framework payload is incomplete. Expected scripts/init-project.sh and scripts/migrate.sh."
+    if [ -z "$source_dir" ] || [ ! -f "$source_dir/scripts/init-project.sh" ] || [ ! -f "$source_dir/scripts/migrate.sh" ] || [ ! -f "$source_dir/scripts/lib/project_transaction.py" ]; then
+        log_error "Framework payload is incomplete or predates v6.4." >&2
         exit 1
     fi
 
     if [ "$PROJECT_DIR" = "$source_dir" ]; then
-        log_error "You are in the framework repository itself."
-        echo "Run this launcher from a target project directory, or copy the file there."
+        log_error "You are in the framework repository itself." >&2
+        echo "Run this launcher from a target project directory, or copy the file there." >&2
         exit 1
     fi
 
@@ -260,7 +278,8 @@ build_internal_args() {
     [ -n "$PROJECT_NAME" ]  && INTERNAL_ARGS+=("--name" "$PROJECT_NAME")
     [ -n "$PROJECT_TYPE" ]  && INTERNAL_ARGS+=("--type" "$PROJECT_TYPE")
     [ -n "$CONTENT_TYPE" ]  && INTERNAL_ARGS+=("--content-type" "$CONTENT_TYPE")
-    [ -n "$FORCE_FLAG" ]    && INTERNAL_ARGS+=("$FORCE_FLAG")
+    [ -n "$DRY_RUN" ]       && INTERNAL_ARGS+=("$DRY_RUN")
+    return 0
 }
 
 run_internal_init() {
@@ -278,11 +297,14 @@ run_internal_migrate() {
 run_special_mode() {
     local source_dir="$1"
     local mode="$2"
-    # Special modes (rollback, apply-proposal) operate on the project directory
-    # via migrate.sh which already supports them.
-    bash "$source_dir/scripts/migrate.sh" --template "$source_dir" "--$mode"
+    # Rollback uses exactly the same project journal and preflight.
+    build_internal_args "$source_dir"
+    bash "$source_dir/scripts/migrate.sh" "${INTERNAL_ARGS[@]}" "--$mode"
 }
 
+if [ -z "$TEMPLATE_PATH" ] && ! has_local_payload_layout; then
+    TEMP_DIR="$(mktemp -d "/tmp/claude-code-starter-XXXXXX")"
+fi
 SOURCE_DIR="$(resolve_source_dir)"
 
 echo ""
@@ -291,7 +313,7 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 echo ""
 log_info "Target project: $(basename "$PROJECT_DIR")"
 
-# Handle special modes (rollback, apply-proposal) directly — no scenario detection.
+# Handle rollback directly — no scenario detection.
 if [ -n "$SPECIAL_MODE" ]; then
     log_info "Special mode: $SPECIAL_MODE"
     echo ""
@@ -315,7 +337,7 @@ case "$SCENARIO" in
         ;;
     legacy)
         log_info "Scenario detected: legacy framework installation"
-        log_info "Running additive migration."
+        log_info "Planning an upgrade and exact-match retirement of stock legacy assets."
         echo ""
         run_internal_migrate "$SOURCE_DIR"
         ;;

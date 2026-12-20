@@ -2,17 +2,8 @@
 #
 # save-dialogs.sh — preserve Claude Code session JSONL files into project archive.
 #
-# TODO(manager): wire this into scripts/lib/install_common.sh so that
-#   install_common() copies scripts/save-dialogs.sh into the target project,
-#   and install_gitignore() adds these lines for shared/public mode:
-#     .claude/dialogs/*.jsonl
-#     .claude/dialogs/INDEX.md
-#   Also copy templates/global/skills/save-dialog/ to each project type's
-#   skills install loop, and the rule (dialog-preservation.md) to the rule
-#   install loop. Currently only this repo's own .claude/ is wired manually.
-#
 # Behavior:
-#   - Reads from $HOME/.claude/projects/<encoded-cwd>/*.jsonl
+#   - Reads the current project's JSONL files from Claude Code's config directory
 #   - Copies each into .claude/dialogs/<YYYY-MM-DD>_<session-id-short>.jsonl
 #   - Idempotent: skips files whose hash matches an existing copy
 #   - Updates .claude/dialogs/INDEX.md with one row per new/updated file
@@ -20,14 +11,17 @@
 #
 # Usage:
 #   bash scripts/save-dialogs.sh
+#   bash scripts/save-dialogs.sh --session <full-session-id>
 #   bash scripts/save-dialogs.sh --note "тема диалога"
 #
 # Exits 0 even when source directory missing (prints a warning).
 
 set -euo pipefail
+umask 077
 
 # ---------- args ----------
 NOTE=""
+SESSION=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --note)
@@ -43,9 +37,17 @@ while [ $# -gt 0 ]; do
             NOTE="${1#--note=}"
             shift
             ;;
+        --session)
+            if [ "$#" -lt 2 ] || [[ ! "$2" =~ ^[[:alnum:]][[:alnum:]-]*$ ]]; then
+                echo "save-dialogs.sh: --session requires a full session ID" >&2
+                exit 1
+            fi
+            SESSION="$2"
+            shift 2
+            ;;
         -h|--help)
             cat <<EOF
-Usage: save-dialogs.sh [--note "topic"]
+Usage: save-dialogs.sh [--session full-session-id] [--note "topic"]
 Preserves Claude Code JSONL session logs into .claude/dialogs/.
 EOF
             exit 0
@@ -66,7 +68,7 @@ CWD="$(pwd)"
 #   /Users/foo/my_proj  -> -Users-foo-my-proj
 ENCODED="$(printf '%s' "$CWD" | sed -e 's|/|-|g' -e 's|_|-|g')"
 
-SRC_DIR="$HOME/.claude/projects/$ENCODED"
+SRC_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/$ENCODED"
 DST_DIR="./.claude/dialogs"
 INDEX="$DST_DIR/INDEX.md"
 
@@ -74,6 +76,16 @@ INDEX="$DST_DIR/INDEX.md"
 if [ ! -d "$SRC_DIR" ]; then
     echo "save-dialogs.sh: no Claude Code project dir at $SRC_DIR — nothing to save"
     exit 0
+fi
+
+if [ -L .claude ] || [ -L "$DST_DIR" ] || [ -L "$INDEX" ]; then
+    echo "save-dialogs.sh: archive path contains a symbolic link" >&2
+    exit 1
+fi
+
+if [ -n "$SESSION" ] && { [ ! -f "$SRC_DIR/$SESSION.jsonl" ] || [ -L "$SRC_DIR/$SESSION.jsonl" ]; }; then
+    echo "save-dialogs.sh: requested session was not found for this project" >&2
+    exit 1
 fi
 
 mkdir -p "$DST_DIR"
@@ -127,14 +139,15 @@ SAVED=0
 NEW=0
 UPDATED=0
 
-# Collect JSONLs (avoid mapfile / readarray for bash-3 compat)
-JSONLS=""
+# Collect JSONLs without interpreting whitespace as a path separator.
+JSONLS=()
 for f in "$SRC_DIR"/*.jsonl; do
-    [ -f "$f" ] || continue
-    JSONLS="$JSONLS$f"$'\n'
+    if [ -f "$f" ] && [ ! -L "$f" ] && { [ -z "$SESSION" ] || [ "${f##*/}" = "$SESSION.jsonl" ]; }; then
+        JSONLS+=("$f")
+    fi
 done
 
-if [ -z "$JSONLS" ]; then
+if [ "${#JSONLS[@]}" -eq 0 ]; then
     echo "save-dialogs.sh: no *.jsonl files in $SRC_DIR"
     exit 0
 fi
@@ -142,12 +155,7 @@ fi
 ensure_index_header
 
 # ---------- iterate ----------
-# Use process substitution carefully — keep counters in main shell by reading
-# from a here-string (bash 3.2 compatible).
-while IFS= read -r SRC; do
-    [ -z "$SRC" ] && continue
-    [ -f "$SRC" ] || continue
-
+for SRC in "${JSONLS[@]}"; do
     BASENAME="$(basename "$SRC")"
     SESSION_FULL="${BASENAME%.jsonl}"
     # first 8 chars of session id
@@ -156,6 +164,10 @@ while IFS= read -r SRC; do
     [ -z "$DATE_STR" ] && DATE_STR="$(date '+%Y-%m-%d')"
 
     DST="$DST_DIR/${DATE_STR}_${SESSION_SHORT}.jsonl"
+    if [ -L "$DST" ]; then
+        echo "save-dialogs.sh: refusing to follow a symbolic link in the archive" >&2
+        exit 1
+    fi
 
     STATUS=""
     if [ -f "$DST" ]; then
@@ -181,12 +193,12 @@ while IFS= read -r SRC; do
     if [ "$STATUS" = "new" ]; then
         FILE_NAME="$(basename "$DST")"
         # Escape pipe chars in note (paranoia)
-        SAFE_NOTE="$(printf '%s' "$NOTE" | sed 's/|/\\|/g')"
+        SAFE_NOTE="$(printf '%s' "$NOTE" | tr '\r\n' '  ' | sed 's/|/\\|/g')"
         printf '| %s | %s | %s | %s |\n' \
             "$DATE_STR" "$FILE_NAME" "$SESSION_SHORT" "$SAFE_NOTE" \
             >> "$INDEX"
     fi
-done <<< "$JSONLS"
+done
 
 # ---------- summary ----------
 TOTAL=0

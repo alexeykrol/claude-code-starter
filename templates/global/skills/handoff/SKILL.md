@@ -1,7 +1,7 @@
 ---
 name: handoff
 description: "Prepare reliable, role-typed cross-session handoffs for any project. Use when the user runs /handoff, asks to create, update, improve, or use a handoff / transition file / context bridge; pass work to a new Claude Code session, thread, agent, owner, or executor; spin up parallel sessions on a project; close or archive a source session before compaction; preserve project context; generate a kickoff prompt; or evaluate a new session's Verification Report. Always perform a pre-handoff documentation/state audit, reconcile stale docs with facts when safe, ground-verify commands, preserve dirty-tree boundaries, make the next session read and verify context, and when it reports back, judge whether it understood the context accurately rather than assigning its next work."
-allowed-tools: Read Write Edit Glob Grep Bash
+allowed-tools: Read Write Edit Glob Grep
 disable-model-invocation: false
 ---
 
@@ -284,28 +284,25 @@ Verification Report accepted. The target session understood the scope,
 boundaries and current state correctly. Source session can be archived.
 ```
 
-### 7. Commit And Push When Safe
+### 7. Record And Verify Local Changes
 
 If the project is a git repo and the user did not prohibit git actions:
 
 - Commit scoped doc/contract/guard/handoff changes after verification. Follow
   the project commit policy (`repo_access` in `manifest.md`,
-  `commit-policy.md`): `git add` specific files only — never `git add .` or
-  `git add -A`. In `public`/`private-shared` repos, `.handoffs/` is a process
-  artifact — keep it local/gitignored unless the project says otherwise; in
-  `private-solo` committing it is fine.
+  `commit-policy.md`). Review any staged changes and stage and commit only the
+  named, task-owned files. Keep `.handoffs/` local in `public`/`private-shared`,
+  or when the access mode is unknown. In `private-solo`, commit it when the
+  task and project policy permit.
 - Use a clear commit message such as
   `docs(handoff): add <topic> handoff` or
   `docs(<scope>): reconcile docs before handoff`.
-- Push when the branch has a configured remote, authentication works, and doing
-  so does not require staging unrelated dirty files. Pushes to main/production
-  follow the production-safety rule — confirmation required.
-- If push is not safe or not possible, record that explicitly in the handoff or
-  final response.
+- Push only with the owner's explicit authorization for the branch and target.
+  Record whether the handoff is available to the receiving session.
 
 Committing the handoff changes branch history. After committing, ensure the
 handoff's Grounded Facts are still phrased correctly for the next session.
-Update or amend if necessary.
+If needed, correct the handoff within the task's ownership boundaries.
 
 ## Final Response
 

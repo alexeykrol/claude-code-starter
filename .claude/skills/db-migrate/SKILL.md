@@ -6,7 +6,7 @@ paths:
   - "**/migrations/**"
   - "**/db/**"
   - "**/*.sql"
-allowed-tools: Read Edit Write Glob Grep Bash
+allowed-tools: Read Edit Write Glob Grep
 disable-model-invocation: true
 ---
 
@@ -50,10 +50,10 @@ sqlite3 database.db ".schema" > schema-sqlite.sql
 
 ### 5. Деплой
 
-**Staging (автономно):**
+**Staging (после разрешения на целевую среду):**
 ```bash
 # Применить на staging
-psql $STAGING_DATABASE_URL -f migration.sql
+psql "$STAGING_DATABASE_URL" -f migration.sql
 ```
 
 **Production (с подтверждением):**
@@ -65,7 +65,7 @@ psql $STAGING_DATABASE_URL -f migration.sql
 ## Supabase-специфика
 
 - Автоматически добавлять RLS policies
-- Использовать Supabase CLI если доступен:
+- Использовать Supabase CLI после проверки связанного проекта и разрешения на применение миграций:
   ```bash
   supabase db push
   ```

@@ -1,3 +1,14 @@
+---
+paths:
+  - "**/source/**"
+  - "**/sources/**"
+  - "**/bible/**"
+  - "**/briefs/**"
+  - "**/research/**"
+  - "**/sources.md"
+  - "**/source-map.md"
+---
+
 # Rule: Source Management
 
 ## Purpose

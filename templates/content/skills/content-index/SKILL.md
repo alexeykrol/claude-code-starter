@@ -1,7 +1,7 @@
 ---
 name: content-index
 description: "Построение и обновление индексов, registry, оглавлений, course maps, cross-links."
-allowed-tools: Read Write Edit Glob Grep Bash
+allowed-tools: Read Write Edit Glob Grep
 disable-model-invocation: false
 ---
 

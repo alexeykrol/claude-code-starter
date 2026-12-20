@@ -101,38 +101,17 @@ assert_glob_exists() {
 # Fixture lifecycle
 # ----------------------------------------------------------------------------
 
-# Each test gets its own /tmp dir. cleanup_fixture is called in trap so that
-# failure mid-test does not leave junk behind.
-CURRENT_FIXTURE=""
-
-cleanup_all_fixtures() {
-    # Final safety net — wipe any leftover /tmp/test-cs-* dirs and stray logs.
-    rm -rf /tmp/test-cs-1 /tmp/test-cs-2 /tmp/test-cs-3 /tmp/test-cs-4 \
-           /tmp/test-cs-5 /tmp/test-cs-6 /tmp/test-cs-7 /tmp/test-cs-8 \
-           2>/dev/null || true
-    rm -f /tmp/test-cs-*.log /tmp/cs-snapshot-*.md 2>/dev/null || true
-}
-
-trap cleanup_all_fixtures EXIT
+FIXTURE_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/starter-smoke.XXXXXX")" || exit 1
+trap 'rm -rf -- "$FIXTURE_ROOT"' EXIT
 
 setup_fixture() {
-    local name="$1"
-    local dir="/tmp/test-cs-${name}"
-    rm -rf "$dir"
-    mkdir -p "$dir"
-    CURRENT_FIXTURE="$dir"
-    echo "$dir"
+    local dir="$FIXTURE_ROOT/test-cs-$1"
+    mkdir -p -- "$dir"
+    printf '%s\n' "$dir"
 }
 
-# Direct cleanup helper — invoked from run_test in the parent shell after the
-# subshell test finishes, since setup_fixture's CURRENT_FIXTURE assignment
-# inside the subshell does not propagate.
 cleanup_dir_by_name() {
-    local name="$1"
-    local dir="/tmp/test-cs-${name}"
-    if [ -d "$dir" ]; then
-        rm -rf "$dir"
-    fi
+    rm -rf -- "$FIXTURE_ROOT/test-cs-$1"
 }
 
 # ----------------------------------------------------------------------------
@@ -181,12 +160,12 @@ test_install_code_empty() {
     bash "$REPO_DIR/scripts/init-project.sh" \
         --type code \
         --name "Test Code" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-1.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-1.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  installer exit code: $rc"
         echo "  --- last 20 lines of log ---"
-        tail -20 /tmp/test-cs-1.log
+        tail -20 "$FIXTURE_ROOT/test-cs-1.log"
         return 1
     fi
 
@@ -197,7 +176,8 @@ test_install_code_empty() {
     assert_file_exists ".claude/skills/finish/SKILL.md"       "skills/finish/SKILL.md installed"       || fail=1
     assert_file_exists ".claude/agents/researcher/researcher.md" "agents/researcher installed"         || fail=1
     assert_file_exists ".claude/agents/implementer/implementer.md" "agents/implementer installed"      || fail=1
-    assert_file_exists ".claude/hooks/pre-compact.sh"         "hooks/pre-compact.sh installed"         || fail=1
+    assert_file_contains ".claude/settings.json" '"PostCompact"' "read-only recovery registered" || fail=1
+    assert_file_not_contains ".claude/settings.json" '"PreCompact"' "automatic pre-compact write absent" || fail=1
     assert_file_exists "manifest.md"                          "manifest.md created"                    || fail=1
     assert_file_contains "manifest.md" "project_type=code"    "manifest.md has project_type=code"      || fail=1
     assert_file_exists "CLAUDE.md"                            "CLAUDE.md created"                      || fail=1
@@ -217,11 +197,11 @@ test_install_content_book() {
         --type content \
         --content-type book \
         --name "Test Book" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-2.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-2.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  installer exit code: $rc"
-        tail -20 /tmp/test-cs-2.log
+        tail -20 "$FIXTURE_ROOT/test-cs-2.log"
         return 1
     fi
 
@@ -271,11 +251,11 @@ test_install_content_course() {
         --type content \
         --content-type course \
         --name "Test Course" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-3.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-3.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  installer exit code: $rc"
-        tail -20 /tmp/test-cs-3.log
+        tail -20 "$FIXTURE_ROOT/test-cs-3.log"
         return 1
     fi
 
@@ -310,11 +290,11 @@ test_install_hybrid() {
         --type hybrid \
         --content-type book \
         --name "Test Hybrid" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-4.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-4.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  installer exit code: $rc"
-        tail -20 /tmp/test-cs-4.log
+        tail -20 "$FIXTURE_ROOT/test-cs-4.log"
         return 1
     fi
 
@@ -361,11 +341,11 @@ test_auto_detect_book() {
 
     bash "$REPO_DIR/scripts/init-project.sh" \
         --name "Auto Detect" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-5.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-5.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  installer exit code: $rc"
-        tail -25 /tmp/test-cs-5.log
+        tail -25 "$FIXTURE_ROOT/test-cs-5.log"
         return 1
     fi
 
@@ -403,11 +383,11 @@ EOF
 
     bash "$REPO_DIR/scripts/migrate.sh" \
         --type code \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-6.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-6.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  installer exit code: $rc"
-        tail -25 /tmp/test-cs-6.log
+        tail -25 "$FIXTURE_ROOT/test-cs-6.log"
         return 1
     fi
 
@@ -416,7 +396,7 @@ EOF
     assert_file_contains "CLAUDE.md" "Another Custom Section"  "CLAUDE.md preserved Another Custom Section" || fail=1
     assert_glob_exists  ".claude/backup-*"                     "backup directory created"                   || fail=1
     # The backup itself should contain the original CLAUDE.md
-    if ls .claude/backup-*/CLAUDE.md >/dev/null 2>&1; then
+    if ls .claude/backup-*/before/CLAUDE.md >/dev/null 2>&1; then
         echo -e "  ${GREEN}OK${NC}   backup contains CLAUDE.md"
     else
         echo -e "  ${RED}MISS${NC} backup directory has no CLAUDE.md"
@@ -438,11 +418,11 @@ test_rollback() {
     bash "$REPO_DIR/scripts/init-project.sh" \
         --type code \
         --name "Rollback Test" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-7-install.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-7-install.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  install failed (rc=$rc)"
-        tail -20 /tmp/test-cs-7-install.log
+        tail -20 "$FIXTURE_ROOT/test-cs-7-install.log"
         return 1
     fi
 
@@ -451,36 +431,24 @@ test_rollback() {
         echo "  CLAUDE.md missing after install"
         return 1
     fi
-    cp CLAUDE.md /tmp/cs-snapshot-7.md
+    cp CLAUDE.md "$FIXTURE_ROOT/cs-snapshot-7.md"
 
-    # Modify CLAUDE.md
     echo "modified" > CLAUDE.md
+    bash "$REPO_DIR/scripts/init-project.sh" --rollback --template "$REPO_DIR" >"$FIXTURE_ROOT/test-cs-7-rollback.log" 2>&1
+    if [ "$?" -ne 2 ] || [ "$(cat CLAUDE.md)" != "modified" ]; then
+        tail -20 "$FIXTURE_ROOT/test-cs-7-rollback.log"
+        return 1
+    fi
 
-    # Run rollback (via launcher or migrate.sh — use init-project.sh internal)
-    bash "$REPO_DIR/scripts/init-project.sh" \
-        --rollback \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-7-rollback.log 2>&1
-    rc=$?
-    if [ "$rc" -ne 0 ]; then
-        echo "  rollback failed (rc=$rc)"
-        tail -20 /tmp/test-cs-7-rollback.log
+    cp "$FIXTURE_ROOT/cs-snapshot-7.md" CLAUDE.md
+    bash "$REPO_DIR/scripts/init-project.sh" --rollback --template "$REPO_DIR" >"$FIXTURE_ROOT/test-cs-7-rollback.log" 2>&1
+    if [ "$?" -ne 0 ] || [ -e "CLAUDE.md" ]; then
+        tail -20 "$FIXTURE_ROOT/test-cs-7-rollback.log"
         return 1
     fi
 
     local fail=0
-    # Backup directory must still exist after rollback
     assert_glob_exists ".claude/backup-*" "backup preserved after rollback" || fail=1
-
-    # Best-effort: rollback should have brought back something — either CLAUDE.md
-    # matches the post-install snapshot, OR (if no CLAUDE.md was backed up) it
-    # left the modified file untouched. We accept either as "ran without error".
-    if [ -f "CLAUDE.md" ]; then
-        echo -e "  ${GREEN}OK${NC}   CLAUDE.md still present"
-    else
-        echo -e "  ${YELLOW}WARN${NC} CLAUDE.md missing after rollback (acceptable for fresh install)"
-    fi
-
-    rm -f /tmp/cs-snapshot-7.md
     return $fail
 }
 
@@ -495,11 +463,11 @@ test_force() {
     bash "$REPO_DIR/scripts/init-project.sh" \
         --type code \
         --name "Force Test" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-8a.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-8a.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  first install failed (rc=$rc)"
-        tail -20 /tmp/test-cs-8a.log
+        tail -20 "$FIXTURE_ROOT/test-cs-8a.log"
         return 1
     fi
 
@@ -522,18 +490,18 @@ test_force() {
         --type code \
         --name "Force Test" \
         --template "$REPO_DIR" \
-        --force </dev/null >/tmp/test-cs-8b.log 2>&1
+        --force </dev/null >"$FIXTURE_ROOT/test-cs-8b.log" 2>&1
     rc=$?
-    if [ "$rc" -ne 0 ]; then
-        echo "  forced install failed (rc=$rc)"
-        tail -20 /tmp/test-cs-8b.log
+    if [ "$rc" -ne 1 ]; then
+        echo "  expected --force refusal (rc=$rc)"
+        tail -20 "$FIXTURE_ROOT/test-cs-8b.log"
         return 1
     fi
 
     local fail=0
-    assert_file_not_contains ".claude/rules/autonomy.md" \
+    assert_file_contains ".claude/rules/autonomy.md" \
         "MANUAL_EDIT_SENTINEL_DO_NOT_KEEP" \
-        "--force replaced manually edited file" || fail=1
+        "--force preserved manually edited file" || fail=1
 
     return $fail
 }
@@ -549,10 +517,10 @@ test_memory_layers_code() {
     bash "$REPO_DIR/scripts/init-project.sh" \
         --type code \
         --name "Test Memory" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-9.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-9.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
-        tail -20 /tmp/test-cs-9.log
+        tail -20 "$FIXTURE_ROOT/test-cs-9.log"
         return 1
     fi
 
@@ -598,10 +566,10 @@ test_memory_layers_content() {
         --type content \
         --content-type book \
         --name "Test Content Memory" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-10.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-10.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
-        tail -20 /tmp/test-cs-10.log
+        tail -20 "$FIXTURE_ROOT/test-cs-10.log"
         return 1
     fi
 
@@ -627,27 +595,27 @@ test_save_dialogs_idempotent() {
     bash "$REPO_DIR/scripts/init-project.sh" \
         --type code \
         --name "Test Save Dialogs" \
-        --template "$REPO_DIR" </dev/null >/tmp/test-cs-11.log 2>&1
+        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-11.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
-        tail -20 /tmp/test-cs-11.log
+        tail -20 "$FIXTURE_ROOT/test-cs-11.log"
         return 1
     fi
 
     local fail=0
     # First run should not error even if no source jsonls exist
-    bash scripts/save-dialogs.sh >/tmp/test-cs-11-sd.log 2>&1
+    bash scripts/save-dialogs.sh >"$FIXTURE_ROOT/test-cs-11-sd.log" 2>&1
     local sd_rc=$?
     if [ "$sd_rc" -ne 0 ]; then
         echo "  save-dialogs.sh exit code: $sd_rc"
-        tail -10 /tmp/test-cs-11-sd.log
+        tail -10 "$FIXTURE_ROOT/test-cs-11-sd.log"
         fail=1
     else
         echo -e "  ${GREEN}OK${NC}   save-dialogs.sh exits 0 with no source jsonls"
     fi
 
     # Second run idempotent
-    bash scripts/save-dialogs.sh >/tmp/test-cs-11-sd2.log 2>&1
+    bash scripts/save-dialogs.sh >"$FIXTURE_ROOT/test-cs-11-sd2.log" 2>&1
     if [ "$?" -ne 0 ]; then
         echo "  second run failed"
         fail=1
@@ -664,7 +632,7 @@ test_save_dialogs_idempotent() {
 
 echo ""
 echo "===================================="
-echo " Claude Code Starter v6.2 — smoke   "
+echo " Claude Code Starter v6.4 — smoke   "
 echo "===================================="
 echo " repo: $REPO_DIR"
 echo "===================================="
@@ -676,13 +644,13 @@ run_test "install_hybrid"                   4 test_install_hybrid
 run_test "auto_detect_book_project"         5 test_auto_detect_book
 run_test "migrate_with_existing_claude_md"  6 test_migrate_existing_claude
 run_test "rollback_after_install"           7 test_rollback
-run_test "force_overwrite"                  8 test_force
+run_test "force_refuses_overwrite"                  8 test_force
 run_test "v6.2_memory_layers_code"          9 test_memory_layers_code
 run_test "v6.2_memory_layers_content"      10 test_memory_layers_content
 run_test "v6.2_save_dialogs_idempotent"    11 test_save_dialogs_idempotent
 
 # Final cleanup of any logs
-rm -f /tmp/test-cs-*.log /tmp/cs-snapshot-*.md 2>/dev/null || true
+
 
 echo ""
 echo "===================================="

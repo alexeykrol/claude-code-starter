@@ -1,0 +1,1843 @@
+{
+  "assets": {
+    ".claude/COMMIT_POLICY.md": {
+      "4942318c4960053d71dd57f83d2273f244a1b2def5a884cdde8ae545aa6e88a5": [
+        "archive-v4-head-2026-04-06:.claude/COMMIT_POLICY.md",
+        "v3.1.0:.claude/COMMIT_POLICY.md",
+        "v3.1.1:.claude/COMMIT_POLICY.md",
+        "v4.0.0:.claude/COMMIT_POLICY.md",
+        "v4.0.1:.claude/COMMIT_POLICY.md",
+        "v4.0.2:.claude/COMMIT_POLICY.md"
+      ],
+      "d2d903cdc9efb013fdfdd20d28b8a5ae9156bf366417c81e6a841d8bc3799d68": [
+        "v2.5.0:.claude/COMMIT_POLICY.md"
+      ],
+      "e21bff1ba4bab83f473aca7aec582b76d356d87a7fe98e739471b5879393cc37": [
+        "v2.5.1:.claude/COMMIT_POLICY.md",
+        "v3.0.0:.claude/COMMIT_POLICY.md"
+      ]
+    },
+    ".claude/agents/content-reviewer/content-reviewer.md": {
+      "5cbfe4394c1d5c51ca2b6beff1e675e031f61782c541ccaeffa1cb6cd31dee48": [
+        "v6.1.0:templates/content/agents/reviewer/reviewer.md",
+        "v6.2.0:templates/content/agents/reviewer/reviewer.md",
+        "v6.2.1:templates/content/agents/reviewer/reviewer.md",
+        "v6.3.0:templates/content/agents/reviewer/reviewer.md"
+      ]
+    },
+    ".claude/agents/editor/editor.md": {
+      "00dfddcab19dd102595dd2830ef89d261979a92f77951faf1ba2eb3fd9b6f246": [
+        "v6.1.0:templates/content/agents/editor/editor.md",
+        "v6.2.0:templates/content/agents/editor/editor.md",
+        "v6.2.1:templates/content/agents/editor/editor.md",
+        "v6.3.0:templates/content/agents/editor/editor.md"
+      ]
+    },
+    ".claude/agents/implementer/implementer.md": {
+      "60df7021ba6d091efe1cea0292b5ccd095b6a114d8fafdebfeda1bba9c98c5c6": [
+        "v5.0-hook-merge-fix:.claude/agents/implementer/implementer.md",
+        "v5.0-source:.claude/agents/implementer/implementer.md",
+        "v6.1.0:.claude/agents/implementer/implementer.md",
+        "v6.2.0:.claude/agents/implementer/implementer.md",
+        "v6.2.1:.claude/agents/implementer/implementer.md",
+        "v6.3.0:.claude/agents/implementer/implementer.md"
+      ]
+    },
+    ".claude/agents/researcher/researcher.md": {
+      "699c80105f8ac1e66167ce60241e9bab17c32de5c09a5769bd2e7cbdd7849da7": [
+        "v5.0-hook-merge-fix:.claude/agents/researcher/researcher.md",
+        "v5.0-source:.claude/agents/researcher/researcher.md",
+        "v6.1.0:.claude/agents/researcher/researcher.md",
+        "v6.2.0:.claude/agents/researcher/researcher.md",
+        "v6.2.1:.claude/agents/researcher/researcher.md",
+        "v6.3.0:.claude/agents/researcher/researcher.md"
+      ]
+    },
+    ".claude/agents/reviewer/reviewer.md": {
+      "1dd14a8393637923b4a2d66fc9fb4d9e78dae9fe3136cb627f97eae3433f1686": [
+        "v5.0-hook-merge-fix:.claude/agents/reviewer/reviewer.md",
+        "v5.0-source:.claude/agents/reviewer/reviewer.md",
+        "v6.1.0:.claude/agents/reviewer/reviewer.md",
+        "v6.2.0:.claude/agents/reviewer/reviewer.md",
+        "v6.2.1:.claude/agents/reviewer/reviewer.md",
+        "v6.3.0:.claude/agents/reviewer/reviewer.md"
+      ],
+      "5cbfe4394c1d5c51ca2b6beff1e675e031f61782c541ccaeffa1cb6cd31dee48": [
+        "v6.1.0:templates/content/agents/reviewer/reviewer.md",
+        "v6.2.0:templates/content/agents/reviewer/reviewer.md",
+        "v6.2.1:templates/content/agents/reviewer/reviewer.md",
+        "v6.3.0:templates/content/agents/reviewer/reviewer.md"
+      ]
+    },
+    ".claude/agents/writer/writer.md": {
+      "af24f9e3ee00a4324bbda9faf36fcd7bdbb94df02c1cb109b2a57fca34b78048": [
+        "v6.1.0:templates/content/agents/writer/writer.md",
+        "v6.2.0:templates/content/agents/writer/writer.md",
+        "v6.2.1:templates/content/agents/writer/writer.md",
+        "v6.3.0:templates/content/agents/writer/writer.md"
+      ]
+    },
+    ".claude/commands/analyze-bugs.md": {
+      "360e447d3541485bcfdbeba606a8c0ea5fd251eb74aaa3dc690cd9df46cf109a": [
+        "archive-v4-head-2026-04-06:.claude/commands/analyze-bugs.md",
+        "v2.3.0:.claude/commands/analyze-bugs.md",
+        "v2.3.1:.claude/commands/analyze-bugs.md",
+        "v2.3.2:.claude/commands/analyze-bugs.md",
+        "v2.3.3:.claude/commands/analyze-bugs.md",
+        "v2.4.0:.claude/commands/analyze-bugs.md",
+        "v2.4.1:.claude/commands/analyze-bugs.md",
+        "v2.4.2:.claude/commands/analyze-bugs.md",
+        "v2.4.3:.claude/commands/analyze-bugs.md",
+        "v2.4.4:.claude/commands/analyze-bugs.md",
+        "v2.4.5:.claude/commands/analyze-bugs.md",
+        "v2.4.6:.claude/commands/analyze-bugs.md",
+        "v2.5.0:.claude/commands/analyze-bugs.md",
+        "v2.5.1:.claude/commands/analyze-bugs.md",
+        "v3.0.0:.claude/commands/analyze-bugs.md",
+        "v3.1.0:.claude/commands/analyze-bugs.md",
+        "v3.1.1:.claude/commands/analyze-bugs.md",
+        "v4.0.0:.claude/commands/analyze-bugs.md",
+        "v4.0.1:.claude/commands/analyze-bugs.md",
+        "v4.0.2:.claude/commands/analyze-bugs.md"
+      ]
+    },
+    ".claude/commands/analyze-local-bugs.md": {
+      "4008fee78193b7c408f7b29cf86eaddf4f6065fd25be69a9f2d09515a5a133de": [
+        "archive-v4-head-2026-04-06:.claude/commands/analyze-local-bugs.md",
+        "v2.3.1:.claude/commands/analyze-local-bugs.md",
+        "v2.3.2:.claude/commands/analyze-local-bugs.md",
+        "v2.3.3:.claude/commands/analyze-local-bugs.md",
+        "v2.4.0:.claude/commands/analyze-local-bugs.md",
+        "v2.4.1:.claude/commands/analyze-local-bugs.md",
+        "v2.4.2:.claude/commands/analyze-local-bugs.md",
+        "v2.4.3:.claude/commands/analyze-local-bugs.md",
+        "v2.4.4:.claude/commands/analyze-local-bugs.md",
+        "v2.4.5:.claude/commands/analyze-local-bugs.md",
+        "v2.4.6:.claude/commands/analyze-local-bugs.md",
+        "v2.5.0:.claude/commands/analyze-local-bugs.md",
+        "v2.5.1:.claude/commands/analyze-local-bugs.md",
+        "v3.0.0:.claude/commands/analyze-local-bugs.md",
+        "v3.1.0:.claude/commands/analyze-local-bugs.md",
+        "v3.1.1:.claude/commands/analyze-local-bugs.md",
+        "v4.0.0:.claude/commands/analyze-local-bugs.md",
+        "v4.0.1:.claude/commands/analyze-local-bugs.md",
+        "v4.0.2:.claude/commands/analyze-local-bugs.md"
+      ]
+    },
+    ".claude/commands/bug-reporting.md": {
+      "7e751d1e0038019a9ac815d28e70e59f1fd440f33d39726382b158bbc443f349": [
+        "archive-v4-head-2026-04-06:.claude/commands/bug-reporting.md",
+        "v2.3.0:.claude/commands/bug-reporting.md",
+        "v2.3.1:.claude/commands/bug-reporting.md",
+        "v2.3.2:.claude/commands/bug-reporting.md",
+        "v2.3.3:.claude/commands/bug-reporting.md",
+        "v2.4.0:.claude/commands/bug-reporting.md",
+        "v2.4.1:.claude/commands/bug-reporting.md",
+        "v2.4.2:.claude/commands/bug-reporting.md",
+        "v2.4.3:.claude/commands/bug-reporting.md",
+        "v2.4.4:.claude/commands/bug-reporting.md",
+        "v2.4.5:.claude/commands/bug-reporting.md",
+        "v2.4.6:.claude/commands/bug-reporting.md",
+        "v2.5.0:.claude/commands/bug-reporting.md",
+        "v2.5.1:.claude/commands/bug-reporting.md",
+        "v3.0.0:.claude/commands/bug-reporting.md",
+        "v3.1.0:.claude/commands/bug-reporting.md",
+        "v3.1.1:.claude/commands/bug-reporting.md",
+        "v4.0.0:.claude/commands/bug-reporting.md",
+        "v4.0.1:.claude/commands/bug-reporting.md",
+        "v4.0.2:.claude/commands/bug-reporting.md"
+      ]
+    },
+    ".claude/commands/commit.md": {
+      "3eb8cb6cf6d0584397c2fea48f953a4b48eaa866b4313fcdf0f87edd6aa1160b": [
+        "archive-v4-head-2026-04-06:.claude/commands/commit.md",
+        "v2.1.1:.claude/commands/commit.md",
+        "v2.2.0:.claude/commands/commit.md",
+        "v2.2.1:.claude/commands/commit.md",
+        "v2.2.2:.claude/commands/commit.md",
+        "v2.2.3:.claude/commands/commit.md",
+        "v2.2.4:.claude/commands/commit.md",
+        "v2.3.0:.claude/commands/commit.md",
+        "v2.3.1:.claude/commands/commit.md",
+        "v2.3.2:.claude/commands/commit.md",
+        "v2.3.3:.claude/commands/commit.md",
+        "v2.4.0:.claude/commands/commit.md",
+        "v2.4.1:.claude/commands/commit.md",
+        "v2.4.2:.claude/commands/commit.md",
+        "v2.4.3:.claude/commands/commit.md",
+        "v2.4.4:.claude/commands/commit.md",
+        "v2.4.5:.claude/commands/commit.md",
+        "v2.4.6:.claude/commands/commit.md",
+        "v2.5.0:.claude/commands/commit.md",
+        "v2.5.1:.claude/commands/commit.md",
+        "v3.0.0:.claude/commands/commit.md",
+        "v3.1.0:.claude/commands/commit.md",
+        "v3.1.1:.claude/commands/commit.md",
+        "v4.0.0:.claude/commands/commit.md",
+        "v4.0.1:.claude/commands/commit.md",
+        "v4.0.2:.claude/commands/commit.md"
+      ]
+    },
+    ".claude/commands/db-migrate.md": {
+      "cb9a2b836b5b17ce796ddf43807f96bd1e03e20353f3ff0eaea48076d124e884": [
+        "archive-v4-head-2026-04-06:.claude/commands/db-migrate.md",
+        "v2.1.1:.claude/commands/db-migrate.md",
+        "v2.2.0:.claude/commands/db-migrate.md",
+        "v2.2.1:.claude/commands/db-migrate.md",
+        "v2.2.2:.claude/commands/db-migrate.md",
+        "v2.2.3:.claude/commands/db-migrate.md",
+        "v2.2.4:.claude/commands/db-migrate.md",
+        "v2.3.0:.claude/commands/db-migrate.md",
+        "v2.3.1:.claude/commands/db-migrate.md",
+        "v2.3.2:.claude/commands/db-migrate.md",
+        "v2.3.3:.claude/commands/db-migrate.md",
+        "v2.4.0:.claude/commands/db-migrate.md",
+        "v2.4.1:.claude/commands/db-migrate.md",
+        "v2.4.2:.claude/commands/db-migrate.md",
+        "v2.4.3:.claude/commands/db-migrate.md",
+        "v2.4.4:.claude/commands/db-migrate.md",
+        "v2.4.5:.claude/commands/db-migrate.md",
+        "v2.4.6:.claude/commands/db-migrate.md",
+        "v2.5.0:.claude/commands/db-migrate.md",
+        "v2.5.1:.claude/commands/db-migrate.md",
+        "v3.0.0:.claude/commands/db-migrate.md",
+        "v3.1.0:.claude/commands/db-migrate.md",
+        "v3.1.1:.claude/commands/db-migrate.md",
+        "v4.0.0:.claude/commands/db-migrate.md",
+        "v4.0.1:.claude/commands/db-migrate.md",
+        "v4.0.2:.claude/commands/db-migrate.md"
+      ]
+    },
+    ".claude/commands/explain.md": {
+      "26ea432bbfc634d152294280c4756f8b6f1b387420831ceb05c8331fab4f10ae": [
+        "v2.1.1:.claude/commands/explain.md",
+        "v2.2.0:.claude/commands/explain.md",
+        "v2.2.1:.claude/commands/explain.md",
+        "v2.2.2:.claude/commands/explain.md",
+        "v2.2.3:.claude/commands/explain.md",
+        "v2.2.4:.claude/commands/explain.md",
+        "v2.3.0:.claude/commands/explain.md",
+        "v2.3.1:.claude/commands/explain.md",
+        "v2.3.2:.claude/commands/explain.md",
+        "v2.3.3:.claude/commands/explain.md",
+        "v2.4.0:.claude/commands/explain.md",
+        "v2.4.1:.claude/commands/explain.md"
+      ],
+      "726f5cbad42368a93cbbe42e7c7772a833cac8a75f07529f0113cfacf58eb4b8": [
+        "archive-v4-head-2026-04-06:.claude/commands/explain.md",
+        "v2.4.2:.claude/commands/explain.md",
+        "v2.4.3:.claude/commands/explain.md",
+        "v2.4.4:.claude/commands/explain.md",
+        "v2.4.5:.claude/commands/explain.md",
+        "v2.4.6:.claude/commands/explain.md",
+        "v2.5.0:.claude/commands/explain.md",
+        "v2.5.1:.claude/commands/explain.md",
+        "v3.0.0:.claude/commands/explain.md",
+        "v3.1.0:.claude/commands/explain.md",
+        "v3.1.1:.claude/commands/explain.md",
+        "v4.0.0:.claude/commands/explain.md",
+        "v4.0.1:.claude/commands/explain.md",
+        "v4.0.2:.claude/commands/explain.md"
+      ]
+    },
+    ".claude/commands/feature.md": {
+      "a861faf8d3bbac5a4cd7aa5f08ba253e39cb69ffa2b80e7da273cfe58c4106ec": [
+        "archive-v4-head-2026-04-06:.claude/commands/feature.md",
+        "v2.1.1:.claude/commands/feature.md",
+        "v2.2.0:.claude/commands/feature.md",
+        "v2.2.1:.claude/commands/feature.md",
+        "v2.2.2:.claude/commands/feature.md",
+        "v2.2.3:.claude/commands/feature.md",
+        "v2.2.4:.claude/commands/feature.md",
+        "v2.3.0:.claude/commands/feature.md",
+        "v2.3.1:.claude/commands/feature.md",
+        "v2.3.2:.claude/commands/feature.md",
+        "v2.3.3:.claude/commands/feature.md",
+        "v2.4.0:.claude/commands/feature.md",
+        "v2.4.1:.claude/commands/feature.md",
+        "v2.4.2:.claude/commands/feature.md",
+        "v2.4.3:.claude/commands/feature.md",
+        "v2.4.4:.claude/commands/feature.md",
+        "v2.4.5:.claude/commands/feature.md",
+        "v2.4.6:.claude/commands/feature.md",
+        "v2.5.0:.claude/commands/feature.md",
+        "v2.5.1:.claude/commands/feature.md",
+        "v3.0.0:.claude/commands/feature.md",
+        "v3.1.0:.claude/commands/feature.md",
+        "v3.1.1:.claude/commands/feature.md",
+        "v4.0.0:.claude/commands/feature.md",
+        "v4.0.1:.claude/commands/feature.md",
+        "v4.0.2:.claude/commands/feature.md"
+      ]
+    },
+    ".claude/commands/fi.md": {
+      "07bf318c7049dbc3e9e37bb31609d0971e1477c4fddebe9a0a489b12681dfb89": [
+        "v2.2.0:.claude/commands/fi.md",
+        "v2.2.1:.claude/commands/fi.md",
+        "v2.2.2:.claude/commands/fi.md",
+        "v2.2.3:.claude/commands/fi.md",
+        "v2.2.4:.claude/commands/fi.md",
+        "v2.3.0:.claude/commands/fi.md",
+        "v2.3.1:.claude/commands/fi.md"
+      ],
+      "115677cab3f972c19a89c7567e87ab3038534b10635853e9d899ff62a0aaaf85": [
+        "archive-v4-head-2026-04-06:.claude/commands/fi.md",
+        "v2.4.1:.claude/commands/fi.md",
+        "v2.4.2:.claude/commands/fi.md",
+        "v2.4.3:.claude/commands/fi.md",
+        "v2.4.4:.claude/commands/fi.md",
+        "v2.4.5:.claude/commands/fi.md",
+        "v2.4.6:.claude/commands/fi.md",
+        "v2.5.0:.claude/commands/fi.md",
+        "v2.5.1:.claude/commands/fi.md",
+        "v3.0.0:.claude/commands/fi.md",
+        "v3.1.0:.claude/commands/fi.md",
+        "v3.1.1:.claude/commands/fi.md",
+        "v4.0.0:.claude/commands/fi.md",
+        "v4.0.1:.claude/commands/fi.md",
+        "v4.0.2:.claude/commands/fi.md"
+      ],
+      "c278a0f41e4d57db3e35c42f173a9498c291315e18c1c4199700f382bd0dd21f": [
+        "v2.1.1:.claude/commands/fi.md"
+      ],
+      "d436cb1cd4bbc8a87d8257c66beaa6b84f75a7f819431dc03a6e0fa557f5d72f": [
+        "v2.3.2:.claude/commands/fi.md",
+        "v2.3.3:.claude/commands/fi.md",
+        "v2.4.0:.claude/commands/fi.md"
+      ]
+    },
+    ".claude/commands/fix.md": {
+      "d498a02b719b60959f1d622bcd3bae3bead9f5f2b08c910ac754c0ef045ee180": [
+        "archive-v4-head-2026-04-06:.claude/commands/fix.md",
+        "v2.1.1:.claude/commands/fix.md",
+        "v2.2.0:.claude/commands/fix.md",
+        "v2.2.1:.claude/commands/fix.md",
+        "v2.2.2:.claude/commands/fix.md",
+        "v2.2.3:.claude/commands/fix.md",
+        "v2.2.4:.claude/commands/fix.md",
+        "v2.3.0:.claude/commands/fix.md",
+        "v2.3.1:.claude/commands/fix.md",
+        "v2.3.2:.claude/commands/fix.md",
+        "v2.3.3:.claude/commands/fix.md",
+        "v2.4.0:.claude/commands/fix.md",
+        "v2.4.1:.claude/commands/fix.md",
+        "v2.4.2:.claude/commands/fix.md",
+        "v2.4.3:.claude/commands/fix.md",
+        "v2.4.4:.claude/commands/fix.md",
+        "v2.4.5:.claude/commands/fix.md",
+        "v2.4.6:.claude/commands/fix.md",
+        "v2.5.0:.claude/commands/fix.md",
+        "v2.5.1:.claude/commands/fix.md",
+        "v3.0.0:.claude/commands/fix.md",
+        "v3.1.0:.claude/commands/fix.md",
+        "v3.1.1:.claude/commands/fix.md",
+        "v4.0.0:.claude/commands/fix.md",
+        "v4.0.1:.claude/commands/fix.md",
+        "v4.0.2:.claude/commands/fix.md"
+      ]
+    },
+    ".claude/commands/framework-commands/fi.md": {
+      "115677cab3f972c19a89c7567e87ab3038534b10635853e9d899ff62a0aaaf85": [
+        "archive-v4-head-2026-04-06:.claude/commands/framework-commands/fi.md",
+        "v2.5.1:.claude/commands/framework-commands/fi.md",
+        "v3.0.0:.claude/commands/framework-commands/fi.md",
+        "v3.1.0:.claude/commands/framework-commands/fi.md",
+        "v3.1.1:.claude/commands/framework-commands/fi.md",
+        "v4.0.0:.claude/commands/framework-commands/fi.md",
+        "v4.0.1:.claude/commands/framework-commands/fi.md",
+        "v4.0.2:.claude/commands/framework-commands/fi.md"
+      ]
+    },
+    ".claude/commands/framework-commands/migrate-legacy.md": {
+      "e16400a0e39fdf963e417794decd1ac2e7365b38ee1938304773ec22330bfb60": [
+        "archive-v4-head-2026-04-06:.claude/commands/framework-commands/migrate-legacy.md",
+        "v2.5.1:.claude/commands/framework-commands/migrate-legacy.md",
+        "v3.0.0:.claude/commands/framework-commands/migrate-legacy.md",
+        "v3.1.0:.claude/commands/framework-commands/migrate-legacy.md",
+        "v3.1.1:.claude/commands/framework-commands/migrate-legacy.md",
+        "v4.0.0:.claude/commands/framework-commands/migrate-legacy.md",
+        "v4.0.1:.claude/commands/framework-commands/migrate-legacy.md",
+        "v4.0.2:.claude/commands/framework-commands/migrate-legacy.md"
+      ]
+    },
+    ".claude/commands/framework-commands/ui.md": {
+      "c9b4d2fc2f85a5e017e358f6bd8a1d00d9fb7178a7cfdd6df86e034b403c883a": [
+        "archive-v4-head-2026-04-06:.claude/commands/framework-commands/ui.md",
+        "v2.5.1:.claude/commands/framework-commands/ui.md",
+        "v3.0.0:.claude/commands/framework-commands/ui.md",
+        "v3.1.0:.claude/commands/framework-commands/ui.md",
+        "v3.1.1:.claude/commands/framework-commands/ui.md",
+        "v4.0.0:.claude/commands/framework-commands/ui.md",
+        "v4.0.1:.claude/commands/framework-commands/ui.md",
+        "v4.0.2:.claude/commands/framework-commands/ui.md"
+      ]
+    },
+    ".claude/commands/framework-commands/upgrade-framework.md": {
+      "0b5f60fb50244dd57ab7e11cd1899c948a8beafffa2faeee34ad9384b7edeedd": [
+        "archive-v4-head-2026-04-06:.claude/commands/framework-commands/upgrade-framework.md",
+        "v2.5.1:.claude/commands/framework-commands/upgrade-framework.md",
+        "v3.0.0:.claude/commands/framework-commands/upgrade-framework.md",
+        "v3.1.0:.claude/commands/framework-commands/upgrade-framework.md",
+        "v3.1.1:.claude/commands/framework-commands/upgrade-framework.md",
+        "v4.0.0:.claude/commands/framework-commands/upgrade-framework.md",
+        "v4.0.1:.claude/commands/framework-commands/upgrade-framework.md",
+        "v4.0.2:.claude/commands/framework-commands/upgrade-framework.md"
+      ]
+    },
+    ".claude/commands/framework-commands/watch.md": {
+      "0690f2a06dad805b01ce80ceac10cc7375c1b2b7619820040f1b761f0d88b30b": [
+        "archive-v4-head-2026-04-06:.claude/commands/framework-commands/watch.md",
+        "v2.5.1:.claude/commands/framework-commands/watch.md",
+        "v3.0.0:.claude/commands/framework-commands/watch.md",
+        "v3.1.0:.claude/commands/framework-commands/watch.md",
+        "v3.1.1:.claude/commands/framework-commands/watch.md",
+        "v4.0.0:.claude/commands/framework-commands/watch.md",
+        "v4.0.1:.claude/commands/framework-commands/watch.md",
+        "v4.0.2:.claude/commands/framework-commands/watch.md"
+      ]
+    },
+    ".claude/commands/migrate-legacy.md": {
+      "1cf67413d9b8ab110cdadd5d93cfb94727b76b78d2047fa241a49ac92981e710": [
+        "v2.2.1:.claude/commands/migrate-legacy.md",
+        "v2.2.2:.claude/commands/migrate-legacy.md",
+        "v2.2.3:.claude/commands/migrate-legacy.md"
+      ],
+      "5ce3be8b12066c034be7a9a031984e888b99b7e31b381c11934204a748797356": [
+        "v2.4.1:.claude/commands/migrate-legacy.md",
+        "v2.4.2:.claude/commands/migrate-legacy.md",
+        "v2.4.3:.claude/commands/migrate-legacy.md"
+      ],
+      "6e6137986634fca94dc12723b27d198dc0e1dcdfe4c41e055df1226f3e0a193f": [
+        "v2.2.0:.claude/commands/migrate-legacy.md"
+      ],
+      "7b7fb4b2eb78298a6c432e4c4494fd4abf970271e93ba3b6cdc9e4566efef0dd": [
+        "v2.2.4:.claude/commands/migrate-legacy.md",
+        "v2.3.0:.claude/commands/migrate-legacy.md",
+        "v2.3.1:.claude/commands/migrate-legacy.md",
+        "v2.3.2:.claude/commands/migrate-legacy.md",
+        "v2.3.3:.claude/commands/migrate-legacy.md",
+        "v2.4.0:.claude/commands/migrate-legacy.md"
+      ],
+      "c477b9542bea79601dd3e116e9a10198d10f022121528da5095fd9214b29ea62": [
+        "archive-v4-head-2026-04-06:.claude/commands/migrate-legacy.md",
+        "v4.0.2:.claude/commands/migrate-legacy.md"
+      ],
+      "e0c636a8b825f8a9207adec1705cb43b7ca00e2c55c4f878fd1e8d35e17ec44b": [
+        "v2.1.1:.claude/commands/migrate-legacy.md"
+      ],
+      "e16400a0e39fdf963e417794decd1ac2e7365b38ee1938304773ec22330bfb60": [
+        "v2.4.4:.claude/commands/migrate-legacy.md",
+        "v2.4.5:.claude/commands/migrate-legacy.md",
+        "v2.4.6:.claude/commands/migrate-legacy.md",
+        "v2.5.0:.claude/commands/migrate-legacy.md",
+        "v2.5.1:.claude/commands/migrate-legacy.md",
+        "v3.0.0:.claude/commands/migrate-legacy.md"
+      ],
+      "ef4e08c56b5f085fb11e14898200172a9ee77dfccefb075d5af3832c886efc9c": [
+        "v3.1.0:.claude/commands/migrate-legacy.md",
+        "v3.1.1:.claude/commands/migrate-legacy.md",
+        "v4.0.0:.claude/commands/migrate-legacy.md",
+        "v4.0.1:.claude/commands/migrate-legacy.md"
+      ]
+    },
+    ".claude/commands/optimize.md": {
+      "8b26d33b6044052ef17b8058f7da4f30ea3a2f2449983dd999e98ea35356ac70": [
+        "archive-v4-head-2026-04-06:.claude/commands/optimize.md",
+        "v2.1.1:.claude/commands/optimize.md",
+        "v2.2.0:.claude/commands/optimize.md",
+        "v2.2.1:.claude/commands/optimize.md",
+        "v2.2.2:.claude/commands/optimize.md",
+        "v2.2.3:.claude/commands/optimize.md",
+        "v2.2.4:.claude/commands/optimize.md",
+        "v2.3.0:.claude/commands/optimize.md",
+        "v2.3.1:.claude/commands/optimize.md",
+        "v2.3.2:.claude/commands/optimize.md",
+        "v2.3.3:.claude/commands/optimize.md",
+        "v2.4.0:.claude/commands/optimize.md",
+        "v2.4.1:.claude/commands/optimize.md",
+        "v2.4.2:.claude/commands/optimize.md",
+        "v2.4.3:.claude/commands/optimize.md",
+        "v2.4.4:.claude/commands/optimize.md",
+        "v2.4.5:.claude/commands/optimize.md",
+        "v2.4.6:.claude/commands/optimize.md",
+        "v2.5.0:.claude/commands/optimize.md",
+        "v2.5.1:.claude/commands/optimize.md",
+        "v3.0.0:.claude/commands/optimize.md",
+        "v3.1.0:.claude/commands/optimize.md",
+        "v3.1.1:.claude/commands/optimize.md",
+        "v4.0.0:.claude/commands/optimize.md",
+        "v4.0.1:.claude/commands/optimize.md",
+        "v4.0.2:.claude/commands/optimize.md"
+      ]
+    },
+    ".claude/commands/pr.md": {
+      "f2135592460a194a2d56f4e1fd60d1b3f3904d98da1f7f7f382c4dd6bf7ab038": [
+        "archive-v4-head-2026-04-06:.claude/commands/pr.md",
+        "v2.1.1:.claude/commands/pr.md",
+        "v2.2.0:.claude/commands/pr.md",
+        "v2.2.1:.claude/commands/pr.md",
+        "v2.2.2:.claude/commands/pr.md",
+        "v2.2.3:.claude/commands/pr.md",
+        "v2.2.4:.claude/commands/pr.md",
+        "v2.3.0:.claude/commands/pr.md",
+        "v2.3.1:.claude/commands/pr.md",
+        "v2.3.2:.claude/commands/pr.md",
+        "v2.3.3:.claude/commands/pr.md",
+        "v2.4.0:.claude/commands/pr.md",
+        "v2.4.1:.claude/commands/pr.md",
+        "v2.4.2:.claude/commands/pr.md",
+        "v2.4.3:.claude/commands/pr.md",
+        "v2.4.4:.claude/commands/pr.md",
+        "v2.4.5:.claude/commands/pr.md",
+        "v2.4.6:.claude/commands/pr.md",
+        "v2.5.0:.claude/commands/pr.md",
+        "v2.5.1:.claude/commands/pr.md",
+        "v3.0.0:.claude/commands/pr.md",
+        "v3.1.0:.claude/commands/pr.md",
+        "v3.1.1:.claude/commands/pr.md",
+        "v4.0.0:.claude/commands/pr.md",
+        "v4.0.1:.claude/commands/pr.md",
+        "v4.0.2:.claude/commands/pr.md"
+      ]
+    },
+    ".claude/commands/refactor.md": {
+      "384b82e91d8d52134e906cf0042a723d1c0d6d8a996ff9d22100ceeab0a6e31a": [
+        "archive-v4-head-2026-04-06:.claude/commands/refactor.md",
+        "v2.1.1:.claude/commands/refactor.md",
+        "v2.2.0:.claude/commands/refactor.md",
+        "v2.2.1:.claude/commands/refactor.md",
+        "v2.2.2:.claude/commands/refactor.md",
+        "v2.2.3:.claude/commands/refactor.md",
+        "v2.2.4:.claude/commands/refactor.md",
+        "v2.3.0:.claude/commands/refactor.md",
+        "v2.3.1:.claude/commands/refactor.md",
+        "v2.3.2:.claude/commands/refactor.md",
+        "v2.3.3:.claude/commands/refactor.md",
+        "v2.4.0:.claude/commands/refactor.md",
+        "v2.4.1:.claude/commands/refactor.md",
+        "v2.4.2:.claude/commands/refactor.md",
+        "v2.4.3:.claude/commands/refactor.md",
+        "v2.4.4:.claude/commands/refactor.md",
+        "v2.4.5:.claude/commands/refactor.md",
+        "v2.4.6:.claude/commands/refactor.md",
+        "v2.5.0:.claude/commands/refactor.md",
+        "v2.5.1:.claude/commands/refactor.md",
+        "v3.0.0:.claude/commands/refactor.md",
+        "v3.1.0:.claude/commands/refactor.md",
+        "v3.1.1:.claude/commands/refactor.md",
+        "v4.0.0:.claude/commands/refactor.md",
+        "v4.0.1:.claude/commands/refactor.md",
+        "v4.0.2:.claude/commands/refactor.md"
+      ]
+    },
+    ".claude/commands/release.md": {
+      "8215772eb6d8d1bdc73e69fcb23870c273f3ccd9f6f45fc151ef124326db06be": [
+        "v2.2.4:.claude/commands/release.md",
+        "v2.3.0:.claude/commands/release.md",
+        "v2.3.1:.claude/commands/release.md",
+        "v2.3.2:.claude/commands/release.md",
+        "v2.3.3:.claude/commands/release.md",
+        "v2.4.0:.claude/commands/release.md",
+        "v2.4.1:.claude/commands/release.md",
+        "v2.4.2:.claude/commands/release.md",
+        "v2.4.3:.claude/commands/release.md",
+        "v2.4.4:.claude/commands/release.md",
+        "v2.4.5:.claude/commands/release.md",
+        "v2.4.6:.claude/commands/release.md",
+        "v2.5.0:.claude/commands/release.md",
+        "v2.5.1:.claude/commands/release.md",
+        "v3.0.0:.claude/commands/release.md",
+        "v3.1.0:.claude/commands/release.md",
+        "v3.1.1:.claude/commands/release.md",
+        "v4.0.0:.claude/commands/release.md"
+      ],
+      "d73e9a6af2caf8cd514f07612003143e95aab1083f72c67e92eb457d23a1f2fc": [
+        "archive-v4-head-2026-04-06:.claude/commands/release.md",
+        "v4.0.1:.claude/commands/release.md",
+        "v4.0.2:.claude/commands/release.md"
+      ],
+      "e196a77d7281f430ed658273d678a027cfd5398849b439ce657be12815ce6dae": [
+        "v2.1.1:.claude/commands/release.md",
+        "v2.2.0:.claude/commands/release.md",
+        "v2.2.1:.claude/commands/release.md",
+        "v2.2.2:.claude/commands/release.md",
+        "v2.2.3:.claude/commands/release.md"
+      ]
+    },
+    ".claude/commands/review.md": {
+      "15d41341ad767fc9c8eb45e599e45b18ec182685bc6acab81cd34548d4451316": [
+        "archive-v4-head-2026-04-06:.claude/commands/review.md",
+        "v2.1.1:.claude/commands/review.md",
+        "v2.2.0:.claude/commands/review.md",
+        "v2.2.1:.claude/commands/review.md",
+        "v2.2.2:.claude/commands/review.md",
+        "v2.2.3:.claude/commands/review.md",
+        "v2.2.4:.claude/commands/review.md",
+        "v2.3.0:.claude/commands/review.md",
+        "v2.3.1:.claude/commands/review.md",
+        "v2.3.2:.claude/commands/review.md",
+        "v2.3.3:.claude/commands/review.md",
+        "v2.4.0:.claude/commands/review.md",
+        "v2.4.1:.claude/commands/review.md",
+        "v2.4.2:.claude/commands/review.md",
+        "v2.4.3:.claude/commands/review.md",
+        "v2.4.4:.claude/commands/review.md",
+        "v2.4.5:.claude/commands/review.md",
+        "v2.4.6:.claude/commands/review.md",
+        "v2.5.0:.claude/commands/review.md",
+        "v2.5.1:.claude/commands/review.md",
+        "v3.0.0:.claude/commands/review.md",
+        "v3.1.0:.claude/commands/review.md",
+        "v3.1.1:.claude/commands/review.md",
+        "v4.0.0:.claude/commands/review.md",
+        "v4.0.1:.claude/commands/review.md",
+        "v4.0.2:.claude/commands/review.md"
+      ]
+    },
+    ".claude/commands/security-dialogs.md": {
+      "3738a1e6744c9db8315c17de336d4a01614f416d6ccd1ec4d27c7e78ea221ff1": [
+        "archive-v4-head-2026-04-06:.claude/commands/security-dialogs.md",
+        "v2.4.1:.claude/commands/security-dialogs.md",
+        "v2.4.2:.claude/commands/security-dialogs.md",
+        "v2.4.3:.claude/commands/security-dialogs.md",
+        "v2.4.4:.claude/commands/security-dialogs.md",
+        "v2.4.5:.claude/commands/security-dialogs.md",
+        "v2.4.6:.claude/commands/security-dialogs.md",
+        "v2.5.0:.claude/commands/security-dialogs.md",
+        "v2.5.1:.claude/commands/security-dialogs.md",
+        "v3.0.0:.claude/commands/security-dialogs.md",
+        "v3.1.0:.claude/commands/security-dialogs.md",
+        "v3.1.1:.claude/commands/security-dialogs.md",
+        "v4.0.0:.claude/commands/security-dialogs.md",
+        "v4.0.1:.claude/commands/security-dialogs.md",
+        "v4.0.2:.claude/commands/security-dialogs.md"
+      ]
+    },
+    ".claude/commands/security.md": {
+      "4dd65aa299b693885cf52ad842eb528e8de5975c5a87d4a54e41e860c661a764": [
+        "archive-v4-head-2026-04-06:.claude/commands/security.md",
+        "v2.1.1:.claude/commands/security.md",
+        "v2.2.0:.claude/commands/security.md",
+        "v2.2.1:.claude/commands/security.md",
+        "v2.2.2:.claude/commands/security.md",
+        "v2.2.3:.claude/commands/security.md",
+        "v2.2.4:.claude/commands/security.md",
+        "v2.3.0:.claude/commands/security.md",
+        "v2.3.1:.claude/commands/security.md",
+        "v2.3.2:.claude/commands/security.md",
+        "v2.3.3:.claude/commands/security.md",
+        "v2.4.0:.claude/commands/security.md",
+        "v2.4.1:.claude/commands/security.md",
+        "v2.4.2:.claude/commands/security.md",
+        "v2.4.3:.claude/commands/security.md",
+        "v2.4.4:.claude/commands/security.md",
+        "v2.4.5:.claude/commands/security.md",
+        "v2.4.6:.claude/commands/security.md",
+        "v2.5.0:.claude/commands/security.md",
+        "v2.5.1:.claude/commands/security.md",
+        "v3.0.0:.claude/commands/security.md",
+        "v3.1.0:.claude/commands/security.md",
+        "v3.1.1:.claude/commands/security.md",
+        "v4.0.0:.claude/commands/security.md",
+        "v4.0.1:.claude/commands/security.md",
+        "v4.0.2:.claude/commands/security.md"
+      ]
+    },
+    ".claude/commands/test.md": {
+      "4cbd6e9ca44823688cea8762bd451d188480f295b05ec399138aac7b57f5be73": [
+        "archive-v4-head-2026-04-06:.claude/commands/test.md",
+        "v2.1.1:.claude/commands/test.md",
+        "v2.2.0:.claude/commands/test.md",
+        "v2.2.1:.claude/commands/test.md",
+        "v2.2.2:.claude/commands/test.md",
+        "v2.2.3:.claude/commands/test.md",
+        "v2.2.4:.claude/commands/test.md",
+        "v2.3.0:.claude/commands/test.md",
+        "v2.3.1:.claude/commands/test.md",
+        "v2.3.2:.claude/commands/test.md",
+        "v2.3.3:.claude/commands/test.md",
+        "v2.4.0:.claude/commands/test.md",
+        "v2.4.1:.claude/commands/test.md",
+        "v2.4.2:.claude/commands/test.md",
+        "v2.4.3:.claude/commands/test.md",
+        "v2.4.4:.claude/commands/test.md",
+        "v2.4.5:.claude/commands/test.md",
+        "v2.4.6:.claude/commands/test.md",
+        "v2.5.0:.claude/commands/test.md",
+        "v2.5.1:.claude/commands/test.md",
+        "v3.0.0:.claude/commands/test.md",
+        "v3.1.0:.claude/commands/test.md",
+        "v3.1.1:.claude/commands/test.md",
+        "v4.0.0:.claude/commands/test.md",
+        "v4.0.1:.claude/commands/test.md",
+        "v4.0.2:.claude/commands/test.md"
+      ]
+    },
+    ".claude/commands/ui.md": {
+      "22330dfc012ee9b34e3337f8a977b9161de82706e05453af01e956c942e1e6d7": [
+        "v2.2.0:.claude/commands/ui.md",
+        "v2.2.1:.claude/commands/ui.md",
+        "v2.2.2:.claude/commands/ui.md",
+        "v2.2.3:.claude/commands/ui.md"
+      ],
+      "94928757d6afb151079a807751185fa3bbfb81fcf2c6790948dbef6c42799243": [
+        "v2.1.1:.claude/commands/ui.md"
+      ],
+      "c9b4d2fc2f85a5e017e358f6bd8a1d00d9fb7178a7cfdd6df86e034b403c883a": [
+        "archive-v4-head-2026-04-06:.claude/commands/ui.md",
+        "v2.2.4:.claude/commands/ui.md",
+        "v2.3.0:.claude/commands/ui.md",
+        "v2.3.1:.claude/commands/ui.md",
+        "v2.3.2:.claude/commands/ui.md",
+        "v2.3.3:.claude/commands/ui.md",
+        "v2.4.0:.claude/commands/ui.md",
+        "v2.4.1:.claude/commands/ui.md",
+        "v2.4.2:.claude/commands/ui.md",
+        "v2.4.3:.claude/commands/ui.md",
+        "v2.4.4:.claude/commands/ui.md",
+        "v2.4.5:.claude/commands/ui.md",
+        "v2.4.6:.claude/commands/ui.md",
+        "v2.5.0:.claude/commands/ui.md",
+        "v2.5.1:.claude/commands/ui.md",
+        "v3.0.0:.claude/commands/ui.md",
+        "v3.1.0:.claude/commands/ui.md",
+        "v3.1.1:.claude/commands/ui.md",
+        "v4.0.0:.claude/commands/ui.md",
+        "v4.0.1:.claude/commands/ui.md",
+        "v4.0.2:.claude/commands/ui.md"
+      ]
+    },
+    ".claude/commands/upgrade-framework.md": {
+      "0b5f60fb50244dd57ab7e11cd1899c948a8beafffa2faeee34ad9384b7edeedd": [
+        "v2.2.4:.claude/commands/upgrade-framework.md",
+        "v2.3.0:.claude/commands/upgrade-framework.md",
+        "v2.3.1:.claude/commands/upgrade-framework.md",
+        "v2.3.2:.claude/commands/upgrade-framework.md",
+        "v2.3.3:.claude/commands/upgrade-framework.md",
+        "v2.4.0:.claude/commands/upgrade-framework.md",
+        "v2.4.1:.claude/commands/upgrade-framework.md",
+        "v2.4.2:.claude/commands/upgrade-framework.md",
+        "v2.4.3:.claude/commands/upgrade-framework.md",
+        "v2.4.4:.claude/commands/upgrade-framework.md",
+        "v2.4.5:.claude/commands/upgrade-framework.md",
+        "v2.4.6:.claude/commands/upgrade-framework.md",
+        "v2.5.0:.claude/commands/upgrade-framework.md",
+        "v2.5.1:.claude/commands/upgrade-framework.md",
+        "v3.0.0:.claude/commands/upgrade-framework.md",
+        "v3.1.0:.claude/commands/upgrade-framework.md",
+        "v3.1.1:.claude/commands/upgrade-framework.md",
+        "v4.0.0:.claude/commands/upgrade-framework.md",
+        "v4.0.1:.claude/commands/upgrade-framework.md"
+      ],
+      "2c9c9ad7cc914b206b907b0f98a472ad83afff2ff30815e89cf1b6eb16a12a76": [
+        "v2.2.1:.claude/commands/upgrade-framework.md",
+        "v2.2.2:.claude/commands/upgrade-framework.md",
+        "v2.2.3:.claude/commands/upgrade-framework.md"
+      ],
+      "3e9c0cfe204034711d3dd7c62c5ee2c675edacd12902cb7861e2959c0c286fdb": [
+        "v2.2.0:.claude/commands/upgrade-framework.md"
+      ],
+      "6edfa58e4482d09d5e72f08ac6d4f49a691ef9fb955d0d2235c63156defbb0e6": [
+        "v2.1.1:.claude/commands/upgrade-framework.md"
+      ],
+      "752b7de7331a8fb381e8b14ebe68197927a41ed8641bd438325b899a13300cda": [
+        "archive-v4-head-2026-04-06:.claude/commands/upgrade-framework.md",
+        "v4.0.2:.claude/commands/upgrade-framework.md"
+      ]
+    },
+    ".claude/commands/watch.md": {
+      "0690f2a06dad805b01ce80ceac10cc7375c1b2b7619820040f1b761f0d88b30b": [
+        "archive-v4-head-2026-04-06:.claude/commands/watch.md",
+        "v2.2.4:.claude/commands/watch.md",
+        "v2.3.0:.claude/commands/watch.md",
+        "v2.3.1:.claude/commands/watch.md",
+        "v2.3.2:.claude/commands/watch.md",
+        "v2.3.3:.claude/commands/watch.md",
+        "v2.4.0:.claude/commands/watch.md",
+        "v2.4.1:.claude/commands/watch.md",
+        "v2.4.2:.claude/commands/watch.md",
+        "v2.4.3:.claude/commands/watch.md",
+        "v2.4.4:.claude/commands/watch.md",
+        "v2.4.5:.claude/commands/watch.md",
+        "v2.4.6:.claude/commands/watch.md",
+        "v2.5.0:.claude/commands/watch.md",
+        "v2.5.1:.claude/commands/watch.md",
+        "v3.0.0:.claude/commands/watch.md",
+        "v3.1.0:.claude/commands/watch.md",
+        "v3.1.1:.claude/commands/watch.md",
+        "v4.0.0:.claude/commands/watch.md",
+        "v4.0.1:.claude/commands/watch.md",
+        "v4.0.2:.claude/commands/watch.md"
+      ],
+      "b67bdd85f09fa68dd9086b9b1c26dd7510846505e0a67d3d54656688d433fdfc": [
+        "v2.2.0:.claude/commands/watch.md",
+        "v2.2.1:.claude/commands/watch.md",
+        "v2.2.2:.claude/commands/watch.md",
+        "v2.2.3:.claude/commands/watch.md"
+      ],
+      "d409ac14549922f280b242d51e2072d8962a5f741151373fa00e79f7e850dec8": [
+        "v2.1.1:.claude/commands/watch.md"
+      ]
+    },
+    ".claude/dialogs/README.md": {
+      "089ee673dacd05c78da5c988ecbec6dc49aba226ae765f752601c7085beff55b": [
+        "v6.2.0:.claude/dialogs/README.md",
+        "v6.2.1:.claude/dialogs/README.md",
+        "v6.3.0:.claude/dialogs/README.md"
+      ]
+    },
+    ".claude/hooks/post-compact.sh": {
+      "af2283e03e822bf454f17f78eac342afdd1b43030641f69d24b69ad522af4158": [
+        "v5.0-hook-merge-fix:.claude/hooks/post-compact.sh",
+        "v5.0-source:.claude/hooks/post-compact.sh",
+        "v6.1.0:.claude/hooks/post-compact.sh",
+        "v6.2.0:.claude/hooks/post-compact.sh",
+        "v6.2.1:.claude/hooks/post-compact.sh",
+        "v6.3.0:.claude/hooks/post-compact.sh"
+      ]
+    },
+    ".claude/hooks/post-tool-checkpoint.sh": {
+      "8fb839c0d215e1065a8b4866e051e3eabd9ac44e19a428e9bcd3fa190abfaaba": [
+        "v5.0-hook-merge-fix:.claude/hooks/post-tool-checkpoint.sh",
+        "v5.0-source:.claude/hooks/post-tool-checkpoint.sh",
+        "v6.1.0:.claude/hooks/post-tool-checkpoint.sh",
+        "v6.2.0:.claude/hooks/post-tool-checkpoint.sh",
+        "v6.2.1:.claude/hooks/post-tool-checkpoint.sh",
+        "v6.3.0:.claude/hooks/post-tool-checkpoint.sh"
+      ]
+    },
+    ".claude/hooks/pre-compact.sh": {
+      "5f21fc7c3943675001d569989d54fe3db034e405a7a8b6396f0dbd5424ee200e": [
+        "v5.0-hook-merge-fix:.claude/hooks/pre-compact.sh",
+        "v5.0-source:.claude/hooks/pre-compact.sh",
+        "v6.1.0:.claude/hooks/pre-compact.sh",
+        "v6.2.0:.claude/hooks/pre-compact.sh",
+        "v6.2.1:.claude/hooks/pre-compact.sh",
+        "v6.3.0:.claude/hooks/pre-compact.sh"
+      ]
+    },
+    ".claude/hooks/subagent-done.sh": {
+      "954497a8ec9629dd3548c3bb00ec27e878ff93131225ee67957a8a3170061db5": [
+        "v5.0-hook-merge-fix:.claude/hooks/subagent-done.sh",
+        "v5.0-source:.claude/hooks/subagent-done.sh",
+        "v6.1.0:.claude/hooks/subagent-done.sh",
+        "v6.2.0:.claude/hooks/subagent-done.sh",
+        "v6.2.1:.claude/hooks/subagent-done.sh",
+        "v6.3.0:.claude/hooks/subagent-done.sh"
+      ]
+    },
+    ".claude/protocols/auto-triggers.md": {
+      "b849d312f4f7dfb91d6a2124893f82511227101c94b094204e1450cdca7196a7": [
+        "archive-v4-head-2026-04-06:.claude/protocols/auto-triggers.md",
+        "v3.0.0:.claude/protocols/auto-triggers.md",
+        "v3.1.0:.claude/protocols/auto-triggers.md",
+        "v3.1.1:.claude/protocols/auto-triggers.md",
+        "v4.0.0:.claude/protocols/auto-triggers.md",
+        "v4.0.1:.claude/protocols/auto-triggers.md",
+        "v4.0.2:.claude/protocols/auto-triggers.md"
+      ]
+    },
+    ".claude/protocols/cold-start-optimized.md": {
+      "fb3f28814df12e7c61bac94e5ee9e90020ef559bbe6daff02e5a4220a43962c0": [
+        "archive-v4-head-2026-04-06:.claude/protocols/cold-start-optimized.md",
+        "v3.0.0:.claude/protocols/cold-start-optimized.md",
+        "v3.1.0:.claude/protocols/cold-start-optimized.md",
+        "v3.1.1:.claude/protocols/cold-start-optimized.md",
+        "v4.0.0:.claude/protocols/cold-start-optimized.md",
+        "v4.0.1:.claude/protocols/cold-start-optimized.md",
+        "v4.0.2:.claude/protocols/cold-start-optimized.md"
+      ]
+    },
+    ".claude/protocols/cold-start-silent.md": {
+      "13394dec6ca8a4993bb57c20360ba2ec445ed9a65a13c0b30179d77a3287e2cb": [
+        "v3.0.0:.claude/protocols/cold-start-silent.md",
+        "v3.1.0:.claude/protocols/cold-start-silent.md"
+      ],
+      "3103f41e6f0d356a61e6757c30fcaf4bdd5fe66f42cba0cb568b76aab736eb2b": [
+        "archive-v4-head-2026-04-06:.claude/protocols/cold-start-silent.md"
+      ],
+      "7675415ef09992bbb09b13f6b9a4eda6fab6e5e4eb1aa7edd1cf1780e26bdb60": [
+        "v3.1.1:.claude/protocols/cold-start-silent.md"
+      ],
+      "cb77185a51534192a2f853c175388fcc967d91d12bf4ee898ed2ded153bb44b7": [
+        "v4.0.2:.claude/protocols/cold-start-silent.md"
+      ],
+      "ed2dc58edd37795fcae66448a36cc71e631d50bc5c29fa444ae559427b2e77eb": [
+        "v4.0.0:.claude/protocols/cold-start-silent.md"
+      ],
+      "fc71bb37e0d6ce21e41e3d7ccd1e96e9e6ae12890bc028188683b0b36daf3bb1": [
+        "v4.0.1:.claude/protocols/cold-start-silent.md"
+      ]
+    },
+    ".claude/protocols/cold-start.md": {
+      "29db96170910e71bc87aa3506901420422487f0b14153649fd794399f013b2e4": [
+        "v2.4.5:.claude/protocols/cold-start.md"
+      ],
+      "34115b0207ca8932e834b06cb882567ed1153b708c72421f921800b4f1436695": [
+        "v2.4.1:.claude/protocols/cold-start.md",
+        "v2.4.2:.claude/protocols/cold-start.md",
+        "v2.4.3:.claude/protocols/cold-start.md",
+        "v2.4.4:.claude/protocols/cold-start.md"
+      ],
+      "648caa24589f6478dd2433c023527e501a62d05069350cd780b0722413a17739": [
+        "v2.4.6:.claude/protocols/cold-start.md"
+      ],
+      "7e59d8669b290c1b4ff19a5b6fd48703e7fa544f9e234e70ea6a6e92bc9682bc": [
+        "v2.5.0:.claude/protocols/cold-start.md"
+      ],
+      "85f96d16cf8b5efc508c7f955deb153851d66801f399ac6ff2f75fba07a5300d": [
+        "archive-v4-head-2026-04-06:.claude/protocols/cold-start.md",
+        "v2.5.1:.claude/protocols/cold-start.md",
+        "v3.0.0:.claude/protocols/cold-start.md",
+        "v3.1.0:.claude/protocols/cold-start.md",
+        "v3.1.1:.claude/protocols/cold-start.md",
+        "v4.0.0:.claude/protocols/cold-start.md",
+        "v4.0.1:.claude/protocols/cold-start.md",
+        "v4.0.2:.claude/protocols/cold-start.md"
+      ]
+    },
+    ".claude/protocols/completion-optimized.md": {
+      "9aa54a18b17cb53a91a4c8fb8ff093eed5b904c89fba92c7605f3665ee14e817": [
+        "archive-v4-head-2026-04-06:.claude/protocols/completion-optimized.md",
+        "v3.0.0:.claude/protocols/completion-optimized.md",
+        "v3.1.0:.claude/protocols/completion-optimized.md",
+        "v3.1.1:.claude/protocols/completion-optimized.md",
+        "v4.0.0:.claude/protocols/completion-optimized.md",
+        "v4.0.1:.claude/protocols/completion-optimized.md",
+        "v4.0.2:.claude/protocols/completion-optimized.md"
+      ]
+    },
+    ".claude/protocols/completion-silent.md": {
+      "04b0b83dfcc5abe3feccee9f2c432a0b5cbd7bba949c73f9fbf8f15881a977ca": [
+        "archive-v4-head-2026-04-06:.claude/protocols/completion-silent.md"
+      ],
+      "525a8f795733ed76fc48b3b5e5d068d20fc5ae1d985d9dd03957e8840a0b1c64": [
+        "v3.0.0:.claude/protocols/completion-silent.md",
+        "v3.1.0:.claude/protocols/completion-silent.md",
+        "v3.1.1:.claude/protocols/completion-silent.md"
+      ],
+      "a68b2c09149b2842bb786b1c619c96848b453b66c0e8c64dd64595578942c563": [
+        "v4.0.0:.claude/protocols/completion-silent.md",
+        "v4.0.1:.claude/protocols/completion-silent.md",
+        "v4.0.2:.claude/protocols/completion-silent.md"
+      ]
+    },
+    ".claude/protocols/completion.md": {
+      "5eaecc4eaf66ffd7263156b9655793a4e30b6f9321e47521efcaa73f49c6757f": [
+        "v2.4.1:.claude/protocols/completion.md",
+        "v2.4.2:.claude/protocols/completion.md",
+        "v2.4.3:.claude/protocols/completion.md",
+        "v2.4.4:.claude/protocols/completion.md",
+        "v2.4.5:.claude/protocols/completion.md",
+        "v2.4.6:.claude/protocols/completion.md"
+      ],
+      "96febe146e9542ed14e63d805e4746daf5e296c007591a54bd1f1b313b478e3e": [
+        "archive-v4-head-2026-04-06:.claude/protocols/completion.md",
+        "v2.5.1:.claude/protocols/completion.md",
+        "v3.0.0:.claude/protocols/completion.md",
+        "v3.1.0:.claude/protocols/completion.md",
+        "v3.1.1:.claude/protocols/completion.md",
+        "v4.0.0:.claude/protocols/completion.md",
+        "v4.0.1:.claude/protocols/completion.md",
+        "v4.0.2:.claude/protocols/completion.md"
+      ],
+      "b433c47671107e5a19dd34d6e60acbbb28e0d870720509c5ef5a27f965c101be": [
+        "v2.5.0:.claude/protocols/completion.md"
+      ]
+    },
+    ".claude/rules/autonomy.md": {
+      "1338a6dcb9fc63674a122610ea41a4735e579c07ddc05dc6d98e6da6d232834b": [
+        "v6.3.0:.claude/rules/autonomy.md"
+      ],
+      "33b09dbcf684e567ddf53c664c763f74147d742d70a7440acff9a3cfe7ea0311": [
+        "v5.0-hook-merge-fix:.claude/rules/autonomy.md",
+        "v5.0-source:.claude/rules/autonomy.md",
+        "v6.1.0:.claude/rules/autonomy.md",
+        "v6.2.0:.claude/rules/autonomy.md",
+        "v6.2.1:.claude/rules/autonomy.md"
+      ]
+    },
+    ".claude/rules/commit-policy.md": {
+      "4fd2de90e1ed3cfc960675ca013903aa00dc13fbb7d6d0ebd8fc8b56b948e86d": [
+        "v6.1.0:templates/content/rules/content-commit-policy.md",
+        "v6.2.0:templates/content/rules/content-commit-policy.md",
+        "v6.2.1:templates/content/rules/content-commit-policy.md",
+        "v6.3.0:templates/content/rules/content-commit-policy.md"
+      ],
+      "d33ac6ef4e14fcba51372dfc7afaccf0d770bf62087850263714eefba603170c": [
+        "v5.0-hook-merge-fix:.claude/rules/commit-policy.md",
+        "v5.0-source:.claude/rules/commit-policy.md",
+        "v6.1.0:.claude/rules/commit-policy.md",
+        "v6.2.0:.claude/rules/commit-policy.md",
+        "v6.2.1:.claude/rules/commit-policy.md",
+        "v6.3.0:.claude/rules/commit-policy.md"
+      ]
+    },
+    ".claude/rules/content-commit-policy.md": {
+      "4fd2de90e1ed3cfc960675ca013903aa00dc13fbb7d6d0ebd8fc8b56b948e86d": [
+        "v6.1.0:templates/content/rules/content-commit-policy.md",
+        "v6.2.0:templates/content/rules/content-commit-policy.md",
+        "v6.2.1:templates/content/rules/content-commit-policy.md",
+        "v6.3.0:templates/content/rules/content-commit-policy.md"
+      ]
+    },
+    ".claude/rules/content-formats.md": {
+      "29c511593e76d2cba0d4560be1f1f5ab536529800f87a9968bf7d4cf1cfe95da": [
+        "v6.1.0:templates/content/rules/content-formats.md",
+        "v6.2.0:templates/content/rules/content-formats.md",
+        "v6.2.1:templates/content/rules/content-formats.md",
+        "v6.3.0:templates/content/rules/content-formats.md"
+      ]
+    },
+    ".claude/rules/content-pipeline.md": {
+      "2668634e8d4480410cb408bd42ce38b5f191912ecbf2520a4c4753b374b04d81": [
+        "v6.1.0:templates/content/rules/content-pipeline.md",
+        "v6.2.0:templates/content/rules/content-pipeline.md",
+        "v6.2.1:templates/content/rules/content-pipeline.md",
+        "v6.3.0:templates/content/rules/content-pipeline.md"
+      ]
+    },
+    ".claude/rules/content-quality.md": {
+      "945ce807233e9dd35f651066a696ba9aff1755ec1be9d9e8b1e50563838af80a": [
+        "v6.1.0:templates/content/rules/content-quality.md",
+        "v6.2.0:templates/content/rules/content-quality.md",
+        "v6.2.1:templates/content/rules/content-quality.md",
+        "v6.3.0:templates/content/rules/content-quality.md"
+      ]
+    },
+    ".claude/rules/context-management.md": {
+      "edd9bc3d32813b0e61cb0e2dbda0988225dbd3fd95960c1f64c6c2994addb1a3": [
+        "v5.0-hook-merge-fix:.claude/rules/context-management.md",
+        "v5.0-source:.claude/rules/context-management.md",
+        "v6.1.0:.claude/rules/context-management.md",
+        "v6.2.0:.claude/rules/context-management.md",
+        "v6.2.1:.claude/rules/context-management.md",
+        "v6.3.0:.claude/rules/context-management.md"
+      ]
+    },
+    ".claude/rules/delegation.md": {
+      "15e102cff3173654ee7b52bde84fedbe573d0420d7bfe18b0e66954b01208675": [
+        "v6.3.0:.claude/rules/delegation.md"
+      ],
+      "635380992bb9f3d3b69fe41f4e7fc7595a0164b66c3bb32a0e0467871715d2a4": [
+        "v5.0-hook-merge-fix:.claude/rules/delegation.md",
+        "v5.0-source:.claude/rules/delegation.md",
+        "v6.1.0:.claude/rules/delegation.md",
+        "v6.2.0:.claude/rules/delegation.md",
+        "v6.2.1:.claude/rules/delegation.md"
+      ]
+    },
+    ".claude/rules/dialog-preservation.md": {
+      "a6eadef511b27f4f35696dbb9d2da1f99ff892875dc8dd78c9c1f2cc1c17baa5": [
+        "v6.2.0:templates/content/rules/dialog-preservation.md",
+        "v6.2.1:templates/content/rules/dialog-preservation.md",
+        "v6.3.0:templates/content/rules/dialog-preservation.md"
+      ],
+      "bdc439130dfcc66610e1d69821a8f4991dae5b56fa032bddb69295f69765c764": [
+        "v6.2.0:.claude/rules/dialog-preservation.md",
+        "v6.2.1:.claude/rules/dialog-preservation.md",
+        "v6.3.0:.claude/rules/dialog-preservation.md"
+      ]
+    },
+    ".claude/rules/local-first.md": {
+      "27872774ede18ce08ca8e39ee8e1ce57d976f95adcefa891917bed8aab78ad08": [
+        "v5.0-hook-merge-fix:.claude/rules/local-first.md",
+        "v5.0-source:.claude/rules/local-first.md",
+        "v6.1.0:.claude/rules/local-first.md",
+        "v6.2.0:.claude/rules/local-first.md",
+        "v6.2.1:.claude/rules/local-first.md",
+        "v6.3.0:.claude/rules/local-first.md"
+      ]
+    },
+    ".claude/rules/logging.md": {
+      "ad93e4097a03e967ac6409bb4dec5f873255960ae08a2dd6d09fb19f15aabfc0": [
+        "v5.0-hook-merge-fix:.claude/rules/logging.md",
+        "v5.0-source:.claude/rules/logging.md",
+        "v6.1.0:.claude/rules/logging.md",
+        "v6.2.0:.claude/rules/logging.md",
+        "v6.2.1:.claude/rules/logging.md",
+        "v6.3.0:.claude/rules/logging.md"
+      ]
+    },
+    ".claude/rules/orchestration-model.md": {
+      "c0d011255fb6eff4c13adf883b114a36682baccb5d69024ec3cc793d544428c0": [
+        "v6.3.0:templates/global/rules/orchestration-model.md"
+      ]
+    },
+    ".claude/rules/production-safety.md": {
+      "8e1f3995afe444c9f914b675687ab8aa32379c49d1502d800d52af4223b509ee": [
+        "v5.0-hook-merge-fix:.claude/rules/production-safety.md",
+        "v5.0-source:.claude/rules/production-safety.md",
+        "v6.1.0:.claude/rules/production-safety.md",
+        "v6.2.0:.claude/rules/production-safety.md",
+        "v6.2.1:.claude/rules/production-safety.md",
+        "v6.3.0:.claude/rules/production-safety.md"
+      ]
+    },
+    ".claude/rules/source-management.md": {
+      "19078d99bbd51536a37256ec7d8aa968c02d5a6142148864dfc7e8f49ea7ea13": [
+        "v6.1.0:templates/content/rules/source-management.md",
+        "v6.2.0:templates/content/rules/source-management.md",
+        "v6.2.1:templates/content/rules/source-management.md",
+        "v6.3.0:templates/content/rules/source-management.md"
+      ]
+    },
+    ".claude/skills/content-index/SKILL.md": {
+      "756b81d88ceac26f1ab0d25ab9955538aa4f64cdb29976a49f458c1de628cfb9": [
+        "v6.1.0:templates/content/skills/content-index/SKILL.md",
+        "v6.2.0:templates/content/skills/content-index/SKILL.md",
+        "v6.2.1:templates/content/skills/content-index/SKILL.md",
+        "v6.3.0:templates/content/skills/content-index/SKILL.md"
+      ]
+    },
+    ".claude/skills/db-migrate/SKILL.md": {
+      "23bc714cb899933d6170e23b7346c051c725e17cf3f0a2cdb82a4358bf287172": [
+        "v5.0-hook-merge-fix:.claude/skills/db-migrate/SKILL.md",
+        "v5.0-source:.claude/skills/db-migrate/SKILL.md",
+        "v6.1.0:.claude/skills/db-migrate/SKILL.md",
+        "v6.2.0:.claude/skills/db-migrate/SKILL.md",
+        "v6.2.1:.claude/skills/db-migrate/SKILL.md",
+        "v6.3.0:.claude/skills/db-migrate/SKILL.md"
+      ]
+    },
+    ".claude/skills/enrich/SKILL.md": {
+      "e1175b125188ecf81d30f905a6a18210eb66b58731097a6e7ee8f5afd034c265": [
+        "v6.1.0:templates/content/skills/enrich/SKILL.md",
+        "v6.2.0:templates/content/skills/enrich/SKILL.md",
+        "v6.2.1:templates/content/skills/enrich/SKILL.md",
+        "v6.3.0:templates/content/skills/enrich/SKILL.md"
+      ]
+    },
+    ".claude/skills/finish/SKILL.md": {
+      "8ff6ca1fae8fabd823d3caa76f25cdf3074f6dd99051342816345496d75c53c3": [
+        "v6.2.0:.claude/skills/finish/SKILL.md",
+        "v6.2.1:.claude/skills/finish/SKILL.md",
+        "v6.3.0:.claude/skills/finish/SKILL.md"
+      ],
+      "f430cced271827fb5d5010ad92a75621bea4486f950efb09a7e2c9ae205f2b24": [
+        "v5.0-hook-merge-fix:.claude/skills/finish/SKILL.md",
+        "v5.0-source:.claude/skills/finish/SKILL.md",
+        "v6.1.0:.claude/skills/finish/SKILL.md"
+      ]
+    },
+    ".claude/skills/handoff/SKILL.md": {
+      "9bcbebc40f4577b236b673991368df6285fb4a50c898dcd73101b47c0f780f69": [
+        "v6.3.0:templates/global/skills/handoff/SKILL.md"
+      ]
+    },
+    ".claude/skills/housekeeping/SKILL.md": {
+      "274902f0e7bbb26f4e540bab6df687d29f30160da3807fb55b24d02e8ecc896a": [
+        "v5.0-hook-merge-fix:.claude/skills/housekeeping/SKILL.md",
+        "v5.0-source:.claude/skills/housekeeping/SKILL.md",
+        "v6.1.0:.claude/skills/housekeeping/SKILL.md",
+        "v6.2.0:.claude/skills/housekeeping/SKILL.md",
+        "v6.2.1:.claude/skills/housekeeping/SKILL.md",
+        "v6.3.0:.claude/skills/housekeeping/SKILL.md"
+      ],
+      "29f80287082d7696eace10bf1013e446c4df624f577f1a150fd3efeb2e2e7e82": [
+        "v6.1.0:templates/content/skills/housekeeping/SKILL.md",
+        "v6.2.0:templates/content/skills/housekeeping/SKILL.md",
+        "v6.2.1:templates/content/skills/housekeeping/SKILL.md",
+        "v6.3.0:templates/content/skills/housekeeping/SKILL.md"
+      ]
+    },
+    ".claude/skills/outline/SKILL.md": {
+      "d52a9378395003d3d22dbbaa7e64e5f4f876deaa0f990b6d179f8e32c819a333": [
+        "v6.1.0:templates/content/skills/outline/SKILL.md",
+        "v6.2.0:templates/content/skills/outline/SKILL.md",
+        "v6.2.1:templates/content/skills/outline/SKILL.md",
+        "v6.3.0:templates/content/skills/outline/SKILL.md"
+      ]
+    },
+    ".claude/skills/playwright/SKILL.md": {
+      "3b455212a9ca4ddb31785ad3ab90930b3cdb19f891064bb11d79b71c3c1146a4": [
+        "v5.0-hook-merge-fix:.claude/skills/playwright/SKILL.md",
+        "v5.0-source:.claude/skills/playwright/SKILL.md",
+        "v6.1.0:.claude/skills/playwright/SKILL.md",
+        "v6.2.0:.claude/skills/playwright/SKILL.md",
+        "v6.2.1:.claude/skills/playwright/SKILL.md",
+        "v6.3.0:.claude/skills/playwright/SKILL.md"
+      ]
+    },
+    ".claude/skills/research/SKILL.md": {
+      "16ab3c6a51b71c3bcee02aafa7eb71de8f69b7545b0964911ec18b3505a10297": [
+        "v6.1.0:templates/content/skills/research/SKILL.md",
+        "v6.2.0:templates/content/skills/research/SKILL.md",
+        "v6.2.1:templates/content/skills/research/SKILL.md",
+        "v6.3.0:templates/content/skills/research/SKILL.md"
+      ]
+    },
+    ".claude/skills/review-content/SKILL.md": {
+      "0bd4ae33728032599ae95788c859f0aaca7ae83eddad953ca4d7b7cc2292bc88": [
+        "v6.1.0:templates/content/skills/review-content/SKILL.md",
+        "v6.2.0:templates/content/skills/review-content/SKILL.md",
+        "v6.2.1:templates/content/skills/review-content/SKILL.md",
+        "v6.3.0:templates/content/skills/review-content/SKILL.md"
+      ]
+    },
+    ".claude/skills/save-dialog/SKILL.md": {
+      "1784f028df690ab45eb8c5f51f7d6ac3757dd31d41425104bd008883a4ed7f2f": [
+        "v6.2.0:.claude/skills/save-dialog/SKILL.md",
+        "v6.2.0:templates/content/skills/save-dialog/SKILL.md",
+        "v6.2.1:.claude/skills/save-dialog/SKILL.md",
+        "v6.2.1:templates/content/skills/save-dialog/SKILL.md",
+        "v6.3.0:.claude/skills/save-dialog/SKILL.md",
+        "v6.3.0:templates/content/skills/save-dialog/SKILL.md"
+      ]
+    },
+    ".claude/skills/start/SKILL.md": {
+      "1c5356cb35c285d1e41e27ee6a46ca71f38221d63af0a19d90ade35cb0441e48": [
+        "v6.2.0:.claude/skills/start/SKILL.md"
+      ],
+      "456a19a72606aec9a0cde83b3f1d6b2e8650b1860abb57bfecc19a04de86d258": [
+        "v6.2.1:.claude/skills/start/SKILL.md",
+        "v6.3.0:.claude/skills/start/SKILL.md"
+      ],
+      "b33b8a711cfcefc8f182010f8b1aa4a9614fbe03cf515bcdce1271f8ffa2bb05": [
+        "v5.0-hook-merge-fix:.claude/skills/start/SKILL.md",
+        "v5.0-source:.claude/skills/start/SKILL.md",
+        "v6.1.0:.claude/skills/start/SKILL.md"
+      ]
+    },
+    ".claude/skills/testing/SKILL.md": {
+      "743430d50f4e839e63a52cf614b147f5c069a13a6f8c67ed1c61040c0127214d": [
+        "v5.0-hook-merge-fix:.claude/skills/testing/SKILL.md",
+        "v5.0-source:.claude/skills/testing/SKILL.md",
+        "v6.1.0:.claude/skills/testing/SKILL.md",
+        "v6.2.0:.claude/skills/testing/SKILL.md",
+        "v6.2.1:.claude/skills/testing/SKILL.md",
+        "v6.3.0:.claude/skills/testing/SKILL.md"
+      ]
+    },
+    ".claude/skills/write-content/SKILL.md": {
+      "24f072e630cfa40b9e07e40c7af0b93b71e5d7028e39365785ef1cbc8ad74115": [
+        "v6.1.0:templates/content/skills/write-content/SKILL.md",
+        "v6.2.0:templates/content/skills/write-content/SKILL.md",
+        "v6.2.1:templates/content/skills/write-content/SKILL.md",
+        "v6.3.0:templates/content/skills/write-content/SKILL.md"
+      ]
+    },
+    ".codex/commands/fi.md": {
+      "74da785294c827a0db61bd768fb6e7df1336cb77f64a3f2afcf1f09820230f20": [
+        "archive-v4-head-2026-04-06:.codex/commands/fi.md",
+        "v4.0.0:.codex/commands/fi.md",
+        "v4.0.1:.codex/commands/fi.md",
+        "v4.0.2:.codex/commands/fi.md"
+      ]
+    },
+    ".codex/commands/fi.sh": {
+      "d8bd56c08a273553f335923210423bbd705f8a9d69c768c48098b94d3a82e96f": [
+        "archive-v4-head-2026-04-06:.codex/commands/fi.sh",
+        "v4.0.0:.codex/commands/fi.sh",
+        "v4.0.1:.codex/commands/fi.sh",
+        "v4.0.2:.codex/commands/fi.sh"
+      ]
+    },
+    ".codex/commands/finish.md": {
+      "3046aed708c82d123e3d0c19d3e04ea402ab99c90d203ae51f8bf5f9f3c68d7a": [
+        "archive-v4-head-2026-04-06:.codex/commands/finish.md",
+        "v4.0.0:.codex/commands/finish.md",
+        "v4.0.1:.codex/commands/finish.md",
+        "v4.0.2:.codex/commands/finish.md"
+      ]
+    },
+    ".codex/commands/finish.sh": {
+      "738daf319a82abb273bf98d7ada99d5b82afcf806fdeb4fa1c5f87812b634b43": [
+        "archive-v4-head-2026-04-06:.codex/commands/finish.sh",
+        "v4.0.1:.codex/commands/finish.sh",
+        "v4.0.2:.codex/commands/finish.sh"
+      ],
+      "8cae6ebb3d020d411094e73bf0791dee3bb70d2e489cb55d32b6899b3997bdfb": [
+        "v4.0.0:.codex/commands/finish.sh"
+      ]
+    },
+    ".codex/commands/migrate-legacy.sh": {
+      "0d9d7e825e1a0e0c9af6ddcfaeb222c5c771eac156acd22e31edc51e847d6f6b": [
+        "archive-v4-head-2026-04-06:.codex/commands/migrate-legacy.sh"
+      ],
+      "4b7e4b8ce3b256c7bd08d6e3ba4d5b58e16c040c98ad1f687f8cc4db5cfc7b38": [
+        "v4.0.0:.codex/commands/migrate-legacy.sh"
+      ],
+      "895b3a886063a5caa09998100f34713baf36b4bb4cd2749df2de265180e8b7a8": [
+        "v4.0.1:.codex/commands/migrate-legacy.sh"
+      ],
+      "bb670cb07172eb07e3bda934547e06cb968dc5052683d6b9f7a29f80c53afafa": [
+        "v4.0.2:.codex/commands/migrate-legacy.sh"
+      ]
+    },
+    ".codex/commands/migration-router.md": {
+      "dcd918855d516858d12e1f8f831687b2cbd9d59729326f0bbd95240d92e04724": [
+        "archive-v4-head-2026-04-06:.codex/commands/migration-router.md",
+        "v4.0.0:.codex/commands/migration-router.md",
+        "v4.0.1:.codex/commands/migration-router.md",
+        "v4.0.2:.codex/commands/migration-router.md"
+      ]
+    },
+    ".codex/commands/migration-router.sh": {
+      "eeac86064a0f205906791f3cad060c6e006bf44b2caab9067dc18af586c6a59b": [
+        "archive-v4-head-2026-04-06:.codex/commands/migration-router.sh",
+        "v4.0.0:.codex/commands/migration-router.sh",
+        "v4.0.1:.codex/commands/migration-router.sh",
+        "v4.0.2:.codex/commands/migration-router.sh"
+      ]
+    },
+    ".codex/commands/quick-update.sh": {
+      "5ce77ab3a85715dae11d9631e20d610bef84fd4329260f360b90aeddce8d38c2": [
+        "archive-v4-head-2026-04-06:.codex/commands/quick-update.sh",
+        "v4.0.2:.codex/commands/quick-update.sh"
+      ]
+    },
+    ".codex/commands/start.md": {
+      "67cd1615d82801eab9e0841cbc530a46847db5ead40b14bf249f277cb9e90501": [
+        "v4.0.0:.codex/commands/start.md",
+        "v4.0.1:.codex/commands/start.md"
+      ],
+      "72d5f813680614ee3eb382f94cc934ed71810e2c764d22cec4a107dc9fa2c10d": [
+        "archive-v4-head-2026-04-06:.codex/commands/start.md",
+        "v4.0.2:.codex/commands/start.md"
+      ]
+    },
+    ".codex/commands/start.sh": {
+      "0d6a9ecba4ebdddfa745741cdb09db8298494833ca47893562020bbf8200721b": [
+        "v4.0.0:.codex/commands/start.sh"
+      ],
+      "2752f851a55d02f5e087096faa86f11d87d483c16614b80c80f7ce65d0fa3403": [
+        "archive-v4-head-2026-04-06:.codex/commands/start.sh",
+        "v4.0.2:.codex/commands/start.sh"
+      ],
+      "6b4cc2ca9516891d0ff754643a4fa8a6f59b6813d65e6e00d6b70229db5e977e": [
+        "v4.0.1:.codex/commands/start.sh"
+      ]
+    },
+    ".codex/commands/update-check.md": {
+      "1e18f9f1381e126eec7a3e8076e3f0146ae31b446b4f6f7b9072400d82ca480e": [
+        "archive-v4-head-2026-04-06:.codex/commands/update-check.md",
+        "v4.0.0:.codex/commands/update-check.md",
+        "v4.0.1:.codex/commands/update-check.md",
+        "v4.0.2:.codex/commands/update-check.md"
+      ]
+    },
+    ".codex/commands/update-check.sh": {
+      "6ef8894925c7a34ee9c7d40f2c5a69c789cacbfedafcaf0f50b442b87658c803": [
+        "archive-v4-head-2026-04-06:.codex/commands/update-check.sh",
+        "v4.0.0:.codex/commands/update-check.sh",
+        "v4.0.1:.codex/commands/update-check.sh",
+        "v4.0.2:.codex/commands/update-check.sh"
+      ]
+    },
+    ".codex/commands/upgrade-framework.sh": {
+      "6d5a33ba0f35af5db899e4c1ec35e2f88f646b34ebc6616476bda1054f460d23": [
+        "v4.0.1:.codex/commands/upgrade-framework.sh"
+      ],
+      "89a904b38d5b45305b5e6b46bf2e592a7cd44ac41cbe7feaebcf98fd3118e73d": [
+        "v4.0.2:.codex/commands/upgrade-framework.sh"
+      ],
+      "aa90c33d769e586eeaddbe9e64ebd497451fed8f9a5486d57011a23b95bc3315": [
+        "archive-v4-head-2026-04-06:.codex/commands/upgrade-framework.sh"
+      ],
+      "fa43586457b0c6bf4a7fad84a68b8aec8f3583cd2d5e7294c6d48414192670cc": [
+        "v4.0.0:.codex/commands/upgrade-framework.sh"
+      ]
+    },
+    "methodology/00-example-llm-as-component.md": {
+      "0396fd0bcf0502ab1f5fc97f85cc1b3b8f69b24197ee1ceb79aaed8bf540cfb5": [
+        "v6.2.0:templates/methodology/00-example-llm-as-component.md",
+        "v6.2.1:templates/methodology/00-example-llm-as-component.md",
+        "v6.3.0:templates/methodology/00-example-llm-as-component.md"
+      ]
+    },
+    "methodology/_HOW-THIS-GROWS.md": {
+      "0fd63c57ff89f9155b0b69a28d2a7a697551c702988389153aa62c806096c4a9": [
+        "v6.2.0:templates/methodology/_HOW-THIS-GROWS.md",
+        "v6.2.1:templates/methodology/_HOW-THIS-GROWS.md",
+        "v6.3.0:templates/methodology/_HOW-THIS-GROWS.md"
+      ]
+    },
+    "methodology/draft/.gitkeep": {
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+        "v6.2.0:templates/methodology/draft/.gitkeep",
+        "v6.2.1:templates/methodology/draft/.gitkeep",
+        "v6.3.0:templates/methodology/draft/.gitkeep"
+      ]
+    },
+    "methodology/mature/.gitkeep": {
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+        "v6.2.0:templates/methodology/mature/.gitkeep",
+        "v6.2.1:templates/methodology/mature/.gitkeep",
+        "v6.3.0:templates/methodology/mature/.gitkeep"
+      ]
+    },
+    "methodology/patterns/.gitkeep": {
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+        "v6.2.0:templates/methodology/patterns/.gitkeep",
+        "v6.2.1:templates/methodology/patterns/.gitkeep",
+        "v6.3.0:templates/methodology/patterns/.gitkeep"
+      ]
+    },
+    "methodology/templates/crystallized.md": {
+      "0b5ab36aeb5636a6198a36d3971adda37fa612b277e9d88aee06560bb8e88323": [
+        "v6.2.0:templates/methodology/templates/crystallized.md",
+        "v6.2.1:templates/methodology/templates/crystallized.md",
+        "v6.3.0:templates/methodology/templates/crystallized.md"
+      ]
+    },
+    "methodology/templates/draft.md": {
+      "a21550112d4c422ea727b599aa77d208bd5854b3300d0a142a82bef151d54f6a": [
+        "v6.2.0:templates/methodology/templates/draft.md",
+        "v6.2.1:templates/methodology/templates/draft.md",
+        "v6.3.0:templates/methodology/templates/draft.md"
+      ]
+    },
+    "methodology/templates/mature.md": {
+      "291ec7a25f7981ace763285844bab9aa04589a69441383fffc9f254b0631dc5d": [
+        "v6.2.0:templates/methodology/templates/mature.md",
+        "v6.2.1:templates/methodology/templates/mature.md",
+        "v6.3.0:templates/methodology/templates/mature.md"
+      ]
+    },
+    "methodology/templates/pattern.md": {
+      "c1b1509c7360c55e9873eae62a49dc13fabf50f2a106a730424be61941cd0a2b": [
+        "v6.2.0:templates/methodology/templates/pattern.md",
+        "v6.2.1:templates/methodology/templates/pattern.md",
+        "v6.3.0:templates/methodology/templates/pattern.md"
+      ]
+    },
+    "scripts/framework-state-mode.sh": {
+      "ad9b1ae61df3363b1696d55de8ced25d9a3ecfd0916c27aab4d4809aefe90e6f": [
+        "v5.0-hook-merge-fix:scripts/framework-state-mode.sh",
+        "v5.0-source:scripts/framework-state-mode.sh",
+        "v6.1.0:scripts/framework-state-mode.sh",
+        "v6.2.0:scripts/framework-state-mode.sh",
+        "v6.2.1:scripts/framework-state-mode.sh",
+        "v6.3.0:scripts/framework-state-mode.sh"
+      ]
+    },
+    "scripts/save-dialogs.sh": {
+      "56c693aa883ee72b212d3e075e6415830c7bfc8a90eb03c9ae5eec2c73a92a64": [
+        "v6.2.0:scripts/save-dialogs.sh",
+        "v6.2.1:scripts/save-dialogs.sh",
+        "v6.3.0:scripts/save-dialogs.sh"
+      ]
+    },
+    "scripts/switch-repo-access.sh": {
+      "65118d315bc1d51284555fe1c488bf64096c59b5aafdae7191835536ee274b5f": [
+        "v5.0-hook-merge-fix:scripts/switch-repo-access.sh",
+        "v5.0-source:scripts/switch-repo-access.sh",
+        "v6.1.0:scripts/switch-repo-access.sh",
+        "v6.2.0:scripts/switch-repo-access.sh",
+        "v6.2.1:scripts/switch-repo-access.sh",
+        "v6.3.0:scripts/switch-repo-access.sh"
+      ]
+    }
+  },
+  "broad_permission_blocks": {
+    "cd7b9343266aa63a28b549aa9a68a1ae1559ec69a6e05e2eb94aab7443538e3c": [
+      "v5.0-hook-merge-fix:.claude/settings.json",
+      "v5.0-source:.claude/settings.json",
+      "v6.1.0:.claude/settings.json",
+      "v6.2.0:.claude/settings.json",
+      "v6.2.1:.claude/settings.json",
+      "v6.3.0:.claude/settings.json"
+    ]
+  },
+  "claude_sections": {
+    "architecture python framework core silent mode protocols": {
+      "0cdf96d3dd191cc47291bd3cd62bd783659846ce6a540d81adbeda8d7329bd15": [
+        "v3.0.0:CLAUDE.md"
+      ],
+      "41489a4fb3cbf16fb3a70f7d712297fb9c3220d55a5f638eb4b00238ad71f937": [
+        "v3.1.0:CLAUDE.md"
+      ],
+      "7d76486e238dc2405e9259d328a792a21bafd51b86ad5b620e4a4a8ef19fd9a2": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ],
+      "9ada4ef8421fe2cf4ca7de7048847c5816e59916b2fe2f7be17ae9344fe170ed": [
+        "v3.1.1:CLAUDE.md"
+      ]
+    },
+    "cold start protocol": {
+      "044314f20a4a4afdc9158283515eff63db1d71e908ed5873e536dc36983e337e": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "completion protocol": {
+      "7dcd6fe78510de5f40dafc7fa02a28e073f58223f9e019f250d422d1535b673f": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "framework developer mode": {
+      "b2faeaaf92435ca1f07141b768f74728347e73955fe994c47a6537acec4082e7": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "framework upgrade protocol": {
+      "97fe87a5480ea6b4c4239cef2c2326d1abebbbeb97bb339ecb189d1674f325a8": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "key principles": {
+      "a908b5df41a21afb840e6e7695a22ab0749a5de238ba4d8f3033094293c08917": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "legacy migration protocol": {
+      "7a287220ca00454e7a3533d30c11e3f5b34fc6050750310f9e8aaf6133e9bb86": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "new project setup protocol": {
+      "4f1c16ee16e4ecad6e8578347003c1b3eea6853a5a696aab84f1bf7ce82d14b4": [
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md"
+      ],
+      "9558149fadbd8ddcbfc724e75238c8e7da643360b8220cff25f00af84d078fa5": [
+        "v4.0.0:CLAUDE.md"
+      ],
+      "95843cf17250aa7da05902366470bd9c000b40dc87956385dcb40126a0c72c8a": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ],
+      "a90e5f624291088c60b7a45b3c80303baeb9d6e66c8f8cdea5b56bde3068c6f2": [
+        "v4.0.1:CLAUDE.md"
+      ]
+    },
+    "npm scripts": {
+      "f173f78298641844c9d96edee8414e172024305239c93981b404c084c69c0ac7": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "repository structure": {
+      "1319065039426cd2af66f3a248402e029693aa4b1b9521529501a2bf58733395": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "review и качество": {
+      "cb39c6e715e6b8cb7569fb0e9f6628dcb180b286f336835b4ee69c0e7e7751da": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "slash commands": {
+      "55b348bf453ff9a0e47841f384ca5872617f3edaf59ee28a930d502c4685c892": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "triggers": {
+      "8095cf7dbe92c7cf91067db26168b3a07a62095d82731484293c1be40b8a7aa5": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "warnings": {
+      "cab2d8d895233ebd8c490e340976aa5278cb7dea81672d2262737336f1ee06a3": [
+        "archive-v4-head-2026-04-06:CLAUDE.md",
+        "v3.0.0:CLAUDE.md",
+        "v3.1.0:CLAUDE.md",
+        "v3.1.1:CLAUDE.md",
+        "v4.0.0:CLAUDE.md",
+        "v4.0.1:CLAUDE.md",
+        "v4.0.2:CLAUDE.md"
+      ]
+    },
+    "workflow": {
+      "9180f39a98a38dd694f93cc03d5f0a8d8b3033579b3f2fe129dae657560dc0b2": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "агенты": {
+      "e0d01ce2fbf2753fd7a5ec367ec62220475929f63dcc6950aa770dc414852e87": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "архитектура": {
+      "dfd872b9e416c8ee9741f3f91164bbea076f3bd438253b771560f6f5ce3bd6b8": [
+        "v5.0-hook-merge-fix:CLAUDE.md",
+        "v5.0-source:CLAUDE.md",
+        "v6.1.0:CLAUDE.md",
+        "v6.2.0:CLAUDE.md",
+        "v6.2.1:CLAUDE.md",
+        "v6.3.0:CLAUDE.md"
+      ]
+    },
+    "иерархия источников": {
+      "c7f475510227be37d9fd60e3736f77bc066f3501675d966ef6f34e2142878ddc": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "коммиты": {
+      "af3d9b5ae58724515804410c7c34baf7d6e87550067e0a566138a0939494dd7d": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "контракты": {
+      "3bee951993f6a93f28954d9e5ec6c3ed79bbc44f3d2ff846778318da4b0f821b": [
+        "v5.0-hook-merge-fix:CLAUDE.md",
+        "v5.0-source:CLAUDE.md",
+        "v6.1.0:CLAUDE.md",
+        "v6.2.0:CLAUDE.md",
+        "v6.2.1:CLAUDE.md",
+        "v6.3.0:CLAUDE.md"
+      ]
+    },
+    "назначение": {
+      "d3c3fc1b54558f9bc6426e17bf070899c248c7cc7339b14e54f7f60e1a9fe6bc": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ],
+      "f6720506cd9a06f5d075e2ca6297372d1c04a855ce3f22dba026471aff89eda9": [
+        "v5.0-hook-merge-fix:CLAUDE.md",
+        "v5.0-source:CLAUDE.md",
+        "v6.1.0:CLAUDE.md",
+        "v6.2.0:CLAUDE.md",
+        "v6.2.1:CLAUDE.md",
+        "v6.3.0:CLAUDE.md"
+      ]
+    },
+    "назначение этого файла": {
+      "578ab1c4db351a59188cf6e192626bc5d43509c3265e3983f139cbccdf681544": [
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ],
+      "a4965a621349919bf894e0f68a8af2ab85d31a83b20ece1edc53c4803848f8a3": [
+        "v6.2.1:CLAUDE.md",
+        "v6.3.0:CLAUDE.md"
+      ]
+    },
+    "операционный режим": {
+      "11995510f668108fa754cc3e2f01783f45341b0d9b66fad5f06c44488e4f4d40": [
+        "v5.0-hook-merge-fix:CLAUDE.md",
+        "v5.0-source:CLAUDE.md",
+        "v6.1.0:CLAUDE.md",
+        "v6.2.0:CLAUDE.md",
+        "v6.2.1:CLAUDE.md",
+        "v6.3.0:CLAUDE.md"
+      ]
+    },
+    "подсистемы": {
+      "38f7e4b029fcb11df16fccb60d850b85518af1d14583880890f00993e03084ca": [
+        "v6.2.0:CLAUDE.md",
+        "v6.2.1:CLAUDE.md",
+        "v6.3.0:CLAUDE.md"
+      ],
+      "6e7546965c884376b313ee716fa9208c450dbca9d362c6ded7698eab7c849867": [
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ],
+      "9f63584115b8916ab38f6a9489c271d6d3bf517f9a66a972f3ac994afc08b170": [
+        "v5.0-hook-merge-fix:CLAUDE.md",
+        "v5.0-source:CLAUDE.md",
+        "v6.1.0:CLAUDE.md"
+      ],
+      "f0f9960832d2c110bc0f706a8cd430af60e1dac5cf7520559c4c1ea8ecf80a7a": [
+        "v6.1.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "слои памяти": {
+      "265c27cd30e6c3c20d2c004f8d55fc6832eaffffa833e059582cda0f3d7d6a1f": [
+        "v6.2.0:CLAUDE.md",
+        "v6.2.1:CLAUDE.md",
+        "v6.3.0:CLAUDE.md"
+      ],
+      "c4db7ba819ce4ab5f9a82ef5f92d359636298eca6e4d684d960a96e838568faa": [
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "состояние проекта": {
+      "d1539ad2695f18dbd6b49a0e3df2f7e008a7072f9a23f9ec3c1cda5c81b38f4a": [
+        "v6.1.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "стиль и голос": {
+      "6d08e51218c03ae683de21e9261e23ecc2bc0e7dbf405c81272002c77e2ba773": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "структура контента": {
+      "fbb743ae352638228d12e25b48723b6ca813e4544f10ece47950bd02c33c3b7a": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "форматы файлов": {
+      "da1464212c195943b77491ec1c49d66998dd662d16361585f5e5c1b0eb043c47": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    },
+    "целевая аудитория": {
+      "977ddd30d9e7b9a2b714ba73b047f4c3d779502d246b2506a029569e222acdc4": [
+        "v6.1.0:templates/content/CLAUDE.md",
+        "v6.2.0:templates/content/CLAUDE.md",
+        "v6.2.1:templates/content/CLAUDE.md",
+        "v6.3.0:templates/content/CLAUDE.md"
+      ]
+    }
+  },
+  "format": 1,
+  "hook_matchers": {
+    "PostCompact": {
+      "8f04c6312f69ec1c3a4a047aa55fc91890f48cf80fb5084759da681d4f26502f": [
+        "v5.0-hook-merge-fix:.claude/settings.json",
+        "v5.0-source:.claude/settings.json",
+        "v6.1.0:.claude/settings.json",
+        "v6.2.0:.claude/settings.json",
+        "v6.2.1:.claude/settings.json",
+        "v6.3.0:.claude/settings.json"
+      ]
+    },
+    "PostToolUse": {
+      "37bf858b7a8c546864920ce60027816fc956332d411d2f2fbfbd5f9f8a78ca85": [
+        "v5.0-hook-merge-fix:.claude/settings.json",
+        "v5.0-source:.claude/settings.json",
+        "v6.1.0:.claude/settings.json",
+        "v6.2.0:.claude/settings.json",
+        "v6.2.1:.claude/settings.json",
+        "v6.3.0:.claude/settings.json"
+      ]
+    },
+    "PreCompact": {
+      "918b9bc3c3aa798f5dc15d3b3e6d3daf04b19f29151f3a262a077325112a5eec": [
+        "v5.0-hook-merge-fix:.claude/settings.json",
+        "v5.0-source:.claude/settings.json",
+        "v6.1.0:.claude/settings.json",
+        "v6.2.0:.claude/settings.json",
+        "v6.2.1:.claude/settings.json",
+        "v6.3.0:.claude/settings.json"
+      ]
+    },
+    "SubagentStop": {
+      "79c2b8512ddbb8fd40258ee031e8f68e7ad814f4906c39f62ef9eb7a7d737c4c": [
+        "v5.0-hook-merge-fix:.claude/settings.json",
+        "v5.0-source:.claude/settings.json",
+        "v6.1.0:.claude/settings.json",
+        "v6.2.0:.claude/settings.json",
+        "v6.2.1:.claude/settings.json",
+        "v6.3.0:.claude/settings.json"
+      ]
+    }
+  },
+  "sources": {
+    "archive-v4-head-2026-04-06": "796fb862c4df1b4dc58d0b612b0551e7068ec866",
+    "v1.2.0": "2db626b9504019b105a2a2d7e8561ccb53dba75a",
+    "v2.1.1": "ae37793b1e33d79b5941a64bdf98796251d61ef7",
+    "v2.2.0": "c5672f7d7ce4ba34a9b68d0b5405c9e9fdaf2b6b",
+    "v2.2.1": "532cad941a7ec2d4d5e4897d4e65129c722ba48a",
+    "v2.2.2": "532cad941a7ec2d4d5e4897d4e65129c722ba48a",
+    "v2.2.3": "532cad941a7ec2d4d5e4897d4e65129c722ba48a",
+    "v2.2.4": "1c65922ab055b30766bbabadb39f1c1ce7be595e",
+    "v2.3.0": "a687fb20599f36eebb41795e9a3a910ae2b7170c",
+    "v2.3.1": "1cd89c5c5aaa7c58ac31945340e7e09ae7fa4a65",
+    "v2.3.2": "1719c3eadc2eab0d4e15ffb43f25927acca0609a",
+    "v2.3.3": "1719c3eadc2eab0d4e15ffb43f25927acca0609a",
+    "v2.4.0": "243be05195ac60928c099c831a10a35c5f649d4e",
+    "v2.4.1": "7f05bcb7bff9585e5eb58ad3694bcf7b4b6799c8",
+    "v2.4.2": "a967bd7a1a66bc71e8751ecbd2f55d18768af334",
+    "v2.4.3": "74039db5264c946639d74ce1df0676591389f0ee",
+    "v2.4.4": "cdebefea73a1ec9e83e5295b9e5dcbbc5619e23e",
+    "v2.4.5": "39c3584f7b5459dae8002b6c7ed58ef40e09533f",
+    "v2.4.6": "762619ac7f60fb28fcbe9d6d2f9a84a51ddb7a5b",
+    "v2.5.0": "af364da4e8e0cc7152d4e712f27e2498c62e3c96",
+    "v2.5.1": "49bda4fb6faf2ae8ed719dcf3c9bee721d846e33",
+    "v3.0.0": "d1a7a54c1f668618869e17dc17c1d3741a37573c",
+    "v3.1.0": "5e8e954e5d2e65dfc57ef39d72362be148c84773",
+    "v3.1.1": "69cc343546be551a30b48988a14ab9c9d96c6794",
+    "v4.0.0": "f75aeb4a88c346aeb2d4c6a2fd756b26a5b7675e",
+    "v4.0.1": "06ea52e3f5c82971cd193eacb0a4f72ef56ae474",
+    "v4.0.2": "1bb7f64b03118c6a37626271d922630414716828",
+    "v5.0-hook-merge-fix": "6efa54cf0f59709d22c334f86a545ee22dfc010e",
+    "v5.0-source": "df301e0b4f965b6b3b41f3c3aa14df0e911f1d54",
+    "v6.1.0": "0c82f2ecafac5e710b2c6385aa6ff11828292102",
+    "v6.2.0": "4bcf184be98c7434da8f7ac3587e8d467a548756",
+    "v6.2.1": "61e57532a24754037855197149e6c57c958aa749",
+    "v6.3.0": "cac59bdf9167bb639c573437bd2a684ee3b417c0"
+  }
+}
