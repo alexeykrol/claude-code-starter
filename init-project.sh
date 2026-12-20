@@ -1,25 +1,23 @@
 #!/bin/bash
 #
 # Claude Code Starter — Installer
-# Version: 6.4.0
+# Version: 6.4.1
 #
 # Public entrypoint for every installation scenario:
 # - new project bootstrap (code, content, or hybrid)
-# - existing project integration with auto-detection
+# - existing project integration with explicit migration policy
 # - legacy framework migration
 # - top-up upgrade for partially installed projects
 #
-# Default behaviour: just run `bash init-project.sh` — no flags needed.
-# Project type (code/content/hybrid) and content type (book/course/...)
-# are auto-detected from existing files.
+# Fresh bootstraps can auto-detect a profile. Existing projects use a policy.
 #
 # Usage:
-#   bash init-project.sh                                     # Auto-detect everything
+#   bash init-project.sh                                     # Detect the installation scenario
 #   bash init-project.sh --name "My Project"
 #   bash init-project.sh --type code|content|hybrid|auto
 #   bash init-project.sh --content-type book|course|knowledge-base|documents|transcripts|mixed
 #   bash init-project.sh --mode init                         # Force bootstrap mode
-#   bash init-project.sh --mode migrate                      # Force migration mode
+#   bash init-project.sh --mode migrate --adopt /path/to/policy.json --dry-run
 #   bash init-project.sh --template /path/to/local/framework
 #   bash init-project.sh --dry-run                           # Preview all project changes
 #   bash init-project.sh --rollback                          # Reverse latest v6.4 transaction
@@ -27,7 +25,7 @@
 
 set -euo pipefail
 
-VERSION="${FRAMEWORK_VERSION:-6.4.0}"
+VERSION="${FRAMEWORK_VERSION:-6.4.1}"
 REPO="${FRAMEWORK_REPO:-alexeykrol/claude-code-starter}"
 ARCHIVE_URL="${FRAMEWORK_ARCHIVE_URL:-https://github.com/${REPO}/releases/download/v${VERSION}/framework.tar.gz}"
 FALLBACK_URL="${FRAMEWORK_FALLBACK_URL:-https://codeload.github.com/${REPO}/tar.gz/refs/tags/v${VERSION}}"
@@ -45,6 +43,7 @@ PROJECT_TYPE=""
 CONTENT_TYPE=""
 SPECIAL_MODE=""
 DRY_RUN=""
+ADOPTION_PATH=""
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -71,7 +70,7 @@ Claude Code Starter — Installer
 Usage:
   bash init-project.sh [options]
 
-Default: just run `bash init-project.sh` — type and scenario are auto-detected.
+Fresh projects support automatic profile detection. Existing projects require an explicit migration policy.
 
 Options:
   --name "Project Name"     Set the project name for fresh bootstrap
@@ -79,7 +78,8 @@ Options:
   --content-type TYPE       Override content type: book, course, knowledge-base,
                             documents, transcripts, mixed
   --mode init               Force bootstrap mode
-  --mode migrate            Force additive migration mode
+  --mode migrate            Apply or preview the existing project's migration policy
+  --adopt /path/policy.json  Use a migration policy; save it in the project on apply
   --template /path          Use a local framework checkout instead of downloading
   --dry-run                 Print the same project plan without writing any files
   --rollback                Reverse the latest v6.4 transaction (also supports --dry-run)
@@ -89,7 +89,7 @@ EOF
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --name|--mode|--template|--type|--content-type)
+        --name|--mode|--template|--type|--content-type|--adopt)
             if [ "$#" -lt 2 ] || [[ "$2" = --* ]]; then
                 log_error "Missing value for $1" >&2
                 exit 1
@@ -115,6 +115,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         --content-type)
             CONTENT_TYPE="${2:-}"
+            shift 2
+            ;;
+        --adopt)
+            ADOPTION_PATH="$2"
             shift 2
             ;;
         --rollback)
@@ -202,6 +206,10 @@ resolve_source_dir() {
         log_error "Framework payload is incomplete or predates v6.4." >&2
         exit 1
     fi
+    if ! grep -Fxq "VERSION = \"$VERSION\"" "$source_dir/scripts/lib/project_transaction.py"; then
+        log_error "Framework payload does not match launcher version $VERSION." >&2
+        exit 1
+    fi
 
     if [ "$PROJECT_DIR" = "$source_dir" ]; then
         log_error "You are in the framework repository itself." >&2
@@ -212,66 +220,6 @@ resolve_source_dir() {
     echo "$source_dir"
 }
 
-has_legacy_markers() {
-    [ -d "$PROJECT_DIR/.claude/commands" ] || \
-    [ -d "$PROJECT_DIR/.claude/protocols" ] || \
-    [ -f "$PROJECT_DIR/.claude/.framework-config" ] || \
-    [ -d "$PROJECT_DIR/.codex" ]
-}
-
-has_v5_markers() {
-    [ -f "$PROJECT_DIR/manifest.md" ] || \
-    [ -d "$PROJECT_DIR/.claude/rules" ] || \
-    [ -d "$PROJECT_DIR/.claude/skills" ] || \
-    [ -d "$PROJECT_DIR/.claude/agents" ] || \
-    [ -f "$PROJECT_DIR/scripts/framework-state-mode.sh" ] || \
-    [ -f "$PROJECT_DIR/scripts/switch-repo-access.sh" ]
-}
-
-has_host_files() {
-    find "$PROJECT_DIR" -mindepth 1 -maxdepth 2 \
-        ! -path "$PROJECT_DIR/.git" \
-        ! -path "$PROJECT_DIR/.git/*" \
-        ! -path "$PROJECT_DIR/init-project.sh" \
-        ! -path "$PROJECT_DIR/.DS_Store" \
-        -print -quit | grep -q .
-}
-
-detect_scenario() {
-    case "$FORCE_MODE" in
-        init)
-            echo "new"
-            return
-            ;;
-        migrate)
-            if has_legacy_markers; then
-                echo "legacy"
-            elif has_v5_markers; then
-                echo "upgrade"
-            else
-                echo "existing"
-            fi
-            return
-            ;;
-        "" ) ;;
-        *)
-            log_error "Unsupported mode: $FORCE_MODE"
-            echo "Use --mode init or --mode migrate"
-            exit 1
-            ;;
-    esac
-
-    if has_legacy_markers; then
-        echo "legacy"
-    elif has_v5_markers; then
-        echo "upgrade"
-    elif has_host_files; then
-        echo "existing"
-    else
-        echo "new"
-    fi
-}
-
 build_internal_args() {
     local source_dir="$1"
     INTERNAL_ARGS=("--template" "$source_dir")
@@ -279,6 +227,7 @@ build_internal_args() {
     [ -n "$PROJECT_TYPE" ]  && INTERNAL_ARGS+=("--type" "$PROJECT_TYPE")
     [ -n "$CONTENT_TYPE" ]  && INTERNAL_ARGS+=("--content-type" "$CONTENT_TYPE")
     [ -n "$DRY_RUN" ]       && INTERNAL_ARGS+=("$DRY_RUN")
+    [ -n "$ADOPTION_PATH" ] && INTERNAL_ARGS+=("--adopt" "$ADOPTION_PATH")
     return 0
 }
 
@@ -290,8 +239,9 @@ run_internal_init() {
 
 run_internal_migrate() {
     local source_dir="$1"
+    shift
     build_internal_args "$source_dir"
-    bash "$source_dir/scripts/migrate.sh" "${INTERNAL_ARGS[@]}"
+    bash "$source_dir/scripts/migrate.sh" "${INTERNAL_ARGS[@]}" "$@"
 }
 
 run_special_mode() {
@@ -321,30 +271,9 @@ if [ -n "$SPECIAL_MODE" ]; then
     exit $?
 fi
 
-SCENARIO="$(detect_scenario)"
-
-case "$SCENARIO" in
-    new)
-        log_info "Scenario detected: new project bootstrap"
-        echo ""
-        run_internal_init "$SOURCE_DIR"
-        ;;
-    existing)
-        log_info "Scenario detected: existing project without framework"
-        log_info "Running additive integration."
-        echo ""
-        run_internal_migrate "$SOURCE_DIR"
-        ;;
-    legacy)
-        log_info "Scenario detected: legacy framework installation"
-        log_info "Planning an upgrade and exact-match retirement of stock legacy assets."
-        echo ""
-        run_internal_migrate "$SOURCE_DIR"
-        ;;
-    upgrade)
-        log_info "Scenario detected: existing installation"
-        log_info "Filling missing files and normalizing operational layer."
-        echo ""
-        run_internal_migrate "$SOURCE_DIR"
-        ;;
+case "$FORCE_MODE" in
+    init) run_internal_init "$SOURCE_DIR" ;;
+    migrate) run_internal_migrate "$SOURCE_DIR" ;;
+    "") run_internal_migrate "$SOURCE_DIR" --mode auto ;;
+    *) log_error "Unsupported mode: $FORCE_MODE. Use init or migrate." >&2; exit 1 ;;
 esac

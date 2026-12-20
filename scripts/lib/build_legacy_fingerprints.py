@@ -1,6 +1,6 @@
 """Release-maintainer utility. The installer consumes only the checked-in JSON.
 
-Regenerate from a full Project_init checkout:
+Regenerate with Python 3.9+ from a checkout with full Git history:
     python3 -B scripts/lib/build_legacy_fingerprints.py > scripts/lib/legacy-fingerprints.json
 """
 
@@ -68,6 +68,7 @@ def main():
     # checkpoints are pinned, not guessed by searching an arbitrary checkout.
     refs["v5.0-source"] = "df301e0b4f965b6b3b41f3c3aa14df0e911f1d54"
     refs["v5.0-hook-merge-fix"] = "6efa54cf0f59709d22c334f86a545ee22dfc010e"
+    refs["v6.4.0-candidate"] = "332fde623a2f7d568dc3c12a73a23323cfa0ea0d"
     assets = defaultdict(lambda: defaultdict(set))
     sections = defaultdict(lambda: defaultdict(set))
     hook_actions = defaultdict(lambda: defaultdict(set))
@@ -98,10 +99,12 @@ def main():
                     permissions[json_digest(defaults)].add(provenance)
                 for event, groups in settings.get("hooks", {}).items():
                     for wrapper in groups:
-                        if set(wrapper) != {"matcher", "hooks"} or len(wrapper["hooks"]) != 1:
+                        if not set(wrapper) <= {"matcher", "hooks"} or len(wrapper.get("hooks", [])) != 1:
                             continue
                         action = wrapper["hooks"][0]
-                        if action.get("command", "").startswith("bash .claude/hooks/"):
+                        command = action.get("command", "")
+                        if command.startswith("bash .claude/hooks/") or command == (
+                                'bash "${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/post-compact.sh"'):
                             hook_actions[event][json_digest(wrapper)].add(provenance)
 
     def compact(nested):

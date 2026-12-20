@@ -17,11 +17,12 @@ from pathlib import Path, PurePosixPath
 from uuid import uuid4
 
 from project_plan import (
-    CONTENT_TYPES, PROFILES, SETTINGS, Change, Conflict, File, Planner,
+    CONTENT_TYPES, MIGRATION_POLICY, PROFILES, SETTINGS, Change, Conflict, File, Planner,
     is_directory, json_output, json_read, parent_fd, read_file, relative, sha,
 )
 
 
+VERSION = "6.4.1"
 PREFIX = "backup-v6.4-"
 PHASES = {"prepared", "committed", "rolling-back", "rolled-back"}
 ID_PATTERN = re.compile(r"backup-v6\.4-\d{8}T\d{6}\.\d{6}Z-[0-9a-f]{8}")
@@ -106,7 +107,7 @@ def payload_starters():
 
 
 def payload_paths():
-    paths = {".gitignore", "CLAUDE.md", "manifest.md", ".claude/.gitignore", SETTINGS,
+    paths = {".gitignore", "CLAUDE.md", "manifest.md", ".claude/.gitignore", SETTINGS, MIGRATION_POLICY,
              ".claude/ARCHITECTURE.md", ".claude/BACKLOG.md", ".claude/INVARIANTS.md",
              ".claude/SNAPSHOT.md", ".claude/dialogs/.gitkeep", ".claude/dialogs/README.md",
              ".claude/hooks/post-compact.sh", "scripts/framework-state-mode.sh",
@@ -261,7 +262,7 @@ class Transaction:
                                 "before": digest_info(change.before), "after": digest_info(change.after)})
             sync_tree(backup)
             metadata = {
-                "schema": 1, "version": "6.4.0", "phase": "prepared",
+                "schema": 1, "version": VERSION, "phase": "prepared",
                 "project_identity": project_identity(root), "mode": planner.mode,
                 "profile": planner.profile, "content_type": planner.content_type,
                 "created_directories": order_directories(planner.dirs), "entries": entries,
@@ -357,17 +358,30 @@ def arguments():
             raise ValueError(message)
 
     parser = Parser(description=__doc__.splitlines()[0])
-    parser.add_argument("--mode", choices=("init", "migrate"), default="migrate")
+    parser.add_argument("--mode", choices=("auto", "init", "migrate"), default="migrate")
     parser.add_argument("--template", type=Path, default=PAYLOAD)
     parser.add_argument("--name")
     parser.add_argument("--type", choices=("auto", *PROFILES), default="auto")
     parser.add_argument("--content-type", choices=CONTENT_TYPES, default="")
+    parser.add_argument("--adopt", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     special = parser.add_mutually_exclusive_group()
     special.add_argument("--rollback", action="store_true")
     special.add_argument("--apply-proposal", action="store_true")
     special.add_argument("--force", action="store_true")
     return parser.parse_args()
+
+
+def has_project_files(root, transaction):
+    for entry in root.iterdir():
+        if entry.name in {".git", ".DS_Store", "init-project.sh"}:
+            continue
+        if entry.name == ".claude" and is_directory(root, ".claude"):
+            remaining = list(entry.iterdir())
+            if not remaining or (transaction and all(ID_PATTERN.fullmatch(p.name) for p in remaining)):
+                continue
+        return True
+    return False
 
 
 def run(args, root):
@@ -379,6 +393,17 @@ def run(args, root):
     if fingerprints["format"] != 1:
         raise ValueError("unrecognized legacy fingerprint catalog")
     transaction = Transaction.latest(root, fingerprints)
+    if args.mode == "auto":
+        if args.rollback or args.adopt or read_file(root, MIGRATION_POLICY):
+            args.mode = "migrate"
+        elif transaction and transaction.phase == "prepared":
+            args.mode = transaction.metadata["mode"]
+        elif transaction and transaction.phase == "committed" and transaction.metadata["mode"] == "init":
+            args.mode = "init"
+        else:
+            args.mode = "migrate" if has_project_files(root, transaction) else "init"
+    if args.adopt and (args.mode != "migrate" or args.rollback):
+        raise ValueError("--adopt is for migration plans, not bootstrap or rollback")
     if args.rollback or (transaction is not None and transaction.phase in {"prepared", "rolling-back"}):
         if transaction is None:
             raise ValueError("no v6.4 transaction to roll back; legacy backup directories were not modified")
@@ -388,6 +413,12 @@ def run(args, root):
         if transaction.phase == "rolling-back" and not args.rollback:
             raise Conflict(f"{transaction.label}: rollback interrupted; rerun with --rollback")
         if transaction.phase == "prepared" and not args.rollback:
+            if transaction.metadata.get("version") != VERSION:
+                raise Conflict(f"{transaction.label}: an older installation was interrupted; preview --rollback first")
+            if args.mode != transaction.metadata.get("mode"):
+                raise Conflict(f"{transaction.label}: resume with the original mode or use --rollback")
+            if args.adopt:
+                raise Conflict(f"{transaction.label}: finish or roll back the interrupted transaction before changing policy")
             print(f"NOTE resuming interrupted installation {transaction.label}")
         pending = transaction.pending(args.rollback)
         transaction.print_recovery(pending, args.rollback)
@@ -397,15 +428,21 @@ def run(args, root):
         transaction.apply(pending, args.rollback)
         print(f"RESULT {'rolled-back' if args.rollback else 'applied'} {transaction.label}")
         return
+    init_resume = False
+    if args.mode == "init" and has_project_files(root, transaction):
+        if not (transaction and transaction.phase == "committed" and transaction.metadata.get("mode") == "init"):
+            raise Conflict("bootstrap requires an empty project; use --mode migrate with a migration policy")
+        init_resume = True
     source = args.template.resolve(strict=True)
     if not source.is_dir() or source == root:
         raise ValueError("template must be a separate framework checkout or unpacked release")
-    previous_profile = ((transaction.metadata["profile"], transaction.metadata["content_type"])
-                        if transaction and transaction.phase == "committed" else None)
+    adoption = args.adopt.read_bytes() if args.adopt else None
     planner = Planner(root, source, args.mode, args.name, args.type, args.content_type,
                       fingerprints, datetime.now(timezone.utc).date().isoformat(),
-                      previous_profile=previous_profile).build()
+                      adoption=adoption).build()
     if planner.changes or planner.dirs:
+        if init_resume:
+            raise Conflict("bootstrap already ran for this project; use --mode migrate with a migration policy")
         preflight_writes(root, set(planner.changes) | planner.dirs)
     planner.print_plan()
     if not planner.changes and not planner.dirs:

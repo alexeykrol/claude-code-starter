@@ -90,8 +90,10 @@ Start with project instruction files and then follow the local architecture:
 - `CLAUDE.md` (and `AGENTS.md` if the project is dual-agent), `README*`,
   `MIGRATION*`, `STATUS*`, `ROADMAP*`, `BACKLOG*`, architecture docs, module
   registries, contract docs, and existing handoffs in `.handoffs/`.
-- Framework metafiles when present: `.claude/SNAPSHOT.md`, `.claude/BACKLOG.md`,
-  `manifest.md`, recent session logs in `.claude/logs/sessions/`.
+- Framework documents at the project paths in `.claude/project-init.json` under
+  `documents`, when the policy exists. Skip omitted roles. For a Starter project
+  without the policy, check `.claude/SNAPSHOT.md` and `.claude/BACKLOG.md` when present.
+- `manifest.md` and relevant session logs in `.claude/logs/sessions/`, when present.
 - User-specified files and any docs named by local project instructions.
 - Owning module/bounded-context docs for the area being handed off.
 
@@ -113,8 +115,8 @@ canonical/status/contract docs over archival notes.
 
 If docs lag behind verified facts, fix the docs first. Keep edits scoped to
 documentation, contracts, fixtures, or guards unless the user explicitly asked
-for implementation. Update `.claude/SNAPSHOT.md` if the project keeps one and
-it is stale.
+for implementation. If the project keeps a snapshot and it is stale, update it
+at the project's configured path.
 
 - Mark unresolved contradictions as blockers instead of guessing product intent.
 - Preserve unrelated local changes.

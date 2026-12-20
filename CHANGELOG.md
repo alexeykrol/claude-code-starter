@@ -2,13 +2,19 @@
 
 All notable changes to `Claude Code Starter` are documented here.
 
+## [6.4.1] - 2026-12-20
+
+- Existing projects declare the profile, repository access, canonical documents and selected files before migration. The choice is saved for repeat runs.
+- Project session commands follow the configured document paths. An omitted role stays omitted. Known legacy hooks and commands are updated or archived only when explicitly selected.
+- Fresh installs keep profile detection and the standard starter layout. Guarded rollback remains compatible with existing v6.4.0 journals.
+
 ## [6.4.0]
 
 - A compact project entry and a bounded `/start` load the state needed for the task.
 - `/finish` updates confirmed project facts and scopes any commit to the current task. Use `/save-dialog` to export a session explicitly.
 - Default project settings register only a read-only recovery reminder after compaction.
 - Project `--dry-run` previews install and migration. Migration identifies shipped legacy entries, preserves user configuration and records applied changes in a local rollback journal.
-- The public README includes a clean-room exercise. Release verification includes fresh installs, migration and rollback tests, and a reproducible fleet test for local installations.
+- The public README includes a clean-room exercise. Release verification includes fresh installs, migration and rollback tests, and repeat-run checks on disposable projects.
 
 ## [6.3.0] - 2026-07-25
 

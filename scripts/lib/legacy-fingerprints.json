@@ -22,7 +22,8 @@
         "v6.1.0:templates/content/agents/reviewer/reviewer.md",
         "v6.2.0:templates/content/agents/reviewer/reviewer.md",
         "v6.2.1:templates/content/agents/reviewer/reviewer.md",
-        "v6.3.0:templates/content/agents/reviewer/reviewer.md"
+        "v6.3.0:templates/content/agents/reviewer/reviewer.md",
+        "v6.4.0-candidate:templates/content/agents/reviewer/reviewer.md"
       ]
     },
     ".claude/agents/editor/editor.md": {
@@ -30,7 +31,8 @@
         "v6.1.0:templates/content/agents/editor/editor.md",
         "v6.2.0:templates/content/agents/editor/editor.md",
         "v6.2.1:templates/content/agents/editor/editor.md",
-        "v6.3.0:templates/content/agents/editor/editor.md"
+        "v6.3.0:templates/content/agents/editor/editor.md",
+        "v6.4.0-candidate:templates/content/agents/editor/editor.md"
       ]
     },
     ".claude/agents/implementer/implementer.md": {
@@ -41,6 +43,9 @@
         "v6.2.0:.claude/agents/implementer/implementer.md",
         "v6.2.1:.claude/agents/implementer/implementer.md",
         "v6.3.0:.claude/agents/implementer/implementer.md"
+      ],
+      "f52d9b43c3a7c4833f138a5204c639b4544589a482d7f1bf946246e092c3f2fe": [
+        "v6.4.0-candidate:.claude/agents/implementer/implementer.md"
       ]
     },
     ".claude/agents/researcher/researcher.md": {
@@ -50,7 +55,8 @@
         "v6.1.0:.claude/agents/researcher/researcher.md",
         "v6.2.0:.claude/agents/researcher/researcher.md",
         "v6.2.1:.claude/agents/researcher/researcher.md",
-        "v6.3.0:.claude/agents/researcher/researcher.md"
+        "v6.3.0:.claude/agents/researcher/researcher.md",
+        "v6.4.0-candidate:.claude/agents/researcher/researcher.md"
       ]
     },
     ".claude/agents/reviewer/reviewer.md": {
@@ -60,13 +66,15 @@
         "v6.1.0:.claude/agents/reviewer/reviewer.md",
         "v6.2.0:.claude/agents/reviewer/reviewer.md",
         "v6.2.1:.claude/agents/reviewer/reviewer.md",
-        "v6.3.0:.claude/agents/reviewer/reviewer.md"
+        "v6.3.0:.claude/agents/reviewer/reviewer.md",
+        "v6.4.0-candidate:.claude/agents/reviewer/reviewer.md"
       ],
       "5cbfe4394c1d5c51ca2b6beff1e675e031f61782c541ccaeffa1cb6cd31dee48": [
         "v6.1.0:templates/content/agents/reviewer/reviewer.md",
         "v6.2.0:templates/content/agents/reviewer/reviewer.md",
         "v6.2.1:templates/content/agents/reviewer/reviewer.md",
-        "v6.3.0:templates/content/agents/reviewer/reviewer.md"
+        "v6.3.0:templates/content/agents/reviewer/reviewer.md",
+        "v6.4.0-candidate:templates/content/agents/reviewer/reviewer.md"
       ]
     },
     ".claude/agents/writer/writer.md": {
@@ -74,7 +82,8 @@
         "v6.1.0:templates/content/agents/writer/writer.md",
         "v6.2.0:templates/content/agents/writer/writer.md",
         "v6.2.1:templates/content/agents/writer/writer.md",
-        "v6.3.0:templates/content/agents/writer/writer.md"
+        "v6.3.0:templates/content/agents/writer/writer.md",
+        "v6.4.0-candidate:templates/content/agents/writer/writer.md"
       ]
     },
     ".claude/commands/analyze-bugs.md": {
@@ -784,6 +793,9 @@
         "v6.2.0:.claude/dialogs/README.md",
         "v6.2.1:.claude/dialogs/README.md",
         "v6.3.0:.claude/dialogs/README.md"
+      ],
+      "15701e3517de23578912cea49de6e8f2ba191380b2a272744ec317f6389b0917": [
+        "v6.4.0-candidate:.claude/dialogs/README.md"
       ]
     },
     ".claude/hooks/post-compact.sh": {
@@ -794,6 +806,9 @@
         "v6.2.0:.claude/hooks/post-compact.sh",
         "v6.2.1:.claude/hooks/post-compact.sh",
         "v6.3.0:.claude/hooks/post-compact.sh"
+      ],
+      "c12b4a50d475f8af23df690c1b9c04736ce6f3be2b5e906010cea00b6d51b1ad": [
+        "v6.4.0-candidate:.claude/hooks/post-compact.sh"
       ]
     },
     ".claude/hooks/post-tool-checkpoint.sh": {
@@ -955,14 +970,23 @@
         "v6.1.0:.claude/rules/autonomy.md",
         "v6.2.0:.claude/rules/autonomy.md",
         "v6.2.1:.claude/rules/autonomy.md"
+      ],
+      "48d13f45499c3ba4117fa35e620f05a474e4af0a7f342ba8cfb625c44d9bc2a0": [
+        "v6.4.0-candidate:.claude/rules/autonomy.md"
       ]
     },
     ".claude/rules/commit-policy.md": {
+      "0a1022ec56d3368782408e6fdbc43b84e0538a9127fea332883f3a973ce5f59e": [
+        "v6.4.0-candidate:.claude/rules/commit-policy.md"
+      ],
       "4fd2de90e1ed3cfc960675ca013903aa00dc13fbb7d6d0ebd8fc8b56b948e86d": [
         "v6.1.0:templates/content/rules/content-commit-policy.md",
         "v6.2.0:templates/content/rules/content-commit-policy.md",
         "v6.2.1:templates/content/rules/content-commit-policy.md",
         "v6.3.0:templates/content/rules/content-commit-policy.md"
+      ],
+      "91200f2f390b45cc1c4b74452b37ee58fddeaf15770f61bdb752fc844987dba3": [
+        "v6.4.0-candidate:templates/content/rules/content-commit-policy.md"
       ],
       "d33ac6ef4e14fcba51372dfc7afaccf0d770bf62087850263714eefba603170c": [
         "v5.0-hook-merge-fix:.claude/rules/commit-policy.md",
@@ -979,6 +1003,9 @@
         "v6.2.0:templates/content/rules/content-commit-policy.md",
         "v6.2.1:templates/content/rules/content-commit-policy.md",
         "v6.3.0:templates/content/rules/content-commit-policy.md"
+      ],
+      "91200f2f390b45cc1c4b74452b37ee58fddeaf15770f61bdb752fc844987dba3": [
+        "v6.4.0-candidate:templates/content/rules/content-commit-policy.md"
       ]
     },
     ".claude/rules/content-formats.md": {
@@ -987,6 +1014,9 @@
         "v6.2.0:templates/content/rules/content-formats.md",
         "v6.2.1:templates/content/rules/content-formats.md",
         "v6.3.0:templates/content/rules/content-formats.md"
+      ],
+      "ecdcea4ba725bdfc6b578592272ace5a6866ffc716b992d5447ac9df9fd37929": [
+        "v6.4.0-candidate:templates/content/rules/content-formats.md"
       ]
     },
     ".claude/rules/content-pipeline.md": {
@@ -995,9 +1025,15 @@
         "v6.2.0:templates/content/rules/content-pipeline.md",
         "v6.2.1:templates/content/rules/content-pipeline.md",
         "v6.3.0:templates/content/rules/content-pipeline.md"
+      ],
+      "e310a464425cd442559c0d88a3e01869a615b3a7e2a7ed9057fe8fef8657e96c": [
+        "v6.4.0-candidate:templates/content/rules/content-pipeline.md"
       ]
     },
     ".claude/rules/content-quality.md": {
+      "7149a69c6eb45c28b8100966f02efcb0b807724e4abb87d5dce2463552ccb570": [
+        "v6.4.0-candidate:templates/content/rules/content-quality.md"
+      ],
       "945ce807233e9dd35f651066a696ba9aff1755ec1be9d9e8b1e50563838af80a": [
         "v6.1.0:templates/content/rules/content-quality.md",
         "v6.2.0:templates/content/rules/content-quality.md",
@@ -1006,6 +1042,9 @@
       ]
     },
     ".claude/rules/context-management.md": {
+      "8e250d4c9fe18f6002bb4b1131d604fc5d37ff5af4669b0794252c75c544131c": [
+        "v6.4.0-candidate:.claude/rules/context-management.md"
+      ],
       "edd9bc3d32813b0e61cb0e2dbda0988225dbd3fd95960c1f64c6c2994addb1a3": [
         "v5.0-hook-merge-fix:.claude/rules/context-management.md",
         "v5.0-source:.claude/rules/context-management.md",
@@ -1025,9 +1064,16 @@
         "v6.1.0:.claude/rules/delegation.md",
         "v6.2.0:.claude/rules/delegation.md",
         "v6.2.1:.claude/rules/delegation.md"
+      ],
+      "d4a3ef56d8e8cd8d808b261ee2d2e380aa87c663bf737236974da77f15aa4016": [
+        "v6.4.0-candidate:.claude/rules/delegation.md"
       ]
     },
     ".claude/rules/dialog-preservation.md": {
+      "0b5fbb75737be66043707a26628a7bfe7753739f2c28bc9855e81b974f823461": [
+        "v6.4.0-candidate:.claude/rules/dialog-preservation.md",
+        "v6.4.0-candidate:templates/content/rules/dialog-preservation.md"
+      ],
       "a6eadef511b27f4f35696dbb9d2da1f99ff892875dc8dd78c9c1f2cc1c17baa5": [
         "v6.2.0:templates/content/rules/dialog-preservation.md",
         "v6.2.1:templates/content/rules/dialog-preservation.md",
@@ -1040,6 +1086,9 @@
       ]
     },
     ".claude/rules/local-first.md": {
+      "0e3ba96133d95662572d1244029b40d94cd8b1a54a0dfb344bbe09eaff9e7ce7": [
+        "v6.4.0-candidate:.claude/rules/local-first.md"
+      ],
       "27872774ede18ce08ca8e39ee8e1ce57d976f95adcefa891917bed8aab78ad08": [
         "v5.0-hook-merge-fix:.claude/rules/local-first.md",
         "v5.0-source:.claude/rules/local-first.md",
@@ -1050,6 +1099,9 @@
       ]
     },
     ".claude/rules/logging.md": {
+      "1ac743a50d0b4b6fa00bfdde07709e93409a56a3d1f92af7f6d975120b2c44a0": [
+        "v6.4.0-candidate:.claude/rules/logging.md"
+      ],
       "ad93e4097a03e967ac6409bb4dec5f873255960ae08a2dd6d09fb19f15aabfc0": [
         "v5.0-hook-merge-fix:.claude/rules/logging.md",
         "v5.0-source:.claude/rules/logging.md",
@@ -1060,6 +1112,9 @@
       ]
     },
     ".claude/rules/orchestration-model.md": {
+      "60845f96e3b376b9430c82acf13561b7ef1992dbf1f6cff08088dcc623d59017": [
+        "v6.4.0-candidate:templates/global/rules/orchestration-model.md"
+      ],
       "c0d011255fb6eff4c13adf883b114a36682baccb5d69024ec3cc793d544428c0": [
         "v6.3.0:templates/global/rules/orchestration-model.md"
       ]
@@ -1072,6 +1127,9 @@
         "v6.2.0:.claude/rules/production-safety.md",
         "v6.2.1:.claude/rules/production-safety.md",
         "v6.3.0:.claude/rules/production-safety.md"
+      ],
+      "9ab3d35e1acf57e4cda6a3c347b0aa572168872cc171695c1de87e4bb3950130": [
+        "v6.4.0-candidate:.claude/rules/production-safety.md"
       ]
     },
     ".claude/rules/source-management.md": {
@@ -1080,9 +1138,15 @@
         "v6.2.0:templates/content/rules/source-management.md",
         "v6.2.1:templates/content/rules/source-management.md",
         "v6.3.0:templates/content/rules/source-management.md"
+      ],
+      "d1be65ef7006b676efa42eb088837895457cce554f9e2f9180f475946452878e": [
+        "v6.4.0-candidate:templates/content/rules/source-management.md"
       ]
     },
     ".claude/skills/content-index/SKILL.md": {
+      "14ba257c7fc35860efec294931a9f296aeebad4f85ba4154d07379e816f92a74": [
+        "v6.4.0-candidate:templates/content/skills/content-index/SKILL.md"
+      ],
       "756b81d88ceac26f1ab0d25ab9955538aa4f64cdb29976a49f458c1de628cfb9": [
         "v6.1.0:templates/content/skills/content-index/SKILL.md",
         "v6.2.0:templates/content/skills/content-index/SKILL.md",
@@ -1098,6 +1162,9 @@
         "v6.2.0:.claude/skills/db-migrate/SKILL.md",
         "v6.2.1:.claude/skills/db-migrate/SKILL.md",
         "v6.3.0:.claude/skills/db-migrate/SKILL.md"
+      ],
+      "380735437173a5aa9540b56091646e8d483f5fd8c2eb414ac73d3043aa185304": [
+        "v6.4.0-candidate:.claude/skills/db-migrate/SKILL.md"
       ]
     },
     ".claude/skills/enrich/SKILL.md": {
@@ -1105,10 +1172,14 @@
         "v6.1.0:templates/content/skills/enrich/SKILL.md",
         "v6.2.0:templates/content/skills/enrich/SKILL.md",
         "v6.2.1:templates/content/skills/enrich/SKILL.md",
-        "v6.3.0:templates/content/skills/enrich/SKILL.md"
+        "v6.3.0:templates/content/skills/enrich/SKILL.md",
+        "v6.4.0-candidate:templates/content/skills/enrich/SKILL.md"
       ]
     },
     ".claude/skills/finish/SKILL.md": {
+      "08c6358f0f8e52f974d2781ad66297bce22fae281d317e78ffb18b84c5b9f409": [
+        "v6.4.0-candidate:.claude/skills/finish/SKILL.md"
+      ],
       "8ff6ca1fae8fabd823d3caa76f25cdf3074f6dd99051342816345496d75c53c3": [
         "v6.2.0:.claude/skills/finish/SKILL.md",
         "v6.2.1:.claude/skills/finish/SKILL.md",
@@ -1123,6 +1194,9 @@
     ".claude/skills/handoff/SKILL.md": {
       "9bcbebc40f4577b236b673991368df6285fb4a50c898dcd73101b47c0f780f69": [
         "v6.3.0:templates/global/skills/handoff/SKILL.md"
+      ],
+      "fb6e1503b9fd5bd2f70eb4fc36a89609edeb0d355be6f6a9861a796d9f5d05ae": [
+        "v6.4.0-candidate:templates/global/skills/handoff/SKILL.md"
       ]
     },
     ".claude/skills/housekeeping/SKILL.md": {
@@ -1139,6 +1213,12 @@
         "v6.2.0:templates/content/skills/housekeeping/SKILL.md",
         "v6.2.1:templates/content/skills/housekeeping/SKILL.md",
         "v6.3.0:templates/content/skills/housekeeping/SKILL.md"
+      ],
+      "53a4749032a8622561a2bcc3f807ecd961782d1457454863b6ac061370323982": [
+        "v6.4.0-candidate:templates/content/skills/housekeeping/SKILL.md"
+      ],
+      "b26695369b959e88d5495f138cf3d00ddcae6b50f098c7bf9075318d9cef0ffe": [
+        "v6.4.0-candidate:.claude/skills/housekeeping/SKILL.md"
       ]
     },
     ".claude/skills/outline/SKILL.md": {
@@ -1146,10 +1226,14 @@
         "v6.1.0:templates/content/skills/outline/SKILL.md",
         "v6.2.0:templates/content/skills/outline/SKILL.md",
         "v6.2.1:templates/content/skills/outline/SKILL.md",
-        "v6.3.0:templates/content/skills/outline/SKILL.md"
+        "v6.3.0:templates/content/skills/outline/SKILL.md",
+        "v6.4.0-candidate:templates/content/skills/outline/SKILL.md"
       ]
     },
     ".claude/skills/playwright/SKILL.md": {
+      "0692984fba9c15bbf273f3b9709319aa7be3ddb3613e69a24ab01479a7e5fba8": [
+        "v6.4.0-candidate:.claude/skills/playwright/SKILL.md"
+      ],
       "3b455212a9ca4ddb31785ad3ab90930b3cdb19f891064bb11d79b71c3c1146a4": [
         "v5.0-hook-merge-fix:.claude/skills/playwright/SKILL.md",
         "v5.0-source:.claude/skills/playwright/SKILL.md",
@@ -1165,6 +1249,9 @@
         "v6.2.0:templates/content/skills/research/SKILL.md",
         "v6.2.1:templates/content/skills/research/SKILL.md",
         "v6.3.0:templates/content/skills/research/SKILL.md"
+      ],
+      "dc053bd9739dbe25686fe8f00825d63f318fa15e8056da3be92eb55898a8cf51": [
+        "v6.4.0-candidate:templates/content/skills/research/SKILL.md"
       ]
     },
     ".claude/skills/review-content/SKILL.md": {
@@ -1173,6 +1260,9 @@
         "v6.2.0:templates/content/skills/review-content/SKILL.md",
         "v6.2.1:templates/content/skills/review-content/SKILL.md",
         "v6.3.0:templates/content/skills/review-content/SKILL.md"
+      ],
+      "eb993978a11ab7ed35e788b253aa7e6957f4a4d0f7bafea55ffc3ec18b942914": [
+        "v6.4.0-candidate:templates/content/skills/review-content/SKILL.md"
       ]
     },
     ".claude/skills/save-dialog/SKILL.md": {
@@ -1183,9 +1273,16 @@
         "v6.2.1:templates/content/skills/save-dialog/SKILL.md",
         "v6.3.0:.claude/skills/save-dialog/SKILL.md",
         "v6.3.0:templates/content/skills/save-dialog/SKILL.md"
+      ],
+      "7fd63474f7505dac220d7c069cde406e38a17a689358fe49c66db036a2f1f171": [
+        "v6.4.0-candidate:.claude/skills/save-dialog/SKILL.md",
+        "v6.4.0-candidate:templates/content/skills/save-dialog/SKILL.md"
       ]
     },
     ".claude/skills/start/SKILL.md": {
+      "0292b4b6b63d3cc0667323593b9f9a7240a548ebc12bd947fe1f37c728a9a8bc": [
+        "v6.4.0-candidate:.claude/skills/start/SKILL.md"
+      ],
       "1c5356cb35c285d1e41e27ee6a46ca71f38221d63af0a19d90ade35cb0441e48": [
         "v6.2.0:.claude/skills/start/SKILL.md"
       ],
@@ -1200,6 +1297,9 @@
       ]
     },
     ".claude/skills/testing/SKILL.md": {
+      "14a79a13ec51b36f2f4e5a6fdd9d42a29e651bda83cf5b165f51d671578a7cd7": [
+        "v6.4.0-candidate:.claude/skills/testing/SKILL.md"
+      ],
       "743430d50f4e839e63a52cf614b147f5c069a13a6f8c67ed1c61040c0127214d": [
         "v5.0-hook-merge-fix:.claude/skills/testing/SKILL.md",
         "v5.0-source:.claude/skills/testing/SKILL.md",
@@ -1210,6 +1310,9 @@
       ]
     },
     ".claude/skills/write-content/SKILL.md": {
+      "07ddad4cd2c9970b57042b2ad76d8c7df0676ab1c829240b527406763bdaef34": [
+        "v6.4.0-candidate:templates/content/skills/write-content/SKILL.md"
+      ],
       "24f072e630cfa40b9e07e40c7af0b93b71e5d7028e39365785ef1cbc8ad74115": [
         "v6.1.0:templates/content/skills/write-content/SKILL.md",
         "v6.2.0:templates/content/skills/write-content/SKILL.md",
@@ -1343,63 +1446,72 @@
       "0396fd0bcf0502ab1f5fc97f85cc1b3b8f69b24197ee1ceb79aaed8bf540cfb5": [
         "v6.2.0:templates/methodology/00-example-llm-as-component.md",
         "v6.2.1:templates/methodology/00-example-llm-as-component.md",
-        "v6.3.0:templates/methodology/00-example-llm-as-component.md"
+        "v6.3.0:templates/methodology/00-example-llm-as-component.md",
+        "v6.4.0-candidate:templates/methodology/00-example-llm-as-component.md"
       ]
     },
     "methodology/_HOW-THIS-GROWS.md": {
       "0fd63c57ff89f9155b0b69a28d2a7a697551c702988389153aa62c806096c4a9": [
         "v6.2.0:templates/methodology/_HOW-THIS-GROWS.md",
         "v6.2.1:templates/methodology/_HOW-THIS-GROWS.md",
-        "v6.3.0:templates/methodology/_HOW-THIS-GROWS.md"
+        "v6.3.0:templates/methodology/_HOW-THIS-GROWS.md",
+        "v6.4.0-candidate:templates/methodology/_HOW-THIS-GROWS.md"
       ]
     },
     "methodology/draft/.gitkeep": {
       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
         "v6.2.0:templates/methodology/draft/.gitkeep",
         "v6.2.1:templates/methodology/draft/.gitkeep",
-        "v6.3.0:templates/methodology/draft/.gitkeep"
+        "v6.3.0:templates/methodology/draft/.gitkeep",
+        "v6.4.0-candidate:templates/methodology/draft/.gitkeep"
       ]
     },
     "methodology/mature/.gitkeep": {
       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
         "v6.2.0:templates/methodology/mature/.gitkeep",
         "v6.2.1:templates/methodology/mature/.gitkeep",
-        "v6.3.0:templates/methodology/mature/.gitkeep"
+        "v6.3.0:templates/methodology/mature/.gitkeep",
+        "v6.4.0-candidate:templates/methodology/mature/.gitkeep"
       ]
     },
     "methodology/patterns/.gitkeep": {
       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
         "v6.2.0:templates/methodology/patterns/.gitkeep",
         "v6.2.1:templates/methodology/patterns/.gitkeep",
-        "v6.3.0:templates/methodology/patterns/.gitkeep"
+        "v6.3.0:templates/methodology/patterns/.gitkeep",
+        "v6.4.0-candidate:templates/methodology/patterns/.gitkeep"
       ]
     },
     "methodology/templates/crystallized.md": {
       "0b5ab36aeb5636a6198a36d3971adda37fa612b277e9d88aee06560bb8e88323": [
         "v6.2.0:templates/methodology/templates/crystallized.md",
         "v6.2.1:templates/methodology/templates/crystallized.md",
-        "v6.3.0:templates/methodology/templates/crystallized.md"
+        "v6.3.0:templates/methodology/templates/crystallized.md",
+        "v6.4.0-candidate:templates/methodology/templates/crystallized.md"
       ]
     },
     "methodology/templates/draft.md": {
       "a21550112d4c422ea727b599aa77d208bd5854b3300d0a142a82bef151d54f6a": [
         "v6.2.0:templates/methodology/templates/draft.md",
         "v6.2.1:templates/methodology/templates/draft.md",
-        "v6.3.0:templates/methodology/templates/draft.md"
+        "v6.3.0:templates/methodology/templates/draft.md",
+        "v6.4.0-candidate:templates/methodology/templates/draft.md"
       ]
     },
     "methodology/templates/mature.md": {
       "291ec7a25f7981ace763285844bab9aa04589a69441383fffc9f254b0631dc5d": [
         "v6.2.0:templates/methodology/templates/mature.md",
         "v6.2.1:templates/methodology/templates/mature.md",
-        "v6.3.0:templates/methodology/templates/mature.md"
+        "v6.3.0:templates/methodology/templates/mature.md",
+        "v6.4.0-candidate:templates/methodology/templates/mature.md"
       ]
     },
     "methodology/templates/pattern.md": {
       "c1b1509c7360c55e9873eae62a49dc13fabf50f2a106a730424be61941cd0a2b": [
         "v6.2.0:templates/methodology/templates/pattern.md",
         "v6.2.1:templates/methodology/templates/pattern.md",
-        "v6.3.0:templates/methodology/templates/pattern.md"
+        "v6.3.0:templates/methodology/templates/pattern.md",
+        "v6.4.0-candidate:templates/methodology/templates/pattern.md"
       ]
     },
     "scripts/framework-state-mode.sh": {
@@ -1409,7 +1521,8 @@
         "v6.1.0:scripts/framework-state-mode.sh",
         "v6.2.0:scripts/framework-state-mode.sh",
         "v6.2.1:scripts/framework-state-mode.sh",
-        "v6.3.0:scripts/framework-state-mode.sh"
+        "v6.3.0:scripts/framework-state-mode.sh",
+        "v6.4.0-candidate:scripts/framework-state-mode.sh"
       ]
     },
     "scripts/save-dialogs.sh": {
@@ -1417,6 +1530,9 @@
         "v6.2.0:scripts/save-dialogs.sh",
         "v6.2.1:scripts/save-dialogs.sh",
         "v6.3.0:scripts/save-dialogs.sh"
+      ],
+      "af8375c3a6458b253a42343374e7af9d0a6198d71c2b2fe0f775e2430f5b171d": [
+        "v6.4.0-candidate:scripts/save-dialogs.sh"
       ]
     },
     "scripts/switch-repo-access.sh": {
@@ -1426,7 +1542,8 @@
         "v6.1.0:scripts/switch-repo-access.sh",
         "v6.2.0:scripts/switch-repo-access.sh",
         "v6.2.1:scripts/switch-repo-access.sh",
-        "v6.3.0:scripts/switch-repo-access.sh"
+        "v6.3.0:scripts/switch-repo-access.sh",
+        "v6.4.0-candidate:scripts/switch-repo-access.sh"
       ]
     }
   },
@@ -1610,6 +1727,9 @@
         "v6.2.0:templates/content/CLAUDE.md",
         "v6.2.1:templates/content/CLAUDE.md",
         "v6.3.0:templates/content/CLAUDE.md"
+      ],
+      "bcd99e38a526abd41691a83ef7cbad568e86b7ae463ecaaaad6a078f0e2f834e": [
+        "v6.4.0-candidate:templates/content/CLAUDE.md"
       ]
     },
     "агенты": {
@@ -1627,7 +1747,8 @@
         "v6.1.0:CLAUDE.md",
         "v6.2.0:CLAUDE.md",
         "v6.2.1:CLAUDE.md",
-        "v6.3.0:CLAUDE.md"
+        "v6.3.0:CLAUDE.md",
+        "v6.4.0-candidate:CLAUDE.md"
       ]
     },
     "иерархия источников": {
@@ -1636,6 +1757,9 @@
         "v6.2.0:templates/content/CLAUDE.md",
         "v6.2.1:templates/content/CLAUDE.md",
         "v6.3.0:templates/content/CLAUDE.md"
+      ],
+      "ed41af09bb22d693acf55bf470b72f233546d54bab546aad8b81cc84a35bfd69": [
+        "v6.4.0-candidate:templates/content/CLAUDE.md"
       ]
     },
     "коммиты": {
@@ -1647,6 +1771,9 @@
       ]
     },
     "контракты": {
+      "3af50a8f6ff850e66b7501331c799255912db8100c1d81bd6ab02808b0ea9ac3": [
+        "v6.4.0-candidate:CLAUDE.md"
+      ],
       "3bee951993f6a93f28954d9e5ec6c3ed79bbc44f3d2ff846778318da4b0f821b": [
         "v5.0-hook-merge-fix:CLAUDE.md",
         "v5.0-source:CLAUDE.md",
@@ -1657,6 +1784,9 @@
       ]
     },
     "назначение": {
+      "d377410e62e5b4b7d8a320693bbdd930d7baa296ecc556c54670a48da81adc78": [
+        "v6.4.0-candidate:templates/content/CLAUDE.md"
+      ],
       "d3c3fc1b54558f9bc6426e17bf070899c248c7cc7339b14e54f7f60e1a9fe6bc": [
         "v6.1.0:templates/content/CLAUDE.md",
         "v6.2.0:templates/content/CLAUDE.md",
@@ -1669,7 +1799,8 @@
         "v6.1.0:CLAUDE.md",
         "v6.2.0:CLAUDE.md",
         "v6.2.1:CLAUDE.md",
-        "v6.3.0:CLAUDE.md"
+        "v6.3.0:CLAUDE.md",
+        "v6.4.0-candidate:CLAUDE.md"
       ]
     },
     "назначение этого файла": {
@@ -1683,6 +1814,9 @@
       ]
     },
     "операционный режим": {
+      "0afc6511d97c5ddb30d0b932154a7ce3570b879fdff0c976a1526847e4de8ebf": [
+        "v6.4.0-candidate:CLAUDE.md"
+      ],
       "11995510f668108fa754cc3e2f01783f45341b0d9b66fad5f06c44488e4f4d40": [
         "v5.0-hook-merge-fix:CLAUDE.md",
         "v5.0-source:CLAUDE.md",
@@ -1690,6 +1824,9 @@
         "v6.2.0:CLAUDE.md",
         "v6.2.1:CLAUDE.md",
         "v6.3.0:CLAUDE.md"
+      ],
+      "19fc534739303568037877db94f73bb7ada12e0593889905ab769ed9af648de2": [
+        "v6.4.0-candidate:templates/content/CLAUDE.md"
       ]
     },
     "подсистемы": {
@@ -1718,6 +1855,12 @@
         "v6.2.1:CLAUDE.md",
         "v6.3.0:CLAUDE.md"
       ],
+      "955aa145145f1c7edd7334d4d4be93777b158db5eb21035b0f19798c152ef795": [
+        "v6.4.0-candidate:templates/content/CLAUDE.md"
+      ],
+      "a6fade8e67280377347aebbb65a2665be41d59d234d27ce664fc0e31da606b4f": [
+        "v6.4.0-candidate:CLAUDE.md"
+      ],
       "c4db7ba819ce4ab5f9a82ef5f92d359636298eca6e4d684d960a96e838568faa": [
         "v6.2.0:templates/content/CLAUDE.md",
         "v6.2.1:templates/content/CLAUDE.md",
@@ -1738,6 +1881,9 @@
       ]
     },
     "структура контента": {
+      "72ade8ab619cff75e7519f8be29a86604f8e93b7d35315c036f2193c684a249a": [
+        "v6.4.0-candidate:templates/content/CLAUDE.md"
+      ],
       "fbb743ae352638228d12e25b48723b6ca813e4544f10ece47950bd02c33c3b7a": [
         "v6.1.0:templates/content/CLAUDE.md",
         "v6.2.0:templates/content/CLAUDE.md",
@@ -1765,6 +1911,9 @@
   "format": 1,
   "hook_matchers": {
     "PostCompact": {
+      "657e9030b7c4d688019e60e6838ee15c6be05732669b1997465216711b817d63": [
+        "v6.4.0-candidate:.claude/settings.json"
+      ],
       "8f04c6312f69ec1c3a4a047aa55fc91890f48cf80fb5084759da681d4f26502f": [
         "v5.0-hook-merge-fix:.claude/settings.json",
         "v5.0-source:.claude/settings.json",
@@ -1838,6 +1987,7 @@
     "v6.1.0": "0c82f2ecafac5e710b2c6385aa6ff11828292102",
     "v6.2.0": "4bcf184be98c7434da8f7ac3587e8d467a548756",
     "v6.2.1": "61e57532a24754037855197149e6c57c958aa749",
-    "v6.3.0": "cac59bdf9167bb639c573437bd2a684ee3b417c0"
+    "v6.3.0": "cac59bdf9167bb639c573437bd2a684ee3b417c0",
+    "v6.4.0-candidate": "332fde623a2f7d568dc3c12a73a23323cfa0ea0d"
   }
 }

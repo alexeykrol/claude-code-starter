@@ -1,5 +1,5 @@
 #!/bin/bash
-# Smoke test for Claude Code Starter v6.0 content-aware installer.
+# Smoke test for the Claude Code Starter content-aware installer.
 # Tests basic install/migrate scenarios in /tmp fixtures.
 #
 # Usage: bash tests/test-content-install.sh
@@ -7,7 +7,7 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+REPO_DIR="${STARTER_TEST_PACKAGE:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 
 PASS=0
 FAIL=0
@@ -108,6 +108,31 @@ setup_fixture() {
     local dir="$FIXTURE_ROOT/test-cs-$1"
     mkdir -p -- "$dir"
     printf '%s\n' "$dir"
+}
+
+write_adoption() {
+    local file="$1"
+    local profile="$2"
+    local content_type="${3:-}"
+    {
+        printf '{\n  "profile": "%s",\n' "$profile"
+        if [ -n "$content_type" ]; then
+            printf '  "content_type": "%s",\n' "$content_type"
+        fi
+        cat <<'EOF'
+  "repo_access": "private-solo",
+  "documents": {
+    "snapshot": ".claude/SNAPSHOT.md",
+    "backlog": ".claude/BACKLOG.md",
+    "architecture": ".claude/ARCHITECTURE.md",
+    "invariants": ".claude/INVARIANTS.md"
+  },
+  "install": "standard",
+  "update_hooks": true,
+  "retire_legacy": false
+}
+EOF
+    } >"$file"
 }
 
 cleanup_dir_by_name() {
@@ -274,7 +299,7 @@ test_install_content_course() {
 }
 
 # ============================================================================
-# Test 4: install hybrid (code + content overlay)
+# Test 4: adopt hybrid (code + content overlay) in an existing project
 # ============================================================================
 test_install_hybrid() {
     local fx
@@ -285,10 +310,11 @@ test_install_hybrid() {
     echo '{"name":"x"}' > package.json
     mkdir -p chapters
     echo "# Foo" > chapters/foo.md
+    local policy="$FIXTURE_ROOT/hybrid-adoption.json"
+    write_adoption "$policy" hybrid book || return 1
 
-    bash "$REPO_DIR/scripts/init-project.sh" \
-        --type hybrid \
-        --content-type book \
+    bash "$REPO_DIR/scripts/migrate.sh" \
+        --adopt "$policy" \
         --name "Test Hybrid" \
         --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-4.log" 2>&1
     local rc=$?
@@ -317,14 +343,15 @@ test_install_hybrid() {
         "content-commit-policy.md present as supplement" || fail=1
 
     assert_file_contains "manifest.md" "project_type=hybrid"   "manifest project_type=hybrid" || fail=1
+    assert_file_contains "chapters/foo.md" "# Foo" "existing chapter is preserved" || fail=1
 
     return $fail
 }
 
 # ============================================================================
-# Test 5: auto-detect book project (no --type flag)
+# Test 5: book-like shape does not authorize migration
 # ============================================================================
-test_auto_detect_book() {
+test_existing_book_needs_adoption() {
     local fx
     fx="$(setup_fixture 5)"
     cd "$fx" || return 1
@@ -339,10 +366,25 @@ test_auto_detect_book() {
     echo "# Notes"     > NOTES.md
     echo "# Extra"     > EXTRA.md
 
-    bash "$REPO_DIR/scripts/init-project.sh" \
-        --name "Auto Detect" \
-        --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-5.log" 2>&1
+    local log="$FIXTURE_ROOT/test-cs-5.log"
+    bash "$REPO_DIR/init-project.sh" \
+        --dry-run \
+        --template "$REPO_DIR" </dev/null >"$log" 2>&1
     local rc=$?
+    if [ "$rc" -ne 2 ] || ! grep -qF -- '--adopt' "$log" || [ -e .claude ] || [ -e manifest.md ]; then
+        echo "  expected a read-only adoption requirement (exit 2); got $rc"
+        tail -25 "$log"
+        return 1
+    fi
+
+    local policy="$FIXTURE_ROOT/book-adoption.json"
+    write_adoption "$policy" content book || return 1
+    bash "$REPO_DIR/init-project.sh" \
+        --mode migrate \
+        --adopt "$policy" \
+        --name "Existing Book" \
+        --template "$REPO_DIR" </dev/null >"$log" 2>&1
+    rc=$?
     if [ "$rc" -ne 0 ]; then
         echo "  installer exit code: $rc"
         tail -25 "$FIXTURE_ROOT/test-cs-5.log"
@@ -350,7 +392,8 @@ test_auto_detect_book() {
     fi
 
     local fail=0
-    assert_file_exists ".claude/rules/content-pipeline.md"     "auto-detect chose content"    || fail=1
+    assert_file_exists ".claude/rules/content-pipeline.md"     "declared content rule installed" || fail=1
+    assert_file_exists ".claude/project-init.json"            "adoption policy persisted"      || fail=1
     assert_file_contains "manifest.md" "project_type=content"  "manifest: project_type=content" || fail=1
     assert_file_contains "manifest.md" "content_type=book"     "manifest: content_type=book"    || fail=1
 
@@ -380,9 +423,11 @@ EOF
     echo "# Readme" > README.md
     echo "# Notes"  > NOTES.md
     echo "# Doc"    > DOC.md
+    local policy="$FIXTURE_ROOT/code-adoption.json"
+    write_adoption "$policy" code || return 1
 
     bash "$REPO_DIR/scripts/migrate.sh" \
-        --type code \
+        --adopt "$policy" \
         --template "$REPO_DIR" </dev/null >"$FIXTURE_ROOT/test-cs-6.log" 2>&1
     local rc=$?
     if [ "$rc" -ne 0 ]; then
@@ -541,11 +586,7 @@ test_memory_layers_code() {
     # CLAUDE.md should mention Memory Layers section
     assert_file_contains "CLAUDE.md" "Слои памяти" "CLAUDE.md has Memory Layers section" || fail=1
 
-    # Regression: a host project's SNAPSHOT.md/BACKLOG.md must be a blank
-    # template, never the framework's own live state (found 2026-09-14 —
-    # AIchatTG's install leaked Project_init's own "v6.3.0 — оркестраторская
-    # модель" snapshot because the installer fell back to the framework's
-    # live .claude/SNAPSHOT.md when no dedicated blank template existed).
+    # The installer must load the blank state templates for the target project.
     assert_file_not_contains ".claude/SNAPSHOT.md" "оркестраторская модель" \
         "SNAPSHOT.md is a blank template, not the framework's own live state" || fail=1
     assert_file_not_contains ".claude/BACKLOG.md" "archive/context" \
@@ -604,7 +645,8 @@ test_save_dialogs_idempotent() {
 
     local fail=0
     # First run should not error even if no source jsonls exist
-    bash scripts/save-dialogs.sh >"$FIXTURE_ROOT/test-cs-11-sd.log" 2>&1
+    CLAUDE_CONFIG_DIR="$FIXTURE_ROOT/empty-claude-config" \
+        bash scripts/save-dialogs.sh >"$FIXTURE_ROOT/test-cs-11-sd.log" 2>&1
     local sd_rc=$?
     if [ "$sd_rc" -ne 0 ]; then
         echo "  save-dialogs.sh exit code: $sd_rc"
@@ -615,7 +657,8 @@ test_save_dialogs_idempotent() {
     fi
 
     # Second run idempotent
-    bash scripts/save-dialogs.sh >"$FIXTURE_ROOT/test-cs-11-sd2.log" 2>&1
+    CLAUDE_CONFIG_DIR="$FIXTURE_ROOT/empty-claude-config" \
+        bash scripts/save-dialogs.sh >"$FIXTURE_ROOT/test-cs-11-sd2.log" 2>&1
     if [ "$?" -ne 0 ]; then
         echo "  second run failed"
         fail=1
@@ -632,7 +675,7 @@ test_save_dialogs_idempotent() {
 
 echo ""
 echo "===================================="
-echo " Claude Code Starter v6.4 — smoke   "
+echo " Claude Code Starter — smoke        "
 echo "===================================="
 echo " repo: $REPO_DIR"
 echo "===================================="
@@ -640,8 +683,8 @@ echo "===================================="
 run_test "install_code_empty_project"       1 test_install_code_empty
 run_test "install_content_book"             2 test_install_content_book
 run_test "install_content_course"           3 test_install_content_course
-run_test "install_hybrid"                   4 test_install_hybrid
-run_test "auto_detect_book_project"         5 test_auto_detect_book
+run_test "adopt_hybrid"                     4 test_install_hybrid
+run_test "existing_book_needs_adoption"     5 test_existing_book_needs_adoption
 run_test "migrate_with_existing_claude_md"  6 test_migrate_existing_claude
 run_test "rollback_after_install"           7 test_rollback
 run_test "force_refuses_overwrite"                  8 test_force

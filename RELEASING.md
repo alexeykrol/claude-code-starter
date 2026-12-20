@@ -45,7 +45,7 @@ scripts/build-release.sh
 Or explicitly:
 
 ```bash
-scripts/build-release.sh 6.3.0
+scripts/build-release.sh 6.4.1
 ```
 
 Output:
@@ -57,6 +57,23 @@ dist-release/<version>/
   checksums.txt
   RELEASE_NOTES.md
 ```
+
+## Test the candidate
+
+Run the fixture suites from the source checkout before building:
+
+```bash
+python3 -m unittest discover -s tests
+bash tests/test-content-install.sh
+```
+
+Use the extracted `framework.tar.gz` as the installer template for tests in disposable projects. To test the packaged payload, point the same transaction suite at its extracted directory:
+
+```bash
+STARTER_TEST_PACKAGE=/path/to/claude-code-starter python3 -m unittest discover -s tests -p test_migration_transactions.py
+```
+
+Run the transaction tests from a checkout with full Git history so the legacy asset and rollback tests can read their pinned fixtures.
 
 ## Publish Checklist
 
@@ -72,13 +89,13 @@ dist-release/<version>/
 5. Review `dist-release/<version>/RELEASE_NOTES.md`.
 6. Create tag `v<version>` if it does not already exist.
 7. Create GitHub Release from `v<version>`.
-8. Use the latest versioned body — for example [release-notes/GITHUB_RELEASE_v6.3.0.md](release-notes/GITHUB_RELEASE_v6.3.0.md) — as the release body template, and adjust the version if needed.
+8. Use the versioned release body. [Version 6.4.1](release-notes/GITHUB_RELEASE_v6.4.1.md)
 9. Upload:
    - `dist-release/<version>/init-project.sh`
    - `dist-release/<version>/framework.tar.gz`
    - `dist-release/<version>/checksums.txt`
    - `dist-release/<version>/RELEASE_NOTES.md`
-10. Verify a standalone install from the published release assets.
+10. Download the four published assets and check them with `shasum -a 256 -c checksums.txt`. Run the downloaded launcher in an empty project directory without `--template` and check for `Downloaded release payload` in the output.
 
 ## Asset Roles
 

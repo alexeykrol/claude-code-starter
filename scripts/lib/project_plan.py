@@ -18,11 +18,15 @@ PROFILES = ("code", "content", "hybrid")
 CONTENT_TYPES = ("book", "course", "knowledge-base", "documents", "transcripts", "mixed")
 SETTINGS = ".claude/settings.json"
 LOCAL_SETTINGS = ".claude/settings.local.json"
+MIGRATION_POLICY = ".claude/project-init.json"
+DOCUMENTS = {role: f".claude/{role.upper()}.md" for role in (
+    "architecture", "backlog", "invariants", "snapshot")}
 POST_HOOK = ".claude/hooks/post-compact.sh"
 OLD_HOOKS = tuple(".claude/hooks/" + name for name in (
     "pre-compact.sh", "post-tool-checkpoint.sh", "subagent-done.sh"))
 BACKUP_IGNORE = "backup-v6.4-*/"
 LOCAL_REPO_MODES = ("public", "private-shared")
+REPO_MODES = ("private-solo", *LOCAL_REPO_MODES)
 PUBLIC_IGNORE_START = b"# >>> framework-public-ignore"
 PUBLIC_IGNORE_END = b"# <<< framework-public-ignore"
 PRIVATE_FRAMEWORK_PATHS = (b"/.claude/", b"/CLAUDE.md", b"/manifest.md", b"/AGENTS.md")
@@ -201,6 +205,50 @@ def manifest_value(data, key, valid):
     return None
 
 
+def policy_path(value):
+    if not isinstance(value, str) or "\\" in value or any(ord(c) < 32 for c in value):
+        raise Conflict("project migration paths must use relative POSIX filenames")
+    try:
+        canonical = "/".join(relative(value))
+    except ValueError as exc:
+        raise Conflict(str(exc)) from exc
+    if canonical != value:
+        raise Conflict(f"use the canonical relative path for {value!r}")
+    return value
+
+
+def migration_policy(data):
+    value = json_read(data, MIGRATION_POLICY)
+    required = {"profile", "repo_access", "documents", "install"}
+    flags = {"update_hooks", "retire_legacy", "remove_stock_permissions"}
+    extras = flags | {"content_type"}
+    if required - value.keys() or value.keys() - required - extras:
+        raise Conflict(f"{MIGRATION_POLICY}: expected {', '.join(sorted(required))}; "
+                       f"optional: {', '.join(sorted(extras))}")
+    if value["profile"] not in PROFILES or value["repo_access"] not in REPO_MODES:
+        raise Conflict(f"{MIGRATION_POLICY}: choose an explicit profile and repo_access")
+    if value["profile"] in {"content", "hybrid"}:
+        if value.get("content_type") not in CONTENT_TYPES:
+            raise Conflict(f"{MIGRATION_POLICY}: content and hybrid require an explicit content_type")
+    elif "content_type" in value:
+        raise Conflict(f"{MIGRATION_POLICY}: code does not use content_type")
+    documents = value["documents"]
+    if not isinstance(documents, dict) or documents.keys() - DOCUMENTS.keys():
+        raise Conflict(f"{MIGRATION_POLICY}: unknown document role")
+    for path in documents.values():
+        if PurePosixPath(policy_path(path)).suffix.lower() not in {".md", ".markdown", ".txt"}:
+            raise Conflict(f"{path}: expected a Markdown or text document")
+        if path.startswith(".claude/backup-v6.4-"):
+            raise Conflict(f"{path}: a backup journal cannot serve as a project document")
+    install = value["install"]
+    if install != "standard":
+        if not isinstance(install, list) or len(set(map(policy_path, install))) != len(install):
+            raise Conflict(f"{MIGRATION_POLICY}: install must be a list of distinct file paths or 'standard'")
+    if any(type(value.get(key, False)) is not bool for key in flags):
+        raise Conflict(f"{MIGRATION_POLICY}: optional switches must be booleans")
+    return value
+
+
 def hook_references(value, scripts):
     if isinstance(value, dict):
         return set().union(*(hook_references(child, scripts) for child in value.values()))
@@ -306,7 +354,7 @@ def detect_profile(root, profile, content_type, manifest):
 
 class Planner:
     def __init__(self, root, source, mode, name, profile, content_type, fingerprints, timestamp,
-                 previous_profile=None):
+                 adoption=None):
         self.root = root
         self.source = source
         self.mode = mode
@@ -317,21 +365,35 @@ class Planner:
         self.changes = {}
         self.dirs = set()
         self.notes = {}
-        self.notices = []
         self.observations = {}
         manifest = self.read("manifest.md")
         manifest_bytes = manifest.data if manifest else b""
-        self.local_mode = (manifest_value(manifest_bytes, "repo_access", LOCAL_REPO_MODES)
-                           or ("private-shared" if manifest is None and mode == "migrate" else None))
-        # Existing manifest files are preserved even when old versions left
-        # placeholders in them. Reuse the recorded auto-detection so files
-        # created by our prior install do not skew the project profile.
-        explicit_manifest = manifest_value(manifest_bytes, "project_type", PROFILES)
-        if profile == "auto" and not explicit_manifest and previous_profile:
-            profile, prior_content = previous_profile
-            content_type = content_type or prior_content
-        self.profile, self.content_type = detect_profile(
-            root, profile, content_type, manifest_bytes)
+        policy_file = self.read(MIGRATION_POLICY)
+        if mode == "init" and (policy_file or adoption):
+            raise Conflict("use --mode migrate for an existing project migration policy")
+        self.policy = None
+        if mode == "migrate":
+            if adoption is None and policy_file is None:
+                raise Conflict(f"existing projects require {MIGRATION_POLICY} or --adopt PATH; "
+                               "choose the profile, repo_access, document paths and files to install")
+            existing = migration_policy(policy_file.data) if policy_file else None
+            self.policy = migration_policy(adoption) if adoption is not None else existing
+            if self.policy != existing:
+                self.schedule(MIGRATION_POLICY, json_output(self.policy))
+            if profile not in ("auto", self.policy["profile"]) or (
+                    content_type and content_type != self.policy.get("content_type")):
+                raise Conflict("command-line profile conflicts with the migration policy")
+        self.available = set()
+        self.full_install = self.policy is None or self.policy["install"] == "standard"
+        self.documents = self.policy["documents"] if self.policy else DOCUMENTS
+        if self.policy:
+            self.profile = self.policy["profile"]
+            self.content_type = self.policy.get("content_type", "")
+            self.repo_access = self.policy["repo_access"]
+        else:
+            self.profile, self.content_type = detect_profile(root, profile, content_type, manifest_bytes)
+            self.repo_access = manifest_value(manifest_bytes, "repo_access", REPO_MODES) or "private-solo"
+        self.local_mode = self.repo_access in LOCAL_REPO_MODES
         self.fields = {"PROJECT_NAME": self.name, "CONTENT_TYPE": self.content_type,
                        "PROJECT_TYPE": self.profile, "DATE": timestamp}
 
@@ -370,9 +432,15 @@ class Planner:
     def known(self, dest, contents):
         return sha(contents) in self.fingerprints["assets"].get(dest, {})
 
+    def selected(self, dest):
+        self.available.add(dest)
+        return self.full_install or dest in self.policy["install"]
+
     def asset(self, source, dest=None, *, upgrade=True, placeholders=False, executable=False,
-              transform=None):
+              transform=None, required=False):
         dest = dest or source
+        if not required and not self.selected(dest):
+            return
         packaged = self.source_file(source)
         before = self.read(dest)
         data = render(packaged.data, **self.fields) if placeholders else packaged.data
@@ -392,12 +460,15 @@ class Planner:
             if path.name == ".DS_Store":
                 continue
             if path.is_dir() and is_directory(self.source, relative_source):
-                self.directory(relative_dest)
+                if self.full_install:
+                    self.directory(relative_dest)
             else:
                 self.asset(relative_source, relative_dest, upgrade=upgrade)
 
     def merge_claude(self, src):
         path = "CLAUDE.md"
+        if not self.selected(path):
+            return
         template = render(self.source_file(src).data, **self.fields)
         prev = self.read(path)
         if prev is None:
@@ -453,8 +524,8 @@ class Planner:
 
     def gitignore(self):
         target = self.read(".gitignore")
-        if target is None or self.local_mode:
-            content = target.data if target else self.source_file(".gitignore").data
+        if self.local_mode or (target is None and not self.policy):
+            content = target.data if target else (b"" if self.policy else self.source_file(".gitignore").data)
             self.schedule(".gitignore", local_gitignore(content) if self.local_mode else content)
         # Scope additions to .claude so project-specific ignore rules never
         # need rewriting. Write privacy defaults after any local negations.
@@ -469,11 +540,24 @@ class Planner:
             source += (b"" if source.endswith(nl) or not source else nl) + nl.join(missing) + nl
         self.schedule(path, source)
 
-    def hooks(self):
-        tpl = json_read(self.source_file(SETTINGS).data, f"payload {SETTINGS}")
-        desired = tpl["hooks"]["PostCompact"][0]
+    def update_settings(self):
         old = self.read(SETTINGS)
         value = json_read(old.data, SETTINGS) if old else {}
+        original = json_digest(value)
+        if not self.policy or self.policy.get("update_hooks"):
+            self.hooks(value)
+        if self.policy and self.policy.get("remove_stock_permissions"):
+            permissions = value.get("permissions")
+            if permissions is not None and json_digest(permissions) in self.fingerprints["broad_permission_blocks"]:
+                value.pop("permissions")
+            elif permissions is not None:
+                self.notes[SETTINGS] = "kept locally configured permissions"
+        if original != json_digest(value):
+            self.schedule(SETTINGS, json_output(value))
+
+    def hooks(self, value):
+        tpl = json_read(self.source_file(SETTINGS).data, f"payload {SETTINGS}")
+        desired = tpl["hooks"]["PostCompact"][0]
         existing_hooks = value.get("hooks", {})
         if not isinstance(existing_hooks, dict):
             raise Conflict(f"{SETTINGS}: hooks must be an object")
@@ -484,7 +568,6 @@ class Planner:
                 for group in groups
             ):
                 raise Conflict(f"{SETTINGS}: {event} must contain hook matcher objects")
-        original = json_digest(value)
         active_scripts = {path: self.read(path) for path in (*OLD_HOOKS, POST_HOOK)}
         known = {path for path, item in active_scripts.items() if item and self.known(path, item.data)}
         default_post = self.source_file(POST_HOOK).data
@@ -538,7 +621,7 @@ class Planner:
         ):
             self.notes[POST_HOOK] = "kept for a local hook registration"
         else:
-            self.asset(POST_HOOK, executable=True)
+            self.asset(POST_HOOK, executable=True, required=True)
         if custom_post:
             self.notes[POST_HOOK] = "kept local hook; no framework PostCompact added"
 
@@ -550,21 +633,49 @@ class Planner:
 
         if updated_hooks or "hooks" in value:
             value["hooks"] = updated_hooks
-        permissions = value.get("permissions")
-        if permissions is not None:
-            if json_digest(permissions) in self.fingerprints["broad_permission_blocks"]:
-                value.pop("permissions")
-            elif isinstance(permissions, dict) and isinstance(permissions.get("allow"), list):
-                if any(x in permissions["allow"] for x in ("Bash", "Bash(*)", "*")):
-                    self.notes[SETTINGS] = "kept local broad permissions; review manually"
-        if original != json_digest(value):
-            self.schedule(SETTINGS, json_output(value))
+
+    def install_manifest(self):
+        path = "manifest.md"
+        original = self.read(path)
+        if original is None:
+            source = self.source_file(path).data.replace(
+                b"repo_access=private-solo", f"repo_access={self.repo_access}".encode(), 1)
+            self.schedule(path, render(source, **self.fields))
+            return
+        if not self.policy:
+            return
+        explicit = re.findall(rb"^repo_access=(.*?)\r?$", original.data, re.MULTILINE)
+        if explicit:
+            if len(explicit) != 1 or manifest_value(original.data, "repo_access", REPO_MODES) != self.repo_access:
+                raise Conflict(f"{path}: existing repo_access conflicts with the migration policy; reconcile it explicitly")
+            return
+        newline = b"\r\n" if b"\r\n" in original.data else b"\n"
+        separator = b"" if not original.data or original.data.endswith(newline) else newline
+        self.schedule(path, original.data + separator + f"repo_access={self.repo_access}".encode() + newline)
+
+    def install_documents(self):
+        for role, path in self.documents.items():
+            if path == DOCUMENTS[role]:
+                layer = role.upper()
+                if self.profile == "content" or (role == "snapshot" and self.profile == "hybrid"):
+                    src = f"templates/content/{layer}.md"
+                elif role in {"backlog", "snapshot"}:
+                    src = f"templates/global/.claude/{layer}.md"
+                else:
+                    src = path
+                self.asset(src, path, upgrade=False, placeholders=True)
+            if path not in self.changes and self.read(path) is None:
+                raise Conflict(f"{MIGRATION_POLICY}: mapped {role} document is missing: {path}")
 
     def build(self):
         profile = self.profile
-        for directory in (".claude/logs/sessions", ".claude/logs/migrations", ".claude/logs/errors"):
-            self.directory(directory)
-        self.hooks()
+        self.install_manifest()
+        self.install_documents()
+        if self.full_install:
+            for directory in (".claude/logs/sessions", ".claude/logs/migrations", ".claude/logs/errors"):
+                self.directory(directory)
+        if not self.policy or self.policy.get("update_hooks") or self.policy.get("remove_stock_permissions"):
+            self.update_settings()
         self.gitignore()
         for name in ("framework-state-mode", "switch-repo-access", "save-dialogs"):
             self.asset(f"scripts/{name}.sh", executable=True)
@@ -606,23 +717,20 @@ class Planner:
             self.tree(f"{content}/content-templates", "templates", upgrade=False)
             if self.mode == "init" and self.content_type != "mixed":
                 self.tree(f"{content}/starter/{self.content_type}", ".", upgrade=False)
-        for layer in ("ARCHITECTURE", "BACKLOG", "INVARIANTS", "SNAPSHOT"):
-            if profile == "content" or (layer == "SNAPSHOT" and profile == "hybrid"):
-                src = f"templates/content/{layer}.md"
-            elif layer in ("BACKLOG", "SNAPSHOT"):
-                src = f"templates/global/.claude/{layer}.md"
-            else:
-                src = f".claude/{layer}.md"
-            self.asset(src, f".claude/{layer}.md", upgrade=False, placeholders=True)
         self.merge_claude("CLAUDE.md" if profile == "code" else "templates/content/CLAUDE.md")
-        manifest = self.read("manifest.md")
-        if manifest is None:
-            data = render(self.source_file("manifest.md").data, **self.fields)
-            if self.mode == "migrate":
-                data = data.replace(b"repo_access=private-solo", b"repo_access=private-shared", 1)
-                self.notices.append("manifest.md uses private-shared as a local-state default; remote visibility was not inferred")
-            self.schedule("manifest.md", data)
+        if not self.full_install:
+            unknown = set(self.policy["install"]) - self.available
+            if unknown:
+                raise Conflict(f"{MIGRATION_POLICY}: paths unavailable for {profile}: {', '.join(sorted(unknown))}")
+        if not self.policy or self.policy.get("retire_legacy"):
+            self.retire_legacy()
+        for role, path in self.documents.items():
+            change = self.changes.get(path)
+            if change and change.before:
+                raise Conflict(f"{path}: selected operation would change the canonical {role} document")
+        return self
 
+    def retire_legacy(self):
         for path in sorted(self.fingerprints["assets"]):
             if path.startswith((".claude/commands/", ".claude/protocols/", ".codex/commands/")) or path == ".claude/COMMIT_POLICY.md":
                 try:
@@ -635,12 +743,9 @@ class Planner:
                         self.schedule(path, None)
                     else:
                         self.notes[path] = "kept unrecognized legacy asset"
-        return self
-
     def print_plan(self):
         print(f"PROFILE {self.profile}" + (f" {self.content_type}" if self.content_type else ""))
-        for notice in self.notices:
-            print(f"NOTE {notice}")
+        print(f"REPO_ACCESS {self.repo_access}")
         for path in sorted(self.dirs | self.changes.keys() | self.notes.keys()):
             if path in self.dirs:
                 print(f"PLAN MKDIR {path}")
