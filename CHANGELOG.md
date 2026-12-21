@@ -2,6 +2,12 @@
 
 All notable changes to `Claude Code Starter` are documented here.
 
+## [6.4.2] - 2026-12-20
+
+- Show the exact release version in the README heading and link directly to the matching release and installer.
+- Check that the README, installer, global setup and release notes advertise the same version before building release assets.
+- Keep guarded rollback available for v6.4.0 and v6.4.1 journals.
+
 ## [6.4.1] - 2026-12-20
 
 - Existing projects declare the profile, repository access, canonical documents and selected files before migration. The choice is saved for repeat runs.

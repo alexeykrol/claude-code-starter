@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Claude Code Starter — Global Installer
-# Version: 6.4.1
+# Version: 6.4.2
 #
 # Устанавливает framework в глобальный ~/.claude/, чтобы он был доступен
 # во всех проектах без отдельного init.
@@ -330,12 +330,12 @@ elif [ ! -f "$MERGER" ]; then
     log_warning "Addendum left at $addendum for manual merge if desired"
 else
     if [ "$DRY_RUN" = "0" ]; then
-        if python3 "$MERGER" check "$target" "$addendum" >/dev/null 2>&1; then
-            python3 "$MERGER" merge "$target" "$addendum" > "$target.merged.tmp"
+        if python3 "$MERGER" check "$target" "$addendum" --global-addendum >/dev/null 2>&1; then
+            python3 "$MERGER" merge "$target" "$addendum" --global-addendum > "$target.merged.tmp"
             mv "$target.merged.tmp" "$target"
             log_success "Merged:  CLAUDE.md (additive)"
         else
-            python3 "$MERGER" propose "$target" "$addendum" > "$GLOBAL_DIR/CLAUDE.md.merge-proposal.md"
+            python3 "$MERGER" propose "$target" "$addendum" --global-addendum > "$GLOBAL_DIR/CLAUDE.md.merge-proposal.md"
             log_warning "Hard conflict in global CLAUDE.md — proposal at $GLOBAL_DIR/CLAUDE.md.merge-proposal.md"
             log_warning "CLAUDE.md NOT modified. Review and apply manually."
         fi

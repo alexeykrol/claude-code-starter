@@ -22,7 +22,7 @@ from project_plan import (
 )
 
 
-VERSION = "6.4.1"
+VERSION = "6.4.2"
 PREFIX = "backup-v6.4-"
 PHASES = {"prepared", "committed", "rolling-back", "rolled-back"}
 ID_PATTERN = re.compile(r"backup-v6\.4-\d{8}T\d{6}\.\d{6}Z-[0-9a-f]{8}")

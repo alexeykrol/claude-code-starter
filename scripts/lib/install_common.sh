@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code Starter — Shared local project entrypoint
-# Version: 6.4.1
+# Version: 6.4.2
 
 project_install() {
     local mode="$1"

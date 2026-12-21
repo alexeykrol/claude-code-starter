@@ -44,6 +44,7 @@ required_files=(
     "$REPO_DIR/templates/methodology/_HOW-THIS-GROWS.md"
     "$REPO_DIR/templates/methodology/00-example-llm-as-component.md"
     "$REPO_DIR/templates/global/CLAUDE.addendum.md"
+    "$REPO_DIR/templates/global/skills/setup-project/SKILL.md"
     "$REPO_DIR/release-notes/v$VERSION.md"
     "$REPO_DIR/release-notes/GITHUB_RELEASE_v$VERSION.md"
 )
@@ -62,17 +63,47 @@ for script in \
     "$REPO_DIR/scripts/switch-repo-access.sh" \
     "$REPO_DIR/scripts/framework-state-mode.sh" \
     "$REPO_DIR/scripts/build-release.sh" \
+    "$REPO_DIR/scripts/install-global.sh" \
     "$REPO_DIR/scripts/save-dialogs.sh" \
     "$REPO_DIR/.claude/hooks/post-compact.sh"; do
     bash -n "$script"
 done
 
-python3 - "$REPO_DIR" <<'PYTHON'
+python3 - "$REPO_DIR" "$VERSION" <<'PYTHON'
 import json
+import re
 from pathlib import Path
 import sys
 
 root = Path(sys.argv[1])
+version = sys.argv[2]
+repo = "https://github.com/alexeykrol/claude-code-starter"
+readme = (root / "README.md").read_text()
+readme_header = readme.splitlines()[:12]
+if readme_header[0:1] != [f"# Claude Code Starter v{version}"]:
+    raise SystemExit(f"validate-release: README heading must be Claude Code Starter v{version}")
+if f"{repo}/releases/tag/v{version})" not in "\n".join(readme_header):
+    raise SystemExit(f"validate-release: README needs a direct v{version} release link near the top")
+installer_links = set(re.findall(rf"{re.escape(repo)}/releases/download/([^/]+)/init-project\.sh\)", readme))
+if installer_links != {f"v{version}"}:
+    raise SystemExit(f"validate-release: all README installer links must use v{version}")
+if not any(f"version-v{version}-" in line for line in readme_header if line.startswith("[![Version]")):
+    raise SystemExit(f"validate-release: README badge must show v{version}")
+if f"](release-notes/v{version}.md)" not in readme:
+    raise SystemExit(f"validate-release: README must link to v{version} release notes")
+
+for path, heading in (
+    (f"release-notes/v{version}.md", f"# Claude Code Starter v{version}"),
+    (f"release-notes/GITHUB_RELEASE_v{version}.md", f"## Claude Code Starter v{version}"),
+    ("templates/global/CLAUDE.addendum.md", f"## Claude Code Starter v{version}"),
+):
+    if heading not in (root / path).read_text().splitlines():
+        raise SystemExit(f"validate-release: {path} must include {heading}")
+
+setup = (root / "templates/global/skills/setup-project/SKILL.md").read_text()
+if f'VERSION = "{version}"' not in setup or f'`v{version}`' not in setup:
+    raise SystemExit(f"validate-release: /setup-project source and tag must match v{version}")
+
 settings = json.loads((root / ".claude/settings.json").read_text())
 hooks = settings.get("hooks", {})
 if set(hooks) != {"PostCompact"}:
@@ -99,23 +130,6 @@ if ! grep -q "## \\[$VERSION\\]" "$REPO_DIR/CHANGELOG.md"; then
     exit 1
 fi
 
-if ! grep -q "v$VERSION" "$REPO_DIR/release-notes/v$VERSION.md"; then
-    echo "validate-release: release notes do not mention version v$VERSION"
-    exit 1
-fi
-
-# Drift checks — descriptive files must reference current version, otherwise
-# users land on outdated content even though the release ships fine.
-if ! grep -q "version-v$VERSION" "$REPO_DIR/README.md"; then
-    echo "validate-release: README.md badge does not reference v$VERSION (drift)"
-    exit 1
-fi
-
-if ! grep -q "release-notes/v$VERSION.md" "$REPO_DIR/README.md"; then
-    echo "validate-release: README.md does not link to release-notes/v$VERSION.md (drift)"
-    exit 1
-fi
-
 # Content drift — README must have a highlight paragraph for the current
 # version, not just a badge bump. Pattern: "**Новое в v6.2.1:**" or
 # "**What's new in v6.2.1:**". This catches the recurring "I bumped the
@@ -131,18 +145,6 @@ fi
 if grep -qE "^## (Эволюция версий|Evolution|v[0-9]+ vs v[0-9]+)" "$REPO_DIR/README.md"; then
     if ! grep -q "v$VERSION" "$REPO_DIR/README.md"; then
         echo "validate-release: README.md has an evolution section but no v$VERSION column (content drift)"
-        exit 1
-    fi
-fi
-
-# Global layer addendum should mention the current major.minor — when /start
-# or core protocols change, the global addendum must be refreshed too.
-ADDENDUM="$REPO_DIR/templates/global/CLAUDE.addendum.md"
-MINOR_VERSION=$(echo "$VERSION" | cut -d. -f1-2)
-if [ -f "$ADDENDUM" ]; then
-    if ! grep -qE "v$MINOR_VERSION" "$ADDENDUM"; then
-        echo "validate-release: $ADDENDUM does not reference v$MINOR_VERSION (content drift)"
-        echo "  Hint: when core protocols change, the global addendum needs a note explaining the new behavior."
         exit 1
     fi
 fi
@@ -168,7 +170,7 @@ for script in \
     "$REPO_DIR/scripts/migrate.sh" \
     "$REPO_DIR/scripts/install-global.sh" \
     "$REPO_DIR/scripts/lib/install_common.sh"; do
-    if [ -f "$script" ] && ! grep -q "# Version: $VERSION" "$script"; then
+    if [ -f "$script" ] && ! grep -Fxq "# Version: $VERSION" "$script"; then
         echo "validate-release: $script does not advertise Version: $VERSION (drift)"
         exit 1
     fi

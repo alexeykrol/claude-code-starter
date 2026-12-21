@@ -1,12 +1,14 @@
-# Claude Code Starter v6
+# Claude Code Starter v6.4.2
 
-[![Version](https://img.shields.io/badge/version-v6.4.1-2563eb)](https://github.com/alexeykrol/claude-code-starter)
+[![Version](https://img.shields.io/badge/version-v6.4.2-2563eb)](https://github.com/alexeykrol/claude-code-starter)
 [![Status](https://img.shields.io/badge/status-active-16a34a)](https://github.com/alexeykrol/claude-code-starter)
-[![Installer](https://img.shields.io/badge/installer-single--file-f59e0b)](https://github.com/alexeykrol/claude-code-starter/releases/download/v6.4.1/init-project.sh)
+[![Installer](https://img.shields.io/badge/installer-single--file-f59e0b)](https://github.com/alexeykrol/claude-code-starter/releases/download/v6.4.2/init-project.sh)
 [![Shell](https://img.shields.io/badge/shell-bash-111827?logo=gnubash)](https://www.gnu.org/software/bash/)
 [![Git](https://img.shields.io/badge/git-required-f05032?logo=git&logoColor=white)](https://git-scm.com/)
 [![Python](https://img.shields.io/badge/python3-required-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-rules%2Bskills%2Bagents%2Bhooks-d97706)](https://www.anthropic.com/claude-code)
+
+**[Текущий стабильный релиз v6.4.2](https://github.com/alexeykrol/claude-code-starter/releases/tag/v6.4.2)**
 
 `Claude Code Starter` — это готовая управляющая среда для проектов, в которых основной рабочий агент — Claude Code.
 
@@ -20,11 +22,13 @@
 - единый installer для нового, существующего и legacy-проекта;
 - явный контроль над тем, что framework state делает с git-историей.
 
-**Новое в v6.4.1:** существующий проект задаёт профиль, режим доступа к репозиторию, пути к своим документам и список нужных файлов до миграции. Установщик сохраняет этот выбор и показывает план перед применением. `/start` сверяет состояние проекта с Git, `/finish` обновляет проверенные факты и ограничивает локальный коммит текущей задачей, а `/save-dialog` сохраняет диалог по запросу. [Примечания к версии](release-notes/v6.4.1.md)
+**Новое в v6.4.2:** точная версия видна в заголовке README. Ссылки ведут на установщик и страницу этого релиза. [Примечания к версии](release-notes/v6.4.2.md)
 
-**Новое в v6.3.0:** фреймворк переходит на **оркестраторскую модель**. Владелец — продукт/методолог **над** производством: даёт цель, границы полномочий, ревьюит результат и решает на стоп-точках. Агент — **оркестратор и главный девелопер**: сам режет работу на потоки, сам поднимает воркеров (субагенты / изолированные worktree / детерминированные workflows), интегрирует, независимо верифицирует и коммитит — не дёргая владельца на подтверждение каждого шага. Handoff эволюционирует из ручного «моста», который владелец переносил между сессиями, во внутренний **charter**, который оркестратор выдаёт воркерам; непрерывность контекста между сессиями держит **ограниченная двух-осевая память + тонкий указатель**, а не разрастающийся мегафайл. Модель поставляется как переносимый свод правил `orchestration-model.md` (принципы O1–O12), правила `autonomy`/`delegation` эволюционированы под неё, скилл `/handoff` теперь входит в поставку. См. [release-notes/v6.3.0.md](release-notes/v6.3.0.md).
+**В v6.4.1:** существующий проект задаёт профиль, режим доступа к репозиторию, пути к своим документам и список нужных файлов до миграции. Установщик сохраняет этот выбор и показывает план перед применением. `/start` сверяет состояние проекта с Git, `/finish` обновляет проверенные факты и ограничивает локальный коммит текущей задачей, а `/save-dialog` сохраняет диалог по запросу. [Примечания к версии](https://github.com/alexeykrol/claude-code-starter/blob/v6.4.2/release-notes/v6.4.1.md)
 
-**Новое в v6.2.1:** `/start` skill переписан — убран кэп «доложи 3-5 строк» (он читался моделью как потолок глубины, а не пол краткости), добавлен обязательный шаг **заземления карты в территорию** (git log + wc + grep против заявлений метафайлов), пометка «карта ≠ территория». В шапке `CLAUDE.md` — новая секция «Назначение этого файла» с **тремя видами ограничений** (действия / внимание / глубина): первые два — нормальны, кэп на глубину — структурный баг. В `validate-release.sh` — запрет на параллельный `ONBOARDING.md` (конституция только в `CLAUDE.md`). См. [release-notes/v6.2.1.md](release-notes/v6.2.1.md).
+**Новое в v6.3.0:** фреймворк переходит на **оркестраторскую модель**. Владелец — продукт/методолог **над** производством: даёт цель, границы полномочий, ревьюит результат и решает на стоп-точках. Агент — **оркестратор и главный девелопер**: сам режет работу на потоки, сам поднимает воркеров (субагенты / изолированные worktree / детерминированные workflows), интегрирует, независимо верифицирует и коммитит — не дёргая владельца на подтверждение каждого шага. Handoff эволюционирует из ручного «моста», который владелец переносил между сессиями, во внутренний **charter**, который оркестратор выдаёт воркерам; непрерывность контекста между сессиями держит **ограниченная двух-осевая память + тонкий указатель**, а не разрастающийся мегафайл. Модель поставляется как переносимый свод правил `orchestration-model.md` (принципы O1–O12), правила `autonomy`/`delegation` эволюционированы под неё, скилл `/handoff` теперь входит в поставку. См. [release-notes/v6.3.0.md](https://github.com/alexeykrol/claude-code-starter/blob/v6.4.2/release-notes/v6.3.0.md).
+
+**Новое в v6.2.1:** `/start` skill переписан — убран кэп «доложи 3-5 строк» (он читался моделью как потолок глубины, а не пол краткости), добавлен обязательный шаг **заземления карты в территорию** (git log + wc + grep против заявлений метафайлов), пометка «карта ≠ территория». В шапке `CLAUDE.md` — новая секция «Назначение этого файла» с **тремя видами ограничений** (действия / внимание / глубина): первые два — нормальны, кэп на глубину — структурный баг. В `validate-release.sh` — запрет на параллельный `ONBOARDING.md` (конституция только в `CLAUDE.md`). См. [release-notes/v6.2.1.md](https://github.com/alexeykrol/claude-code-starter/blob/v6.4.2/release-notes/v6.2.1.md).
 
 **Новое в v6.2.0:** восстановлены слои памяти `ARCHITECTURE.md` и `BACKLOG.md`, добавлены `INVARIANTS.md` и каталог `methodology/` с лестницей зрелости (draft → pattern → mature → crystallized). Добавлен механизм dialog preservation (`scripts/save-dialogs.sh`, skill `/save-dialog`, авто-сохранение при `/finish`).
 
@@ -120,7 +124,7 @@ manifest.md
 
 ### Первый учебный проект
 
-1. Создай пустую папку и положи в неё [`init-project.sh` из релиза](https://github.com/alexeykrol/claude-code-starter/releases/download/v6.4.1/init-project.sh).
+1. Создай пустую папку и положи в неё [`init-project.sh` из релиза](https://github.com/alexeykrol/claude-code-starter/releases/download/v6.4.2/init-project.sh).
 2. Выполни `bash init-project.sh --mode init --type code --name "My First Project"`. Чтобы сразу вести историю проекта, отдельно выполни `git init`.
 3. Открой эту папку в Claude Code. Запусти `/start` и попроси агента добавить в README назначение учебного проекта и одну первую задачу.
 4. Вызови `/finish`. Открой `.claude/SNAPSHOT.md`, посмотри состояние и следующий шаг. Сравни рабочий diff с задачей.
@@ -199,7 +203,7 @@ mkdir my-new-project && cd my-new-project
 # /setup-project   — или просто: «новый проект» / «поставь фреймворк»
 ```
 
-Skill `/setup-project` сам найдёт checkout, определит тип проекта и поставит framework. Никакой ручной загрузки `init-project.sh` не требуется.
+Skill `/setup-project` найдёт исходники v6.4.2. Для пустой папки он запустит установщик с определением профиля, а для существующего проекта сначала проверит политику и покажет план миграции.
 
 Откат: `bash scripts/install-global.sh --rollback`.
 
@@ -273,13 +277,13 @@ scripts/switch-repo-access.sh private-shared --commit
 
 Документация:
 - [CHANGELOG.md](CHANGELOG.md) — история версий и изменений
-- [RELEASING.md](RELEASING.md) — как собирать и публиковать релиз
-- [release-notes/v6.4.1.md](release-notes/v6.4.1.md) — notes для текущего release
-- [release-notes/GITHUB_RELEASE_v6.4.1.md](release-notes/GITHUB_RELEASE_v6.4.1.md) — готовый body для GitHub Release
+- [RELEASING.md](https://github.com/alexeykrol/claude-code-starter/blob/v6.4.2/RELEASING.md) — как собирать и публиковать релиз
+- [release-notes/v6.4.2.md](release-notes/v6.4.2.md) — notes для текущего release
+- [release-notes/GITHUB_RELEASE_v6.4.2.md](release-notes/GITHUB_RELEASE_v6.4.2.md) — готовый body для GitHub Release
 
 Архив:
-- [archive/V4_ARCHIVE_NOTE.md](archive/V4_ARCHIVE_NOTE.md) — что именно сохранено от `v4`
-- [archive/v4-working-tree](archive/v4-working-tree) — архивное дерево `v4`
+- [archive/V4_ARCHIVE_NOTE.md](https://github.com/alexeykrol/claude-code-starter/blob/v6.4.2/archive/V4_ARCHIVE_NOTE.md) — что именно сохранено от `v4`
+- [archive/v4-working-tree](https://github.com/alexeykrol/claude-code-starter/tree/v6.4.2/archive/v4-working-tree) — архивное дерево `v4`
 
 ## Ограничения
 
@@ -289,11 +293,11 @@ scripts/switch-repo-access.sh private-shared --commit
 
 ## Быстрые Ссылки
 
-- Скачать установщик: [init-project.sh](https://github.com/alexeykrol/claude-code-starter/releases/download/v6.4.1/init-project.sh)
+- Скачать установщик: [init-project.sh](https://github.com/alexeykrol/claude-code-starter/releases/download/v6.4.2/init-project.sh)
 - Прочитать историю версий: [CHANGELOG.md](CHANGELOG.md)
-- Собрать release: [RELEASING.md](RELEASING.md)
-- Посмотреть notes текущего релиза: [release-notes/v6.4.1.md](release-notes/v6.4.1.md)
-- Взять текст GitHub Release: [release-notes/GITHUB_RELEASE_v6.4.1.md](release-notes/GITHUB_RELEASE_v6.4.1.md)
+- Собрать release: [RELEASING.md](https://github.com/alexeykrol/claude-code-starter/blob/v6.4.2/RELEASING.md)
+- Посмотреть notes текущего релиза: [release-notes/v6.4.2.md](release-notes/v6.4.2.md)
+- Взять текст GitHub Release: [release-notes/GITHUB_RELEASE_v6.4.2.md](release-notes/GITHUB_RELEASE_v6.4.2.md)
 
 ## Эволюция версий
 

@@ -33,8 +33,9 @@ scripts/validate-release.sh
 This checks:
 - required files exist
 - bash scripts parse
-- `CHANGELOG.md` contains the current version
-- `release-notes/v<version>.md` exists and matches the current version
+- the README heading, badges and release URLs match the launcher version
+- the transaction engine and global setup match the launcher version
+- `CHANGELOG.md` and both release notes files contain the current version
 
 ## Build
 
@@ -45,7 +46,7 @@ scripts/build-release.sh
 Or explicitly:
 
 ```bash
-scripts/build-release.sh 6.4.1
+scripts/build-release.sh 6.4.2
 ```
 
 Output:
@@ -79,17 +80,17 @@ Run the transaction tests from a checkout with full Git history so the legacy as
 
 1. Ensure `main` is clean.
 2. **Refresh descriptive docs** so they don't drift behind the code:
-   - `README.md` — version badge, "Что устанавливается в проект", links to current release notes
+   - `README.md` — exact title, badges, release and installer URLs, "Что устанавливается в проект", links to current release notes
    - `RELEASING.md` — current version examples
    - `templates/global/CLAUDE.addendum.md` — new global rules / skills / methodology
    - `CHANGELOG.md` — entry for the new version
-   `scripts/validate-release.sh` enforces the version-badge + release-notes link checks and refuses to pass if a descriptive file is behind.
+   `scripts/validate-release.sh` checks that the advertised version matches the launcher.
 3. Run `scripts/validate-release.sh`.
 4. Run `scripts/build-release.sh`.
 5. Review `dist-release/<version>/RELEASE_NOTES.md`.
 6. Create tag `v<version>` if it does not already exist.
 7. Create GitHub Release from `v<version>`.
-8. Use the versioned release body. [Version 6.4.1](release-notes/GITHUB_RELEASE_v6.4.1.md)
+8. Use the versioned release body. [Version 6.4.2](release-notes/GITHUB_RELEASE_v6.4.2.md)
 9. Upload:
    - `dist-release/<version>/init-project.sh`
    - `dist-release/<version>/framework.tar.gz`
@@ -106,7 +107,7 @@ The public single-file installer.
 ### `framework.tar.gz`
 
 The payload archive for standalone installs. It must contain one top-level folder named `claude-code-starter/` and include:
-- `.claude/` — rules, skills, agents, hooks, dialogs/, memory layers (SNAPSHOT, BACKLOG, ARCHITECTURE, INVARIANTS)
+- `.claude/` — rules, skills, agents, hooks, dialogs/, architecture and invariants templates
 - `scripts/` — `init-project.sh`, `migrate.sh`, `save-dialogs.sh`, `install-global.sh`, `framework-state-mode.sh`, `switch-repo-access.sh`, `lib/`
 - `templates/` — `content/`, `global/`, `methodology/`
 - `CLAUDE.md`
@@ -114,6 +115,7 @@ The payload archive for standalone installs. It must contain one top-level folde
 - `.gitignore`
 - `README.md`
 - `CHANGELOG.md`
+- `release-notes/` — both notes for this version
 
 ### `checksums.txt`
 

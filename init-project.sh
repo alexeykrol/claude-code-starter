@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Claude Code Starter — Installer
-# Version: 6.4.1
+# Version: 6.4.2
 #
 # Public entrypoint for every installation scenario:
 # - new project bootstrap (code, content, or hybrid)
@@ -25,7 +25,7 @@
 
 set -euo pipefail
 
-VERSION="${FRAMEWORK_VERSION:-6.4.1}"
+VERSION="${FRAMEWORK_VERSION:-6.4.2}"
 REPO="${FRAMEWORK_REPO:-alexeykrol/claude-code-starter}"
 ARCHIVE_URL="${FRAMEWORK_ARCHIVE_URL:-https://github.com/${REPO}/releases/download/v${VERSION}/framework.tar.gz}"
 FALLBACK_URL="${FRAMEWORK_FALLBACK_URL:-https://codeload.github.com/${REPO}/tar.gz/refs/tags/v${VERSION}}"

@@ -14,19 +14,18 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-VERSION="${1:-}"
-if [ -z "$VERSION" ]; then
-    VERSION="$(sed -n 's/^VERSION="${FRAMEWORK_VERSION:-\(.*\)}"/\1/p' "$REPO_DIR/init-project.sh" | head -1)"
-fi
+SOURCE_VERSION="$(sed -n 's/^VERSION="${FRAMEWORK_VERSION:-\(.*\)}"/\1/p' "$REPO_DIR/init-project.sh" | head -1)"
+VERSION="${1:-$SOURCE_VERSION}"
 
-if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo "build-release: expected a numeric release version"
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || [ "$VERSION" != "$SOURCE_VERSION" ]; then
+    echo "build-release: expected the source version $SOURCE_VERSION, got $VERSION"
     exit 1
 fi
 
+bash "$SCRIPT_DIR/validate-release.sh"
+
 OUT_DIR="$REPO_DIR/dist-release/$VERSION"
 STAGE_DIR="$OUT_DIR/stage/claude-code-starter"
-NOTES_FILE="$REPO_DIR/release-notes/v$VERSION.md"
 
 rm -rf "$OUT_DIR"
 mkdir -p "$STAGE_DIR/.claude" "$STAGE_DIR/scripts" "$STAGE_DIR/scripts/lib" "$STAGE_DIR/templates"
@@ -77,16 +76,10 @@ cp -R "$REPO_DIR/templates/methodology" "$STAGE_DIR/templates/methodology"
 find "$STAGE_DIR" -type d -name '__pycache__' -prune -exec rm -rf {} +
 find "$STAGE_DIR" -type f \( -name '*.pyc' -o -name '.DS_Store' \) -delete
 
-if [ -f "$NOTES_FILE" ]; then
-    cp "$NOTES_FILE" "$OUT_DIR/RELEASE_NOTES.md"
-else
-    cat > "$OUT_DIR/RELEASE_NOTES.md" <<EOF
-# Claude Code Starter v$VERSION
-
-Release notes file not found at:
-$NOTES_FILE
-EOF
-fi
+for note in "v$VERSION.md" "GITHUB_RELEASE_v$VERSION.md"; do
+    copy_required "$REPO_DIR/release-notes/$note" "$STAGE_DIR/release-notes/$note"
+done
+copy_required "$STAGE_DIR/release-notes/v$VERSION.md" "$OUT_DIR/RELEASE_NOTES.md"
 
 chmod +x "$OUT_DIR/init-project.sh" "$STAGE_DIR/init-project.sh" "$STAGE_DIR/scripts/"*.sh "$STAGE_DIR/.claude/hooks/"*.sh
 # scripts/lib/install_common.sh is sourced (no chmod needed) and merge_claude_md.py
