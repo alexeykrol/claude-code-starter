@@ -502,10 +502,27 @@ def _render_section(sec: Section) -> str:
     return heading
 
 
-def merge_files(existing_text: str, template_text: str) -> Tuple[str, List[str]]:
+def align_global_heading(existing: List[Section], template: List[Section]) -> None:
+    """Update the v6.4.1 global section title without adding a duplicate."""
+    if len(template) != 1 or not re.fullmatch(r"Claude Code Starter v6\.4\.\d+", template[0].title):
+        return
+    current = template[0]
+    if any(normalize_title(section.title) == normalize_title(current.title) for section in existing):
+        return
+    for section in existing:
+        if section.title == "Claude Code Starter v6.4.1":
+            section.title = current.title
+            section.raw_heading = current.raw_heading
+
+
+def merge_files(
+    existing_text: str, template_text: str, *, global_addendum: bool = False
+) -> Tuple[str, List[str]]:
     """Merge two CLAUDE.md texts. Returns (merged_text, conflicts)."""
     e_pre, e_h1, e_h2 = parse_md(existing_text)
     t_pre, t_h1, t_h2 = parse_md(template_text)
+    if global_addendum:
+        align_global_heading(e_h2, t_h2)
 
     conflicts: List[str] = []
 
@@ -562,9 +579,13 @@ def merge_files(existing_text: str, template_text: str) -> Tuple[str, List[str]]
 # Proposal report
 # ---------------------------------------------------------------------------
 
-def build_proposal(existing_text: str, template_text: str, exfile: str, tpfile: str) -> str:
+def build_proposal(
+    existing_text: str, template_text: str, exfile: str, tpfile: str, *, global_addendum: bool = False
+) -> str:
     e_pre, e_h1, e_h2 = parse_md(existing_text)
     t_pre, t_h1, t_h2 = parse_md(template_text)
+    if global_addendum:
+        align_global_heading(e_h2, t_h2)
 
     e_by_norm = {normalize_title(s.title): s for s in e_h2}
     t_by_norm = {normalize_title(s.title): s for s in t_h2}
@@ -696,12 +717,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(USAGE, file=sys.stderr)
         return 1
 
+    global_addendum = argv[3:] == ["--global-addendum"]
     existing_text = _read_file(exfile)
     template_text = _read_file(tpfile)
 
     try:
         if cmd == "check":
-            _, conflicts = merge_files(existing_text, template_text)
+            _, conflicts = merge_files(existing_text, template_text, global_addendum=global_addendum)
             if conflicts:
                 for c in conflicts:
                     print(c, file=sys.stderr)
@@ -709,7 +731,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
 
         if cmd == "merge":
-            merged, conflicts = merge_files(existing_text, template_text)
+            merged, conflicts = merge_files(existing_text, template_text, global_addendum=global_addendum)
             if conflicts:
                 for c in conflicts:
                     print(c, file=sys.stderr)
@@ -722,7 +744,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
 
         if cmd == "propose":
-            report = build_proposal(existing_text, template_text, exfile, tpfile)
+            report = build_proposal(existing_text, template_text, exfile, tpfile, global_addendum=global_addendum)
             sys.stdout.write(report)
             return 0
 

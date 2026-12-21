@@ -11,6 +11,7 @@ SOURCE = Path(__file__).resolve().parents[1]
 PACKAGE = Path(os.environ.get("STARTER_TEST_PACKAGE", SOURCE)).resolve()
 LEGACY_SOURCE = "cac59bd"
 V640_SOURCE = "332fde623a2f7d568dc3c12a73a23323cfa0ea0d"
+V641_SOURCE = "f025e55ee177728c941bb48c8d5c27bfd2ff93f2"
 CANONICAL_DOCUMENTS = {
     role: f".claude/{role.upper()}.md"
     for role in ("snapshot", "backlog", "architecture", "invariants")
@@ -81,13 +82,13 @@ def legacy_file(path, revision=LEGACY_SOURCE):
     return result.stdout
 
 
-def legacy_template(destination):
+def legacy_template(destination, revision=V640_SOURCE):
     archive = subprocess.run(
-        ["git", "-C", str(SOURCE), "archive", V640_SOURCE],
+        ["git", "-C", str(SOURCE), "archive", revision],
         capture_output=True, env=GIT_ENV, timeout=10,
     )
     if archive.returncode != 0:
-        raise unittest.SkipTest(f"baseline {V640_SOURCE} missing from local Git")
+        raise unittest.SkipTest(f"baseline {revision} missing from local Git")
     destination.mkdir()
     subprocess.run(["tar", "-xf", "-", "-C", str(destination)],
                    input=archive.stdout, capture_output=True, check=True, timeout=10)
@@ -523,6 +524,36 @@ class MigrationTransactions(unittest.TestCase):
             rolled_back = invoke(project, "--rollback")
             self.assertEqual(rolled_back.returncode, 0, rolled_back.stdout + rolled_back.stderr)
             self.assertEqual(snapshot(project, include_journal=False), before)
+
+    def test_current_rollback_accepts_v641_committed_and_prepared_journals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            baseline = Path(tmp) / "v6.4.1 template"
+            legacy_template(baseline, V641_SOURCE)
+            for phase in ("committed", "prepared"):
+                with self.subTest(phase=phase):
+                    project = Path(tmp) / phase
+                    project.mkdir()
+                    (project / "README.md").write_text("# Existing project\n")
+                    before = snapshot(project)
+                    policy = adopt(Path(tmp) / f"{phase} policy.json")
+                    old = invoke(project, "--mode", "migrate", *policy, package=baseline)
+                    self.assertEqual(old.returncode, 0, old.stdout + old.stderr)
+                    journal, = (project / ".claude").glob("backup-v6.4-*/journal.json")
+                    metadata = json.loads(journal.read_text())
+                    self.assertEqual(metadata["version"], "6.4.1")
+                    if phase == "prepared":
+                        metadata["phase"] = phase
+                        journal.write_text(json.dumps(metadata))
+                        blocked = invoke(project)
+                        self.assertEqual(blocked.returncode, 2, blocked.stdout + blocked.stderr)
+                        self.assertIn("an older installation was interrupted", blocked.stderr)
+                    installed = snapshot(project)
+                    preview = invoke(project, "--rollback", "--dry-run")
+                    self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
+                    self.assertEqual(snapshot(project), installed)
+                    rolled_back = invoke(project, "--rollback")
+                    self.assertEqual(rolled_back.returncode, 0, rolled_back.stdout + rolled_back.stderr)
+                    self.assertEqual(snapshot(project, include_journal=False), before)
 
     def test_allowlist_rejects_a_product_file_before_any_write(self):
         with tempfile.TemporaryDirectory() as tmp:

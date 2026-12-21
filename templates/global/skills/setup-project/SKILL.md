@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Skill: Setup Project
 
-1. Используй согласованные исходники версии 6.4.1. Проверь `framework-source-path`, затем `framework-source/` в каталоге настроек `${CLAUDE_CONFIG_DIR:-$HOME/.claude}`. В источнике должны быть `init-project.sh` и строка `VERSION = "6.4.1"` в `scripts/lib/project_transaction.py`. Если локального источника нет, используй тег `v6.4.1` официального репозитория `https://github.com/alexeykrol/claude-code-starter` в отдельном checkout.
+1. Используй согласованные исходники версии 6.4.2. Проверь `framework-source-path`, затем `framework-source/` в каталоге настроек `${CLAUDE_CONFIG_DIR:-$HOME/.claude}`. В источнике должны быть `init-project.sh` и строка `VERSION = "6.4.2"` в `scripts/lib/project_transaction.py`. Если подходящего локального источника нет, используй тег `v6.4.2` официального репозитория `https://github.com/alexeykrol/claude-code-starter` в отдельном checkout.
 2. Для пустого проекта запусти локальный установщик из его корня. Для существующего проекта найди согласованную политику `.claude/project-init.json` или подготовленный пользователем JSON. Сначала запусти `--mode migrate --dry-run`, добавив `--adopt` с внешним путём, когда он указан. При отсутствии политики покажи пример из README и помоги определить профиль, `repo_access`, пути документов и нужные файлы.
 
    ```bash
